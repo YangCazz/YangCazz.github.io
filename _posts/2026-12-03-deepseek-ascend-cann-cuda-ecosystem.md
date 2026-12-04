@@ -40,8 +40,8 @@ DeepInfer 的编译目标从 NVIDIA 改成昇腾，Python 仍然可以写 `impor
 
 ## 架构背景：9 月模型报告能解释什么
 
-<figure class="research-figure">
-  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_agentic_performance.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_agentic_performance.png' | relative_url }}" alt="DeepSeek 与同代模型在 Terminal-Bench 3.0、DeepSWE v1.1、CyberGym 和 Automation-Bench 的分数对比。" width="3801" height="2640" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+<figure class="research-figure" style="width:100%;max-width:540px;margin-inline:auto;">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_agentic_performance.png' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_agentic_performance.png' | relative_url }}" alt="DeepSeek 与同代模型在 Terminal-Bench 3.0、DeepSWE v1.1、CyberGym 和 Automation-Bench 的分数对比。" width="3801" height="2640" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>DeepSeek 报告图 1(a)：Agent 基准对比。DeepSeek-AI 原图，未改动。比较的是指定评测设置下的成绩，不是通用 Agent 排名。 <a href="https://arxiv.org/html/2609.19969v1#S0.F1">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-model-card-MIT.txt' | relative_url }}">MIT 许可</a></figcaption>
 </figure>
 
@@ -54,8 +54,8 @@ V4.1-Flash 报告列出 552B 主干参数、另有 196B Engram 参数，最长�
 
 **CSA2 把“缓存内容”和“选哪一段缓存”拆成两件事。** Full 层生成主 KV 和索引；Reindex 层复用主 KV 和索引键，但重新打分挑 Top-K；Reuse 层连选出的下标也沿用。三种层仍然各自产生当前 query 和局部滑窗 KV。解码时，较早的 Full 层为后续重打分层筛出候选池，后者不必每次扫遍全历史。再加上 FP4 主 KV，论文给出的 **890 B/token** 是常驻 HBM 的全局 KV，约为前代 V4-Flash 的四分之一；同长的持久化缓存约为八分之一，另有滑窗近似回放贡献。890 B × 100 万约 **0.89 GB**，只是按论文口径计算的一条序列的全局缓存载荷，不含模型权重、滑窗驻留、工作区、分配器余量、批量与副本。也不是说注意力全过程都以 FP4 计算。<cite>[3]</cite>
 
-<figure class="research-figure">
-  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_kv_cache.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_kv_cache.png' | relative_url }}" alt="DeepSeek V1 为 389120 字节，V3.2 为 48068 字节，V4 Flash 为 3514 字节，V4.1 Flash 为 890 字节。" width="3801" height="2640" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+<figure class="research-figure" style="width:100%;max-width:500px;margin-inline:auto;">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_kv_cache.png' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_kv_cache.png' | relative_url }}" alt="DeepSeek V1 为 389120 字节，V3.2 为 48068 字节，V4 Flash 为 3514 字节，V4.1 Flash 为 890 字节。" width="3801" height="2640" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>DeepSeek 报告图 1(b)：各代模型每 token 的全局 KV。DeepSeek-AI 原图，未改动。单位是 B/token，仅指全局 KV，不是总显存。 <a href="https://arxiv.org/html/2609.19969v1#S0.F1">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-model-card-MIT.txt' | relative_url }}">MIT 许可</a></figcaption>
 </figure>
 
@@ -65,8 +65,8 @@ V4.1-Flash 报告列出 552B 主干参数、另有 196B Engram 参数，最长�
 
 ## 从 DeepInfer 的构建脚本往下读
 
-<figure class="research-figure">
-  <img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dual-backend-atlas-v1.jpg' | relative_url }}" alt="DeepSeek V4.1 Flash 与 DeepInfer 分到两条后端路径：NVIDIA 的 DeepGEMM、DeepEP 与 CUDA/NCCL，以及昇腾的 DeepGEMM-Ascend、DeepEP-Ascend 与 CANN/HCCL。" style="width:100%;height:auto;" loading="lazy" decoding="async">
+<figure class="research-figure" style="width:100%;max-width:600px;margin-inline:auto;">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dual-backend-atlas-v1.jpg' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dual-backend-atlas-v1.jpg' | relative_url }}" alt="DeepSeek V4.1 Flash 与 DeepInfer 分到两条后端路径：NVIDIA 的 DeepGEMM、DeepEP 与 CUDA/NCCL，以及昇腾的 DeepGEMM-Ascend、DeepEP-Ascend 与 CANN/HCCL。" width="1440" height="960" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>双后端生态拼图（AI 生成，依据已核对的代码结构）。上层是同一模型和推理引擎，下面是两套不同的算子、工具链与硬件。图中同层并列组件不代表每个推理请求都调用它们；GE、TorchNPU、CUTLASS、Nsight 等属于生态配套。两个芯片图形仅示意，不代表实物封装或性能。</figcaption>
 </figure>
 
@@ -108,25 +108,25 @@ CUDA 的对照对象应该是一整条路径：CUDA Runtime、NVCC/PTX、cuBLASL
 
 **预填原图：每卡处理未命中前缀缓存的 token，对应每个 prefill step 的耗时。** 两边都在各自一个 scale-up 域内扫批量，但 NVIDIA 用 4 张设备、昇腾用 8 张。横轴不是首 token 延迟，也没有覆盖整段冷缓存请求的排队、视觉编码和 KV 传输。以图里的吞吐乘卡数，只能换算该离线配置的聚合速率，不能换算服务容量。<cite>[5]</cite><cite>[24]</cite>
 
-<figure class="research-figure">
-  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto.png' | relative_url }}" alt="SM100 每卡非缓存输入吞吐与每步延迟曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+<figure class="research-figure" style="width:100%;max-width:540px;margin-inline:auto;">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto.png' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto.png' | relative_url }}" alt="SM100 每卡非缓存输入吞吐与每步延迟曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>DeepInfer 原图：SM100 预填。EP4/DP4，128K 总上下文，图中标注为每个 DP rank 的 prefill 批量。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/prefill_pareto.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
 </figure>
 
-<figure class="research-figure">
-  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto_ascend.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto_ascend.png' | relative_url }}" alt="昇腾 950 每卡非缓存输入吞吐与每步延迟曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+<figure class="research-figure" style="width:100%;max-width:540px;margin-inline:auto;">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto_ascend.png' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto_ascend.png' | relative_url }}" alt="昇腾 950 每卡非缓存输入吞吐与每步延迟曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>DeepInfer 原图：昇腾 950 预填。EP8/DP8，128K 总上下文；与 SM100 子图轴范围不同。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/prefill_pareto_ascend.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
 </figure>
 
 **解码原图：两边都是 64 张设备，仍不是在线对照。** 固定 131,072 上下文、三枚草稿，脚本用实测 steps/s 乘 `1 + nextn × acceptance` 换算单用户速度，再结合并发与 CP 得到每卡吞吐。75% 是传入画图程序的假设，两条轴都受它影响。按同一公式、假设 step 耗时和并发不变，把接受率从 75% 改成 50%，每步折算从 3.25 降到 2.50 token，两个坐标都约低 23%。这是敏感性计算，不是另一次实测。在线端还要按请求类型记录有效输出和实际接受量；如果只截取曲线高点，无法知道慢请求、失败或缓存抖动花了多少资源。<cite>[5]</cite><cite>[24]</cite><cite>[26]</cite>
 
-<figure class="research-figure">
-  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto.png' | relative_url }}" alt="SM100 每卡输出吞吐与单用户生成速度的离线估算曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+<figure class="research-figure" style="width:100%;max-width:540px;margin-inline:auto;">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto.png' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto.png' | relative_url }}" alt="SM100 每卡输出吞吐与单用户生成速度的离线估算曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>DeepInfer 原图：SM100 解码。EP64/DP64，128K 上下文，固定三枚草稿、75% 接受率折算。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/decode_pareto.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
 </figure>
 
-<figure class="research-figure">
-  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto_ascend.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto_ascend.png' | relative_url }}" alt="昇腾 950 每卡输出吞吐与单用户生成速度的离线估算曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+<figure class="research-figure" style="width:100%;max-width:540px;margin-inline:auto;">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto_ascend.png' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto_ascend.png' | relative_url }}" alt="昇腾 950 每卡输出吞吐与单用户生成速度的离线估算曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>DeepInfer 原图：昇腾 950 解码。EP64/DP64，同为三枚草稿、75% 折算；纵轴比例不同。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/decode_pareto_ascend.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
 </figure>
 
