@@ -34,5 +34,137 @@
       "dimensions_verified": true,
       "notes": "Same model and runtime, distinct kernel builds; ecosystem companions and online serving block intentionally not shown as mandatory kernel calls. Chip geometry and interconnect artwork are illustrative."
     }
+  },
+  {
+    "id": "deepseek-ascend-original-dsv41-agentic-performance",
+    "path": "/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_agentic_performance.png",
+    "kind": "source-figure",
+    "title": "DeepSeek 报告图 1(a)：Agent 基准对比",
+    "alt": "DeepSeek 与同代模型在 Terminal-Bench 3.0、DeepSWE v1.1、CyberGym 和 Automation-Bench 的分数对比。",
+    "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/assets/dsv41_agentic_performance.png",
+    "source_title": "DeepSeek-V4.1-Flash Technical Report and official model card",
+    "source_date": "2026-09-17",
+    "source_version": "arXiv v1; model-card 314113f8a7dadb388215396ba5fbee2c610a04d6",
+    "source_sections": "Figure 1(a)",
+    "verified_at": "2026-12-04",
+    "rights": "MIT model repository, associated documentation; source PNG unmodified and matches arXiv v1; accompanying notice at /assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-model-card-MIT.txt",
+    "used_by": [
+      "_posts/2026-12-03-deepseek-ascend-cann-cuda-ecosystem.md"
+    ],
+    "status": "active",
+    "sha256": "44deae01cb9ce756c7d622dcf2b55f4a332c25e5e0b9297997519f77e0a7cf52",
+    "bytes": 190736,
+    "width": 3801,
+    "height": 2640
+  },
+  {
+    "id": "deepseek-ascend-original-dsv41-kv-cache",
+    "path": "/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_kv_cache.png",
+    "kind": "source-figure",
+    "title": "DeepSeek 报告图 1(b)：各代模型每 token 的全局 KV",
+    "alt": "DeepSeek V1 为 389120 字节，V3.2 为 48068 字节，V4 Flash 为 3514 字节，V4.1 Flash 为 890 字节。",
+    "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/assets/dsv41_kv_cache.png",
+    "source_title": "DeepSeek-V4.1-Flash Technical Report and official model card",
+    "source_date": "2026-09-17",
+    "source_version": "arXiv v1; model-card 314113f8a7dadb388215396ba5fbee2c610a04d6",
+    "source_sections": "Figure 1(b)",
+    "verified_at": "2026-12-04",
+    "rights": "MIT model repository, associated documentation; source PNG unmodified and matches arXiv v1; accompanying notice at /assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-model-card-MIT.txt",
+    "used_by": [
+      "_posts/2026-12-03-deepseek-ascend-cann-cuda-ecosystem.md"
+    ],
+    "status": "active",
+    "sha256": "b61bf4651d4b163e02fb21d7298bf7b36b810c1da2300cb2d1e498c373793e4b",
+    "bytes": 270933,
+    "width": 3801,
+    "height": 2640
+  },
+  {
+    "id": "deepseek-ascend-original-prefill-pareto",
+    "path": "/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto.png",
+    "kind": "source-figure",
+    "title": "DeepInfer 原图：SM100 预填",
+    "alt": "SM100 每卡非缓存输入吞吐与每步延迟曲线。",
+    "source_url": "https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/prefill_pareto.png",
+    "source_title": "DeepInfer original offline Pareto plots",
+    "source_date": "2026-12-01",
+    "source_version": "DeepInfer 68f0edbe7f273b2465303b014a5b763b0d3643df",
+    "source_sections": "README / Performance benchmarks",
+    "verified_at": "2026-12-04",
+    "rights": "Apache-2.0 DeepInfer repository documentation; source PNG unmodified; accompanying notice at /assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt",
+    "used_by": [
+      "_posts/2026-12-03-deepseek-ascend-cann-cuda-ecosystem.md"
+    ],
+    "status": "active",
+    "sha256": "fee9ec8702f8d88df40fd0b5e7262da8bc0282efbdbcc9c9bd92e4bf27124b1e",
+    "bytes": 97874,
+    "width": 1350,
+    "height": 930
+  },
+  {
+    "id": "deepseek-ascend-original-prefill-pareto-ascend",
+    "path": "/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto_ascend.png",
+    "kind": "source-figure",
+    "title": "DeepInfer 原图：昇腾 950 预填",
+    "alt": "昇腾 950 每卡非缓存输入吞吐与每步延迟曲线。",
+    "source_url": "https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/prefill_pareto_ascend.png",
+    "source_title": "DeepInfer original offline Pareto plots",
+    "source_date": "2026-12-01",
+    "source_version": "DeepInfer 68f0edbe7f273b2465303b014a5b763b0d3643df",
+    "source_sections": "README / Performance benchmarks",
+    "verified_at": "2026-12-04",
+    "rights": "Apache-2.0 DeepInfer repository documentation; source PNG unmodified; accompanying notice at /assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt",
+    "used_by": [
+      "_posts/2026-12-03-deepseek-ascend-cann-cuda-ecosystem.md"
+    ],
+    "status": "active",
+    "sha256": "e9a37a5b7f90e71894d25d11ad58e3ec651e7d2239bed16024a5b4fde8436d0c",
+    "bytes": 101187,
+    "width": 1350,
+    "height": 930
+  },
+  {
+    "id": "deepseek-ascend-original-decode-pareto",
+    "path": "/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto.png",
+    "kind": "source-figure",
+    "title": "DeepInfer 原图：SM100 解码",
+    "alt": "SM100 每卡输出吞吐与单用户生成速度的离线估算曲线。",
+    "source_url": "https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/decode_pareto.png",
+    "source_title": "DeepInfer original offline Pareto plots",
+    "source_date": "2026-12-01",
+    "source_version": "DeepInfer 68f0edbe7f273b2465303b014a5b763b0d3643df",
+    "source_sections": "README / Performance benchmarks",
+    "verified_at": "2026-12-04",
+    "rights": "Apache-2.0 DeepInfer repository documentation; source PNG unmodified; accompanying notice at /assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt",
+    "used_by": [
+      "_posts/2026-12-03-deepseek-ascend-cann-cuda-ecosystem.md"
+    ],
+    "status": "active",
+    "sha256": "1dc936f754e7fa1c7caf27d5b4ceab1b57cd80076fb2a9d5befe3ff28f10950f",
+    "bytes": 108277,
+    "width": 1350,
+    "height": 930
+  },
+  {
+    "id": "deepseek-ascend-original-decode-pareto-ascend",
+    "path": "/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto_ascend.png",
+    "kind": "source-figure",
+    "title": "DeepInfer 原图：昇腾 950 解码",
+    "alt": "昇腾 950 每卡输出吞吐与单用户生成速度的离线估算曲线。",
+    "source_url": "https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/decode_pareto_ascend.png",
+    "source_title": "DeepInfer original offline Pareto plots",
+    "source_date": "2026-12-01",
+    "source_version": "DeepInfer 68f0edbe7f273b2465303b014a5b763b0d3643df",
+    "source_sections": "README / Performance benchmarks",
+    "verified_at": "2026-12-04",
+    "rights": "Apache-2.0 DeepInfer repository documentation; source PNG unmodified; accompanying notice at /assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt",
+    "used_by": [
+      "_posts/2026-12-03-deepseek-ascend-cann-cuda-ecosystem.md"
+    ],
+    "status": "active",
+    "sha256": "844d41b60f75b214ba53ed579afbb06baf68ec30d4d8b2e14534ef0ec9049970",
+    "bytes": 106740,
+    "width": 1350,
+    "height": 930
   }
 ]

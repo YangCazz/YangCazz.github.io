@@ -16,13 +16,28 @@ cover_image: "/assets/images/covers/ai-dev-tools.jpg"
 
 这篇文章把公开材料分成三批：9 月 17 日的 V4.1-Flash 模型技术报告，10 月 17 日的 `-1017` 权重更新，以及 DeepInfer 11 月 28 日列在更新日志、12 月 1 日公开提交的推理优化。12 月 2 日还有一次昇腾初始化修正。它们回答的是模型怎么设计、目前用哪份权重、算子怎么部署三个不同的问题。这里以 **12 月 3 日**为观察截面；本文能核实的这条模型线的最新完整架构报告仍是 9 月的 V4.1-Flash，工程上用更新的 DeepInfer 部署问答和代码补齐。12 月的系统性风险政策也不是新模型报告。<cite>[3]</cite><cite>[4]</cite><cite>[5]</cite><cite>[6]</cite>
 
-## 模型报告里，什么值得先看
+## 先看原报告：模型能力与推理成本是两笔账
+
+<figure class="research-figure">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_agentic_performance.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_agentic_performance.png' | relative_url }}" alt="DeepSeek 与同代模型在 Terminal-Bench 3.0、DeepSWE v1.1、CyberGym 和 Automation-Bench 的分数对比。" width="3801" height="2640" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+  <figcaption>DeepSeek 报告图 1(a)：Agent 基准对比。DeepSeek-AI 原图，未改动。比较的是指定评测设置下的成绩，不是通用 Agent 排名。 <a href="https://arxiv.org/html/2609.19969v1#S0.F1">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-model-card-MIT.txt' | relative_url }}">MIT 许可</a></figcaption>
+</figure>
+
+这张图真正有用的是横着读。V4.1-Flash 在 DeepSWE v1.1 得到 74.2，报告的 Opus-5 是 74.0；换到 Terminal-Bench 3.0，分别是 30.0 和 43.3。只挑第一项会写成“追平”，只挑第二项又会漏掉真实进步。再纵向看报告表 4：**同一个 V4.1-Flash**，换 mini-SWE 和 Codex 脚手架，DeepSWE v1.1 是 74.2 和 65.6，相差 8.6 个百分点。这个差值不能用来给工具排榜，却足够提醒做 Agent 选型的人：模型权重、工具接口、上下文管理和停止条件都属于验收对象。0.2 个百分点也不能在缺少不确定性分析时当作领先。这里引用的是 9 月原报告，不把成绩自动沿用到 10 月的 `-1017`。<cite>[3]</cite><cite>[4]</cite><cite>[25]</cite>
+
 
 V4.1-Flash 报告列出 552B 主干参数、另有 196B Engram 参数，最长上下文 100 万 token；单 token 激活量在 prefill 约 8B、decode 约 16B。总参数量关系到权重怎么放，激活参数量关系到每一阶段做多少工作，两者不能互替，也不能直接算出在线服务显存。<cite>[3]</cite>
 
 **CED 把长输入的主工作留在下半层。** 普通逐层 prefill 从每层自己的隐藏状态生成该层 KV。V4.1 的全局注意力不同：上半部分需要新建全局 KV 的层，可从中点隐藏状态出发，用各自投影权重生成，不必为整段输入完整跑一遍上半层。这个变化不适用于所有局部状态：滑窗注意力仍有逐层状态，解码器用有限后缀回放近似补上。因而是长序列下少做大段 prefill，并不是所有输入首字延迟都直接减半。<cite>[3]</cite>
 
 **CSA2 把“缓存内容”和“选哪一段缓存”拆成两件事。** Full 层生成主 KV 和索引；Reindex 层复用主 KV 和索引键，但重新打分挑 Top-K；Reuse 层连选出的下标也沿用。三种层仍然各自产生当前 query 和局部滑窗 KV。解码时，较早的 Full 层为后续重打分层筛出候选池，后者不必每次扫遍全历史。再加上 FP4 主 KV，论文给出的 **890 B/token** 是常驻 HBM 的全局 KV，约为前代 V4-Flash 的四分之一；同长的持久化缓存约为八分之一，另有滑窗近似回放贡献。890 B × 100 万约 **0.89 GB**，只是按论文口径计算的一条序列的全局缓存载荷，不含模型权重、滑窗驻留、工作区、分配器余量、批量与副本。也不是说注意力全过程都以 FP4 计算。<cite>[3]</cite>
+
+<figure class="research-figure">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_kv_cache.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/dsv41_kv_cache.png' | relative_url }}" alt="DeepSeek V1 为 389120 字节，V3.2 为 48068 字节，V4 Flash 为 3514 字节，V4.1 Flash 为 890 字节。" width="3801" height="2640" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+  <figcaption>DeepSeek 报告图 1(b)：各代模型每 token 的全局 KV。DeepSeek-AI 原图，未改动。单位是 B/token，仅指全局 KV，不是总显存。 <a href="https://arxiv.org/html/2609.19969v1#S0.F1">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-model-card-MIT.txt' | relative_url }}">MIT 许可</a></figcaption>
+</figure>
+
+另一个指标更容易被误读：[报告原图 2](https://arxiv.org/html/2609.19969v1#S1.F2) 中，4K 到 1M 的单 token 解码计算量约增加 25%，但这是按 BF16／FP8／FP4 分别乘 1／0.5／0.25 的**加权 FLOPs**。它不计缓存搬运、通信等待和批调度，不能读成“100 万上下文只慢 25%”。读实现时，可以把[原图 3 的 20＋20 层结构](https://arxiv.org/html/2609.19969v1#S1.F3)、[原图 4 的三种 CSA2 模式](https://arxiv.org/html/2609.19969v1#S2.F4)及[原图 5 的候选池](https://arxiv.org/html/2609.19969v1#S2.F5)对着看：这几张分别解释哪里算、哪些状态跨层复用、哪些位置还需重新打分。它们不是芯片性能测试。<cite>[3]</cite>
 
 两个设计直接改了负载形状：prefill 要少做重复工作，decode 要在很短的每步里搬缓存、找 Top-K、调度专家并做验证。**移植时真正要对齐的，不只是模型文件，还包括这些张量在哪、按什么布局存、什么时候跨卡。** <cite>[3]</cite><cite>[6]</cite>
 
@@ -67,9 +82,43 @@ CUDA 的对照对象应该是一整条路径：CUDA Runtime、NVCC/PTX、cuBLASL
 | 通信与生产运维 | NCCL 设备 API 与 NVLink/RDMA 的路径有明确文档，但跨域调优也依赖拓扑 | HCCL/HCOMM 与超节点组合、URMA 和通信算子为国产集群提供实际路线；相关后端仍有功能边界 | 单域 EP 搬得快，不等于跨域、容错与滚动升级做得同样好；DeepEP-Ascend 的混合域及图捕获限制也不能外推成整个 CANN 的限制。<cite>[9]</cite><cite>[10]</cite><cite>[15]</cite><cite>[22]</cite> |
 | 服务端可替换性 | 若团队已用 CUDA 版框架，改动较少；但特化后的 kernel、权重布局和网络配置都会形成绑定 | 受控的硬件、CANN、框架与模型版本内，可以争取本地适配与第二条供给路径；前提是能拿到真实拓扑和支持 | 我会用同一个 API 合同与验收指标，允许内部用两套最优实现。追求同一个二进制，反而会挡住两边发挥。<cite>[1]</cite><cite>[5]</cite><cite>[12]</cite><cite>[17]</cite> |
 
-先别从图里读一个跨平台倍数。DeepInfer 的官方离线预填是 **4 张 SM100 对 8 张 950**，解码都是 64 张设备，都限制在一个 scale-up 域；prefill、decode 分开量。华为 9 月技术材料的 EP32、128K、DSpark 接受率 0.85 下，给出了 5 ms TPOT 对应 2,469 输出 token/s/卡、10 ms 对应 5,102，同样不含服务调度和框架负载均衡。数字可以帮助复现各自场景，不能拼出精度相同的在线流量成本、能耗、训练速度或全平台排名。我没在匹配的两套硬件上实测。<cite>[5]</cite><cite>[12]</cite><cite>[24]</cite>
+## 读四张官方曲线，先看分母
 
-如果我做选型，会开两张独立成绩单。一张固定同一分词器、权重版本和数值容差，比算子正确性、端到端输出与可迁移成本；另一张允许分别做硬件优化，但固定业务质量底线与请求轨迹。后者把文本／图像、短上下文／长上下文、冷／热缓存分开，报告 p50/p95/p99 首 token 延迟、输出间隔和满足延迟目标的成功请求吞吐，再把空转和失败请求计入每百万合格输出 token 的成本。批不变和固定 seed 先验证**单后端的可重复性**，不能当作两个后端逐 bit 一致的证明。<cite>[5]</cite><cite>[24]</cite>
+**预填原图：每卡处理未命中前缀缓存的 token，对应每个 prefill step 的耗时。** 两边都在各自一个 scale-up 域内扫批量，但 NVIDIA 用 4 张设备、昇腾用 8 张。横轴不是首 token 延迟，也没有覆盖整段冷缓存请求的排队、视觉编码和 KV 传输。以图里的吞吐乘卡数，只能换算该离线配置的聚合速率，不能换算服务容量。<cite>[5]</cite><cite>[24]</cite>
+
+<figure class="research-figure">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto.png' | relative_url }}" alt="SM100 每卡非缓存输入吞吐与每步延迟曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+  <figcaption>DeepInfer 原图：SM100 预填。EP4/DP4，128K 总上下文，图中标注为每个 DP rank 的 prefill 批量。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/prefill_pareto.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
+</figure>
+
+<figure class="research-figure">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto_ascend.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto_ascend.png' | relative_url }}" alt="昇腾 950 每卡非缓存输入吞吐与每步延迟曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+  <figcaption>DeepInfer 原图：昇腾 950 预填。EP8/DP8，128K 总上下文；与 SM100 子图轴范围不同。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/prefill_pareto_ascend.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
+</figure>
+
+**解码原图：两边都是 64 张设备，仍不是在线对照。** 固定 131,072 上下文、三枚草稿，脚本用实测 steps/s 乘 `1 + nextn × acceptance` 换算单用户速度，再结合并发与 CP 得到每卡吞吐。75% 是传入画图程序的假设，两条轴都受它影响。按同一公式、假设 step 耗时和并发不变，把接受率从 75% 改成 50%，每步折算从 3.25 降到 2.50 token，两个坐标都约低 23%。这是敏感性计算，不是另一次实测。在线端还要按请求类型记录有效输出和实际接受量；如果只截取曲线高点，无法知道慢请求、失败或缓存抖动花了多少资源。<cite>[5]</cite><cite>[24]</cite><cite>[26]</cite>
+
+<figure class="research-figure">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto.png' | relative_url }}" alt="SM100 每卡输出吞吐与单用户生成速度的离线估算曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+  <figcaption>DeepInfer 原图：SM100 解码。EP64/DP64，128K 上下文，固定三枚草稿、75% 接受率折算。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/decode_pareto.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
+</figure>
+
+<figure class="research-figure">
+  <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto_ascend.png' | relative_url }}"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto_ascend.png' | relative_url }}" alt="昇腾 950 每卡输出吞吐与单用户生成速度的离线估算曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
+  <figcaption>DeepInfer 原图：昇腾 950 解码。EP64/DP64，同为三枚草稿、75% 折算；纵轴比例不同。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/decode_pareto_ascend.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
+</figure>
+
+华为 9 月报告另有一组 EP32、128K、假设接受率 0.85 的 TPOT 与吞吐数据。它不含服务调度及框架负载均衡，既不是上述 EP64 曲线的第二次复现，也不能拿来补出某个线上跨平台倍率。<cite>[12]</cite>
+
+## 从跑通到可替换，我会怎么验收
+
+| 测试 | 固定什么、记录什么 | 失败意味着什么 |
+| --- | --- | --- |
+| 同权重对齐 | 固定 `-1017`、分词器、模板、请求和解码设置；先用固定参考序列检查选定位置的 logits、交叉熵和已知的数值与输出约束，再看实际生成的工具调用及结构化输出。记录 4K／128K／近 1M、文本／图像和冷／热两种缓存的差异。 | 仓库的短／长 PPL golden 按平台、负载和 DP rank 存储，测的是各后端对自己生成序列的回归指纹，即使各自通过也不能替代同输入的正确性检查。<cite>[24]</cite> |
+| 同延迟约束下的有效吞吐 | 回放同一批到达时间、输入/输出长度和前缀复用关系，逐级加并发。分别记排队、视觉编码、prefill、KV 交接和 decode；报告 p95/p99 TTFT、token 间隔、超时和成功率。以**同时满足质量与延迟门槛**的成功请求计算有效吞吐和每百万有效输出 token 成本。 | 算子峰值高但业务吞吐低，先查阶段配比、KV 热度、草稿接受率和跨域压力，而不是先归因于芯片。<cite>[6]</cite><cite>[24]</cite><cite>[26]</cite> |
+| 不换业务的升级，与不换硬件的换模 | 分别更换一个驱动／运行时版本、部署一个新 checkpoint 或另一模型；记录出包到通过验收的耗时、重写的内核、开关回退、能否定位一次人为制造的尾延迟异常。 | 如果同一模型很快，但换模、升级和追根因都要回到硬件团队，就仍然是经过特调的交付路径，不能当作生态可替换。 |
+
+这三层里，本文的代码证据主要覆盖第一层的实现和回归入口，四张原图补上第二层的**离线基线**，第三层没有同场数据。我没有在匹配硬件上重跑这些实验，不据此给 CANN 和 CUDA 排统一的代际、性价比或能效名次。
 
 ## 我会押注什么
 
@@ -103,4 +152,6 @@ CUDA 的对照对象应该是一整条路径：CUDA Runtime、NVCC/PTX、cuBLASL
 22. NVIDIA，NCCL 设备发起通信（设备端 API 自 v2.28 引入，文档分版本）。<https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/deviceapi.html>
 23. NVIDIA，CUDA GPU Compute Capability，滚动产品表，未标独立发布日期。<https://developer.nvidia.com/cuda/gpus>
 24. DeepSeek-AI，DeepInfer 离线 benchmark 与 PPL 回归，`68f0edb`，2026-12-02。[固定版本测试说明](https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/examples/README.md)。
+25. DeepSeek-AI，V4.1-Flash 官方模型卡随 2026-09-10 发布；图 1 的两个 PNG 与 2026-09-17 的 arXiv v1 文件一致。[模型卡与许可](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/314113f8a7dadb388215396ba5fbee2c610a04d6/README.md)、[报告图 1](https://arxiv.org/html/2609.19969v1#S0.F1)、[报告表 3](https://arxiv.org/html/2609.19969v1#S5.T3)、[报告表 4](https://arxiv.org/html/2609.19969v1#S5.T4)。
+26. DeepSeek-AI，DeepInfer 昇腾与 SM100 离线曲线与脚本，随 2026-12-01 性能更新公开。[曲线原出处](https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/README.md#performance-benchmarks)、[折算公式](https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/examples/sweep/plot_pareto.py#L58-L75)。
 {: .references }
