@@ -1,0 +1,38 @@
+[
+  {
+    "id": "deepseek-ascend-dual-backend-atlas-v1",
+    "path": "/assets/images/research/20261203/deepseek-ascend-ecosystem/dual-backend-atlas-v1.jpg",
+    "kind": "generated-illustration",
+    "title": "DeepSeek 双后端生态拼图",
+    "alt": "DeepInfer 上方承接 V4.1 Flash，下面分成 NVIDIA SM100 和昇腾 950DT 的算子、编译运行时与通信层；服务缓存和路由列为单独配套。",
+    "source_url": "https://github.com/deepseek-ai/DeepInfer/tree/68f0edbe7f273b2465303b014a5b763b0d3643df/vendor",
+    "source_title": "DeepInfer 双后端构建与 vendor 锁定、NVIDIA 与华为相关运行时文档",
+    "source_date": "2026-12-02",
+    "source_version": "DeepInfer 68f0edb",
+    "source_sections": "scripts/build_vendor.sh; vendor gitlinks; deployment Q&A",
+    "verified_at": "2026-12-04",
+    "rights": "Original editorial atlas; not a product photo, a vendor figure, a package diagram, or a benchmarking chart.",
+    "used_by": [
+      "_posts/2026-12-03-deepseek-ascend-cann-cuda-ecosystem.md"
+    ],
+    "status": "active",
+    "sha256": "768a67cbdd44a1046c0f0c6eee8147ce893ca45ad319e1956eaba38356cc1a46",
+    "bytes": 256110,
+    "width": 1440,
+    "height": 960,
+    "generation": {
+      "tool": "image_gen.imagegen",
+      "model_version": "not exposed; not verified",
+      "date": "2026-12-04",
+      "prompt": "Generate ONE professional editorial illustration, landscape 16:9, a technically accurate ecosystem atlas accompanying a Chinese HN-style engineering blog. This is NOT a paper's figure: go for sophisticated architectural exploded layers, cross-section of two parallel hardware/software engineering bridges, restrained semi-isometric geometry, subtle paper white and muted technical cyan/indigo and copper accents, deliberate generous spacing, exceptionally readable high-contrast labels, not science fiction. Use only the exact specified English labels, rendered as typeset short words, no pseudo-text, logos, watermark, extra names, performance bars, dates or arrows between vendors. Main central top two overlaid translucent plates with exact labels \"DeepSeek V4.1 Flash\" and \"DeepInfer\"; no arrows or hierarchy between different inference engines. Clean horizontal fork below them leading to two clearly separated alternative stacks, top-to-bottom. Two stacks same amount of space, no visual winner: LEFT labels from near top down: \"DeepGEMM / DeepEP\" (one platform), \"CUDA / NCCL\", \"Blackwell SM100\". RIGHT labels from near top down: \"DeepGEMM-Ascend\" with \"DeepEP-Ascend\" (same layer, on separate lines), \"CANN / HCCL\", \"Ascend 950DT\". Make it obvious the same model runs via two different optimized backend paths, not CANN running on CUDA and not the named communication libraries required by every DeepInfer path. Label the lower layers as ecosystem context rather than mandatory call chain: a small caption below the two columns, exact \"Platform ecosystem\". Within the slabs show subtle SRAM/HBM lattice textures, layered translucent blocks, and interconnect traces, not network diagrams or abstract organisms. Large labels must be legible on a website at 760 px image width; keep margins at least 7%, reading hierarchy clear. Palette light warm off-white with slate and one copper lane / one cyan lane; no fluorescent light or cardstock collage. Highest fidelity print-like engineering illustration.",
+      "revision_prompt": "Revise this SAME engineering ecosystem artwork as a more complete Architecture Atlas, keep beautiful clear semi-isometric translucent schematic composition, lineweights, warm white ground and color family. Create a taller 3:2 or approximately 16:10 landscape (do not squash text). Maintain huge clear printed short English labels, both stacks as equal visually. Use EXACT text listed here (no nonsense, no brand marks, no extra labels HBM or logos unless specified). TOP center: \"DeepSeek V4.1 Flash\" → a wide plate \"DeepInfer\"; directly below, a shared-build plate \"FlashMLA / DeepSelect\", visually joined to the engine, BEFORE the left right fork. Just to upper right, small separate grey explanatory inset \"Serving layer\" and below \"KV storage / routing\", not connected as an included module. BELOW the fork each lane four distinctly separated thin slabs with hardware at bottom. BLUE LEFT from top to bottom: \"DeepGEMM / DeepEP\", \"NVCC / CUDA Runtime\", \"NCCL / NVLink\", \"Blackwell SM100\". COPPER RIGHT from top to bottom: \"DeepGEMM-Ascend\" and \"DeepEP-Ascend\" on two short lines in same slab, \"Ascend C / CANN Runtime\", \"HCCL / HCOMM\", \"Ascend 950DT\". Add one small low-contrast label outside right slabs \"GE / TorchNPU\" marking ecosystem companions rather than another forced link. Add one OUTSIDE left slabs \"CUTLASS / Nsight\". Outside labels are optional if spacing would be cramped, but all main slab labels must stay. The lanes never connect to one another and preserve the common root. No arrows for quantities or manual diagram legend other than optional short footer \"Engineering ecosystem\". Visual technical-blog editorial, not an academic equation figure, axes or score chart. Ensure architecture reading at 800 px width, and no blurry letters or overlap. No semiconductor package dimensions or literal equipment photograph.",
+      "concept_reference_sha256": "f91981ec5df3d846fc55f197c4df4a6ea9a8a4c7fa314c8fe356b8adf9ec7925",
+      "postprocessing": "Original generated PNG encoded as a web JPEG."
+    },
+    "validation": {
+      "labels_visually_checked": true,
+      "dimensions_verified": true,
+      "notes": "Same model and runtime, distinct kernel builds; ecosystem companions and online serving block intentionally not shown as mandatory kernel calls. Chip geometry and interconnect artwork are illustrative."
+    }
+  }
+]
