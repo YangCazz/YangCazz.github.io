@@ -11,132 +11,93 @@ tags:
 - AI Agent
 - LLM
 - Harness Engineering
-excerpt: 区分 DeepSeek 的开放权重发布门槛、国内监管与企业联合声明，厘清 RSA-2048 传闻，并提出关于独立复核、系统验收与密码迁移的判断。
-image: "/assets/images/covers/deepseek-systemic-risk-20261204.jpg"
-cover_image: "/assets/images/covers/deepseek-systemic-risk-20261204.jpg"
+excerpt: 同一个模型，为什么网页能上线，权重却不一定能开放？从一台影像工作站说起，再看 RSA-2048 传闻能支持什么判断。
+image: "/assets/images/covers/deepseek-systemic-risk-20261204-v2.jpg"
+cover_image: "/assets/images/covers/deepseek-systemic-risk-20261204-v2.jpg"
 ---
 
 ## 引言
 
-我支持 DeepSeek 把网页/API 与开放权重分开评估，但不认为公司写出一条红线，就已经证明自己能守住它。**发布权重以后，厂商不能统一收回已下载的副本。决定因此不仅影响它自己的用户，还影响没参与这场决策的人。** 谁能核验风险？谁能提出异议？如果证据不足，谁有权叫停？这些问题比“DeepSeek 以后还开不开源”更值得关注。
+假设给医院做一个影像工作站：模型一开始只读报告，后来业务方希望它能把结构化结果写回系统。模型没换，但我会要求重新验收。不是因为它突然变聪明了，而是它原来答错了，最多给人看见一段错话；现在如果写错，错误就可能落进另一个病例的记录里。
 
-本文讨论的是 DeepSeek 透明度中心公开、封面署期 2026 年 12 月的《DeepSeek AI 系统性风险管理政策摘要》<cite>[1]</cite>。它不是国家条例，也不是某个模型的安全认证。同期的密码新闻也须另算：八家厂商呼吁加快后量子迁移<cite>[2]</cite>，但这不构成 RSA-2048 已被实际破解的证据。两件事没有已证实的因果联系；把它们放在一起，是因为它们对同一个决策问题给出了方向不同的答案：**难以收回的新能力，要在发布前举证；难以替换的旧基础设施，要在有足够证据判定失守之前做好准备。**
+我读 DeepSeek 12 月公开的《AI 系统性风险管理政策摘要》，最在意的也是这种变化：权重给下游以后，原来负责兜底的人还在不在？文件不是国家条例，也没有说下一代模型不开放。它做了一个更具体的区分：自营服务和可下载权重，不能拿同一份评测结论放行。<cite>[1]</cite>
 
-本文按四部分展开：
+## 下载权重时，哪些东西下载不到？
 
-- **[发布机制](#ds-release)**：区分网页/API 和开放权重的评估边界。
-- **[治理边界](#ds-governance)**：对照国内规章、技术框架与行业承诺。
-- **[密码证据](#ds-rsa)**：拆开公开理论结果、机构评估与迁移倡议。
-- **[未来判断](#ds-outlook)**：提出能被后续证据推翻的判断。
+既然模型一样，为什么不能共用一次安全评估？网页和 API 是 DeepSeek 自己运行的。出了问题，可以限制账号、关掉功能、换版本。下载到本地的是权重，不包含那套在线服务才有的防护和运营措施。厂商能更新下载页，却不能让别人的旧副本一夜之间停跑。反过来，已经从在线服务流出去的内容也收不回来；托管服务只是多了干预手段，并不是天然安全。<cite>[1]</cite>
 
-<div id="ds-release" style="scroll-margin-top: 6rem;"></div>
-
-## 政策改变了什么：发布对象不再只是模型
-
-DeepSeek 的摘要针对网络攻击、化学与生物风险、有害操纵和失控四类系统性风险。评测既问模型能做什么，也问它倾向于做什么，以及措施实施后还剩多少风险。工具权限、运行环境、接触到模型的用户，都可能改变答案。它不是产品质量、个人信息、版权或行业安全的总清单。
-
-政策的关键是同一模型、两个评估对象。**网页/API** 由 DeepSeek 运行，厂商可以在模型之外监测和限制访问，也能调整或停用服务；**开放权重**则可能被下游独立运行，厂商服务层的护栏不会随权重交付。因此，拟开放权重的候选模型，在全部四类风险上都要按不依赖服务层护栏的形态评估。这不等于从权重中移除训练形成的安全行为。对双渠道候选，先作服务渠道的接受度判断，再作权重渠道的判断；前者不是后者的许可证。见政策摘要 II.1、II.4 节<cite>[1]</cite>。
+按摘要，所有拟开放权重的候选模型，都要在不依赖厂商服务层护栏的条件下，评估网络攻击、化学与生物风险、有害操纵和失控。这里移出评估的是服务层防护，不是抹去训练留在权重里的安全行为。同一个模型若同时考虑两个渠道，先判断自营服务的风险能否接受，再另行判断权重发布。服务能上线，不代表权重可以下载。<cite>[1]</cite>
 
 <figure class="research-figure research-figure--scientific">
-  <img src="{{ '/assets/images/research/20261204/deepseek-systemic-risk/release-gates.svg' | relative_url }}" alt="结构图：服务先独立判断，开放权重另设发布关口" loading="lazy" decoding="async">
-  <figcaption>图 1｜按政策摘要 II.1–4、VII 节重绘。一个渠道通过不意味另一个通过。</figcaption>
+  <img src="{{ '/assets/images/research/20261204/deepseek-systemic-risk/release-gates-v2.svg' | relative_url }}" alt="同一个候选模型分别接受自营服务和开放权重评估，前者包含服务层护栏，后者不依赖它。" width="1536" height="1024" style="width:100%;height:auto;" loading="lazy" decoding="async">
+  <figcaption><strong>同一模型的两道发布关。</strong> 水平箭头是各渠道的判断顺序。通过服务评估不代表权重获准发布。依据 DeepSeek 摘要 II、VII 节。 <a href="{{ '/assets/images/research/20261204/deepseek-systemic-risk/release-gates-v2.svg' | relative_url }}">打开矢量原图</a>。</figcaption>
 </figure>
 
-| 档位 | 按风险领域对照 | 发布判断 |
-|:---|:---|:---|
-| L1 | 低于最强的可比开放权重参考模型 | 在通用评测和接受度要求下，可以提供服务或开放权重 |
-| L2 | 达到或超过开放权重参考上沿，但低于前沿参考集 | 发布前做红线分析；满足缓解与批准等条件。开放权重须完成其渠道评估并考虑分阶段发布 |
-| L3 | 达到或超过该领域的前沿参考集 | 先做红线分析；开放权重须证明残余风险与红线之间有充分安全裕度，并留存证据。服务也不是自动放行 |
+L1、L2、L3 是**按风险领域**做的比较，依次对应低于最强可比开放权重模型、达到或超过它但低于受控前沿、达到或超过受控前沿。它不是一张总榜，也没有给出一条同行都适用的分数线。L2、L3 和对标不明确的情况都要做红线分析；若可能触及某项红线，就按 L3 处理。L2 及以上的开放权重发布要经委员会批准；L3 还得有证据说明缓解后的风险离红线有足够余量，并把依据存档。<cite>[1]</cite>
 
-对标结果不明确也要分析红线；如果分析显示可能达到红线场景，就按 L3 处理。L2 及以上的开放权重须经公司人工智能科技伦理委员会批准。这里的分级不是模型总榜排名，更不是某一条榜单分数。DeepSeek 声明会委托独立第三方评估，并在模型卡披露评测结果摘要与发布理由；**公开摘要能证实的是它承诺怎么做，不能据此核验某个模型的等级、评估结论或下一次是否开放权重。** 政策摘要 II.2、VI、VII 节<cite>[1]</cite>
+按同行评估有用，但不能拿同行做兜底。假如每一家的新版本只比市面上最强的开源模型多一点能力，单次看似不算跃迁；连续几个版本，把成本压低、把操作变简单后，原先只有少数团队能做的事就可能变得普遍。DeepSeek 已把累积影响纳入框架，至少每年评估一次。我会在分发方式变了、关键能力的获取成本显著下降时再补做一次，不等年度复盘。<cite>[1]</cite>
 
-<div id="ds-governance" style="scroll-margin-top: 6rem;"></div>
+## 谁能检查那份发布决策？
 
-## 国家办法管责任，企业框架管决策
+国内《生成式人工智能服务管理暂行办法》关注的是面向境内公众的服务及提供者责任。其中，第 17 条针对具有舆论属性或者社会动员能力的服务规定安全评估和算法备案；直接调用已备案模型的应用或功能，网信办另有地方登记口径。内部研发不落入该办法的公众服务范围，并不免除数据和行业义务。生成合成内容的标识要求又是另一件事。全国网安标委的《人工智能安全治理框架 3.0》属于技术治理文件，也不是 DeepSeek 红线引用的那份研究框架。<cite>[2]</cite><cite>[3]</cite><cite>[4]</cite><cite>[5]</cite><cite>[6]</cite>
 
-把所有文件归到“AI 安全监管”名下，会把强制义务、研究参考、企业自律和产业协作混成一件事。
+2024 年首尔峰会上，OpenAI、Anthropic、Google、智谱等企业作过一项自愿承诺：严重风险压不到可接受的范围，极端情况下就不开发或部署。官方名单没列 DeepSeek。可以用它来比较公司如何设门槛，不能把两份文件当成同一组签署人的决定。<cite>[7]</cite>
 
-| 原始文件 | 性质 | 它解决的问题 |
-|:---|:---|:---|
-| 《生成式人工智能服务管理暂行办法》<cite>[3]</cite> | 国内部门规章，2023 年 8 月 15 日施行 | 面向境内公众提供生成式 AI 服务时，提供者承担什么义务。第 17 条对具有舆论属性或社会动员能力的服务规定安全评估与算法备案 |
-| 《人工智能生成合成内容标识办法》<cite>[4]</cite>及配套强制性国家标准 | 标识管理规范及技术要求，2025 年 9 月 1 日同步实施 | 如何识别生成合成内容，不回答模型能否开放权重 |
-| 全国网安标委《人工智能安全治理框架 3.0》<cite>[5]</cite> | 2026 年 9 月发布的技术治理框架 | 帮助识别和治理风险；不同于 DeepSeek 红线分析参考的安远 AI 与上海人工智能实验室研究框架 2.0<cite>[6]</cite> |
-| 首尔峰会前沿 AI 安全承诺<cite>[7]</cite> | 2024 年英韩峰会促成的企业自愿承诺 | 为严重风险设阈值；极端情况下风险不能充分缓解，就不开发或部署。官方名单列有 OpenAI、Anthropic、Google、智谱等，未列 DeepSeek |
-| 八家公司后量子密码联合声明<cite>[2]</cite> | 2026 年 12 月 2 日产业联合倡议 | Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 支持加快按 NIST 标准迁移，不宣布任何密码算法被破解 |
+真正难办的是，厂商既掌握材料，又决定哪些材料能给别人看。DeepSeek 说会委托独立评测，并在模型卡给出结果摘要和发布理由。下一次发版，我会先看两样东西：**评测对象是不是实际放出去的那个版本，评测没覆盖什么有没有写出来。** 这两样都没有，一句“通过评测”很难支撑下一步判断。<cite>[1]</cite>
 
-对开发者而言，两个边界特别实际：其一，未面向境内公众提供的内部研发和应用不落入《暂行办法》的适用范围，但并不因此免于数据保护、个人信息和行业义务。其二，接入已备案 API 不等于自己的应用免于责任；2026 年 11 月网信办公告<cite>[8]</cite>明确区分模型服务备案和直接调用已备案模型的应用或功能登记。对 DeepSeek 而言，通过内部发布评审也不替代外部合规。
+不必把有风险的测试细节放上网。模型版本、评估范围、局限和为什么放行应该公开；证据本身可以给没有直接商业利害的评审方，在受控条件下复核。这样做也能防止另一件事：拿安全当理由无限期收紧独立研究和本地部署。托管模式便于停用，并不能替代开放权重带来的独立检查能力；决定限制开放的人，也应说明被限制的能力和已有替代选项。
 
-**我的判断：企业自评与公共监督要各做一件不同的事。** 企业最了解模型和运行环境，应当对具体发布签字；外部不能只看一张厂商自制的“安全合格证”，应能验证依据，并有不受厂商单方面控制的异议渠道。合理的安排是对公众披露结论、范围、局限和改判条件；对具备资质且利益独立的评审者，受控提供足以复核的证据。既不要求把危险细节向公众公开，也不让“信息敏感”变成所有争议都不可核验的理由。
+## RSA-2048 的消息，究竟说了什么？
 
-<div id="ds-rsa" style="scroll-margin-top: 6rem;"></div>
-
-## RSA-2048：争议不在要不要迁移，而在证据能支持什么行动
-
-<figure class="research-figure research-figure--scientific">
-  <img src="{{ '/assets/images/research/20261204/deepseek-systemic-risk/rsa-evidence.svg' | relative_url }}" alt="证据时间线：理论成果、政府评估、迁移倡议不等于 RSA 已破" loading="lazy" decoding="async">
-  <figcaption>图 2｜日期按原文标注。机构对未详披露事项的评估不等于对 Anthropic 论文的逐项结论。</figcaption>
-</figure>
-
-**11 月 30 日，研究和独立初评。** CIRG 的初评<cite>[9]</cite>讨论的是 Anthropic 在结构格问题上的理论进展，不是 RSA 大整数分解。在当前 ML-KEM、ML-DSA 的标准参数下，评审组判断，新方法仍比此前已知方法需要多得多的计算资源。英国 NCSC 12 月 1 日的评估<cite>[10]</cite>未认为它对标准化、已部署的这两种算法构成实际威胁，并维持迁移建议。渐近结果问的是参数按特定方式增长时复杂度如何变化，不直接回答今天部署的参数是否失守。
+这几天容易把三条消息读成一条。11 月 30 日，Anthropic 公布的是**格密码的理论研究**，不是 RSA 大整数分解。CIRG 和英国 NCSC 的评估是：即便理论上对某些参数增长情形有改进，用到现行 ML-KEM、ML-DSA 的参数上，新方法所需资源仍远超实际可用范围。结果值得跟，但不是部署中的算法已被攻破。<cite>[8]</cite><cite>[9]</cite>
 
 <figure class="research-figure research-figure--scientific">
   <a href="https://x.com/AnthropicAI/status/2127538548119339339"><img src="{{ '/assets/images/research/20261204/deepseek-systemic-risk/x-anthropic-lattice.jpg' | relative_url }}" alt="Anthropic 在 X 发文介绍格密码研究，原帖开头截图节选" loading="lazy" decoding="async"></a>
   <figcaption><strong>Anthropic 原帖节选</strong>（2026-11-30，X 官方嵌入页截图）。截图说明研究对象，技术结论以评审材料为准。<a href="https://x.com/AnthropicAI/status/2127538548119339339">查看原帖</a>。</figcaption>
 </figure>
 
-**12 月 2 日，政府声明与厂商倡议。** ONCD、NSA 和 CISA 联合声明<cite>[11]</cite>称获得了影响部分在用密码系统安全的披露，同时评估近期进展不会造成即时、广泛的威胁。声明没有列出具体受影响的算法，也没有把那些披露逐项等同于 Anthropic 的公开论文；八家公司同日表达的是加速迁移的立场。**截至发稿，所核对的公开原始材料没有证实在实用资源条件下破解规范实现的 RSA-2048。** 这不是对未公开结果的断言，也不是对所有 RSA 实现、密钥管理或配置的担保。
+12 月 2 日，美国 ONCD、NSA 和 CISA 表示收到过涉及部分在用密码系统的披露，公开评估未见即时、广泛的威胁。声明没有逐项公布受影响的算法，也没把这些披露与 Anthropic 公布的论文一一对应。同日，OpenAI、Anthropic、Google 等八家公司支持加快迁移到 NIST 的后量子密码标准。**两份声明加起来，也不是 RSA-2048 已被实际破解的证据。** 这是公开证据的边界，不是对未公开结果的断言。<cite>[10]</cite><cite>[11]</cite>
 
 <figure class="research-figure research-figure--scientific">
   <a href="https://x.com/OpenAI/status/2128337212819357795"><img src="{{ '/assets/images/research/20261204/deepseek-systemic-risk/x-openai-pqc.jpg' | relative_url }}" alt="OpenAI 在 X 转发八家公司后量子密码联合声明，原帖开头截图节选" loading="lazy" decoding="async"></a>
   <figcaption><strong>OpenAI 原帖节选</strong>（2026-12-02，X 官方嵌入页截图）。这是迁移倡议，不是对 RSA-2048 的破译公告。<a href="https://x.com/OpenAI/status/2128337212819357795">查看原帖</a>。</figcaption>
 </figure>
 
-工程决策要区分三层：**算法受到实用攻击**，影响的是一类系统；**某个实现或配置有缺陷**，先定位受影响的版本和部署；**某把私钥泄露**，先按事件响应处理吊销、换钥和影响范围。三者不需要同一份证据，也不应得到同一份迁移指令。看见 RSA 证书，也不等于连接用 RSA 做密钥交换：TLS 1.3<cite>[12]</cite>已移除静态 RSA 密钥交换，仍可用 RSA 签名做认证。NIST FIPS 203、204、205<cite>[13]</cite>分别规范密钥封装或数字签名，不能当成“一键替换 RSA”的同一种组件。
+<figure class="research-figure research-figure--scientific">
+  <img src="{{ '/assets/images/research/20261204/deepseek-systemic-risk/rsa-evidence-v2.svg' | relative_url }}" alt="三类公开材料各自回答不同的问题：格密码理论结果、政府对披露的评估、企业迁移倡议；都没有证明 RSA-2048 被实破。" width="1536" height="1024" style="width:100%;height:auto;" loading="lazy" decoding="async">
+  <figcaption><strong>三类公开证据。</strong> 颜色区分研究、机构评估和行业倡议，编号是阅读顺序，不表示后一份文件由前一份研究引起。 <a href="{{ '/assets/images/research/20261204/deepseek-systemic-risk/rsa-evidence-v2.svg' | relative_url }}">打开矢量原图</a>。</figcaption>
+</figure>
 
-**我的判断：不应因这波传闻仓促停用 RSA，也不应拿“尚未公开实破”推迟准备。** 假设一套医院数据系统要求部分信息再保密十年，供应商改造和验证要三年。今天可能被留存的密文，风险窗口不能只按下一次设备换代算；而一个离线设备的签名验真，要考虑的是旧设备多年后还能不能安全接收更新，不是把通信加密方案照搬过去。先把数据寿命、设备寿命、升级路径和密码用途列清楚，再按业务场景做迁移测试。NIST 密码敏捷性指南<cite>[14]</cite>提供通用工程参考，不代替具体地区和行业的合规核对。
+工程上没必要对着传闻仓促换钥，但“等有人证明实破再开始准备”也不可靠。举个例子：一套设备用 RSA 证书做身份认证，不代表它也用 RSA 建立会话密钥。TLS 1.3 已去掉静态 RSA 密钥交换，还能使用 RSA 签名做认证。NIST 的 ML-KEM 用于密钥封装，ML-DSA 和 SLH-DSA 用于签名，不能把它们当成能互换的配置项。<cite>[12]</cite><cite>[13]</cite>
 
-<div id="ds-outlook" style="scroll-margin-top: 6rem;"></div>
+如果我负责这类系统，会先查两处：需要长年保密的数据走什么传输链路，服役多年的离线设备又怎样验证软件更新。前者关心密文今天被留存，未来是否还能保密；后者关心旧设备多年后能不能验证新版、撤下旧密钥。盘点时把算法、库和版本、证书链、供应商能不能升级分开记，先在隔离环境做兼容验证。算法的数学安全性、某个实现的缺陷，以及某把私钥泄露，要求的处置不同。<cite>[14]</cite>
 
-## 现状与未来：我会用什么证据修正判断
+## 下一版，比这份摘要更重要
 
-我最担心的并不是“所有模型突然变成闭源”，而是**渐渐只有少数厂商既能决定哪些能力开放，又能解释为什么开放或不开放。** 闭源服务能执行限权、监测和停用，却不保证所有危害可撤回：服务一旦输出敏感结果，或未发布权重遭未经授权披露，控制会减弱。过度依赖托管服务也会让独立验证和数据本地治理更难。反过来，全面开放也不等于公共利益最大：一旦无法收回，新增的可获得能力会由未参与决策的人分担后果。我更支持分层发布、可复核的判断依据，以及为本地部署和独立研究保留真实可用的选项。门槛既要挡住严重风险，也不能变成保护市场地位的借口。
+我的预期不是 DeepSeek 从此关上开放权重这扇门，而是同代模型在不同渠道上，越来越可能有不同的上线时间、工具权限和能力范围。要判断这是不是治理措施，还是只给商业差异化找理由，就看接下来几代模型的卡片能不能解释：哪个风险促成了差异、采用了什么措施、什么证据会让决定改变。如果同代前沿能力长期同步开放，又有独立评估支撑，那我会修正这个预期。
 
-还要给“跟同行比较”设一道反证。假设每个版本只让一种能力更便宜一点，单次看起来都没有远超同行；几轮之后，成本和使用门槛可能已经跨过了组织真正能承受的范围。这是相对门槛的局限，并不等于 DeepSeek 忽略了它：摘要明确说会估计边际贡献，并至少每年看一次累积贡献。**我不同意只在表格里看到一行“已评估”就放心。** 对会显著扩大工具权限、改变分发方式或降低能力获取成本的版本，应加做一次针对组合效果的复评，并说明什么信号会暂停发布。政策摘要 II.3、V 节<cite>[1]</cite>
+密码这边，我更担心供应商不再维护、证书链换不了、老设备不能升级，最后拖延的不是选算法，而是整个迁移。这个判断也有前提：如果出现经独立验证、对现用参数且资源实际可及的突破，应急顺序就要改，不能按原迁移计划慢走。
 
-下面是从发稿算起 **12–24 个月的观察假设，不是厂商路线图**：
+回到开头那台影像工作站。产品要开放写回，我会先拿合成病例检验四件事：它是否默认只读，写回是否另有批准，切换病例之后迟到结果能不能被拒绝，停用之后还能不能产生写入。这四件事过了，比再看一遍模型的通用榜单有用。DeepSeek 下一次要不要公布权重，也应该有这样一组具体、能被质疑的验收依据。
 
-| 我的判断 | 值得观察的证据 | 什么会让我改判 |
-|:---|:---|:---|
-| 前沿发布会更多按能力和渠道拆开，但开放权重不会消失 | 同公司同代模型的 API、开放版本、发布间隔与版本级安全说明 | 可比的最强能力长期继续同步开放，且独立评估支持其风险控制；或开放版本持续退化到不可用，显示实际走向全面集中 |
-| 组织的安全验收会更多针对完整系统，而非只看模型 | 模型未变，但新增写权限、跨系统接口或持久记忆时，是否要求重新审批 | 多个独立评测发现控制部署条件之后，这些变化并未显著改写风险或故障后果 |
-| 密码迁移最大的工程约束会是存量系统和供应商，而不是挑选算法 | 设备可更新性、密钥管理与证书链、跨供应商兼容、老系统退役进度 | 若出现可重复、针对实际参数且资源可及的算法级突破，算法紧急处置将立刻压过正常迁移节奏 |
-
-把这些判断落到一个可执行动作：**下次评审影像站里的 AI 助手，不要只问用哪个模型。** 列清它能读哪个病例、能否写结果、谁批准最终动作、会不会跨出授权病例范围、断开权限后是否还可能继续写入。用合成病例和无效授权验证：默认只读；写回需要独立批准；切换病例后不接收陈旧结果；停用后不再产生新写入，并可追溯已执行动作。这不是在替某个医疗产品下结论，而是在定义比“模型测试通过”更有意义的验收。
-
-## 结语
-
-我最终会用两个问题判断一套治理方案有没有用：**新能力一旦开放，谁还能阻止它扩大影响？旧依赖一旦需要更换，谁能在不打断服务的情况下把它换掉？** 如果答不出，报告写得再完整，也没有把控制权交到真正需要它的人手里。
-
-
-
-*封面为 AI 生成概念插图，非 DeepSeek 官方素材。正文两张 X 截图为官方嵌入页节选，未重绘。*
+*封面为 AI 生成的概念插图，非 DeepSeek 官方图。正文技术图由本文重绘；两张 X 截图为原帖节选，未重绘。*
 
 ## 参考文献
 
-1. 《DeepSeek AI 系统性风险管理政策摘要》。原始发布或机构评估，核查日期：2026-12-04。<https://fe-static.deepseek.com/chat/transparency/a683d4a380e91fbd5582f08ac33b1afc314e51b3d335c5bdf1827cf536498e18.pdf>
-2. 八家厂商呼吁加快后量子迁移。原始发布或机构评估，核查日期：2026-12-04。<https://openai.com/index/joint-statement-post-quantum-cryptography/>
-3. 《生成式人工智能服务管理暂行办法》。原始发布或机构评估，核查日期：2026-12-04。<https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm>
-4. 《人工智能生成合成内容标识办法》。原始发布或机构评估，核查日期：2026-12-04。<https://www.cac.gov.cn/2025-03/14/c_1743654685899683.htm>
-5. 全国网安标委《人工智能安全治理框架 3.0》。原始发布或机构评估，核查日期：2026-12-04。<https://www.cac.gov.cn/2026-09/14/c_1791137092283345.htm>
-6. 安远 AI 与上海人工智能实验室研究框架 2.0。原始发布或机构评估，核查日期：2026-12-04。<https://concordia-ai.com/zh-hans/research/frontier-ai-risk-management-framework-2-0/>
-7. 首尔峰会前沿 AI 安全承诺。原始发布或机构评估，核查日期：2026-12-04。<https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024>
-8. 2026 年 11 月网信办公告。原始发布或机构评估，核查日期：2026-12-04。<https://www.cac.gov.cn/2026-11/20/c_1796918603542950.htm>
-9. CIRG 的初评。原始发布或机构评估，核查日期：2026-12-04。<https://cirg.org/statements/1/>
-10. 英国 NCSC 12 月 1 日的评估。原始发布或机构评估，核查日期：2026-12-04。<https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_0.pdf>
-11. ONCD、NSA 和 CISA 联合声明。原始发布或机构评估，核查日期：2026-12-04。<https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/>
-12. TLS 1.3。原始发布或机构评估，核查日期：2026-12-04。<https://www.rfc-editor.org/rfc/rfc9846.html>
-13. NIST FIPS 203、204、205。原始发布或机构评估，核查日期：2026-12-04。<https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips>
-14. NIST 密码敏捷性指南。原始发布或机构评估，核查日期：2026-12-04。<https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final>
-15. Anthropic 在 X 发布格密码研究说明，2026-11-30。<https://x.com/AnthropicAI/status/2127538548119339339>
-16. OpenAI 在 X 发布八家公司联合声明，2026-12-02。<https://x.com/OpenAI/status/2128337212819357795>
+1. DeepSeek：《DeepSeek AI 系统性风险管理政策摘要》，2026 年 12 月；参见 II.1–4、VI、VII 节。<https://fe-static.deepseek.com/chat/transparency/a683d4a380e91fbd5582f08ac33b1afc314e51b3d335c5bdf1827cf536498e18.pdf>
+2. 国家网信办等七部门：《生成式人工智能服务管理暂行办法》，2023-07-13，第 2、17 条。<https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm>
+3. 国家网信办：《关于发布生成式人工智能服务已备案信息的公告（2026 年 9 月至 10 月）》，2026-11-20。<https://www.cac.gov.cn/2026-11/20/c_1796918603542950.htm>
+4. 国家网信办等四部门：《人工智能生成合成内容标识办法》发布说明，2025-03-14。<https://www.cac.gov.cn/2025-03/14/c_1743654685899683.htm>
+5. 全国网安标委：《人工智能安全治理框架 3.0》发布说明，2026-09-14。<https://www.cac.gov.cn/2026-09/14/c_1791137092283345.htm>
+6. 安远 AI、上海人工智能实验室：《前沿人工智能风险管理框架 2.0》，2026-07-19。<https://concordia-ai.com/zh-hans/research/frontier-ai-risk-management-framework-2-0/>
+7. 英国政府：*Frontier AI Safety Commitments, AI Seoul Summit 2024*，2024-05-21；所引名单更新于 2025-02-07。<https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024>
+8. CIRG：*Initial Assessment of Anthropic’s Findings on Lattice Cryptography*，2026-11-30。<https://cirg.org/statements/1/>
+9. 英国 NCSC：*Statement on recent post-quantum cryptography research*，2026-12-01。<https://www.ncsc.gov.uk/sites/default/files/2026-12/NCSC-statement-on-recent-post-quantum-cryptography-research_0.pdf>
+10. ONCD、NSA、CISA：密码与网络安全能力近期进展联合声明，2026-12-02。<https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/>
+11. Amazon 等八家企业：*Joint statement on transition to post-quantum cryptography*，2026-12-02。<https://openai.com/index/joint-statement-post-quantum-cryptography/>
+12. IETF：TLS 1.3，RFC 9846，2026 年 7 月。<https://www.rfc-editor.org/rfc/rfc9846.html>
+13. NIST：后量子密码标准 FIPS 203、204、205 发布说明，2024-08-13。<https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips>
+14. NIST：密码敏捷性白皮书，CSWP 39 upd1，2025-12-19 发布，所引版更新于 2026-06-29。<https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final>
+15. Anthropic：格密码研究发布说明（X 原帖），2026-11-30。<https://x.com/AnthropicAI/status/2127538548119339339>
+16. OpenAI：八家公司后量子密码联合声明（X 原帖），2026-12-02。<https://x.com/OpenAI/status/2128337212819357795>
 {: .references }

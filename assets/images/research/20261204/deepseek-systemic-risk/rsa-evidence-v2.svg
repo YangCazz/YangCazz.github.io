@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title desc"><title id="title">Cryptography news: three kinds of evidence</title><desc id="desc">Public lattice research, government assessment of separate disclosures and an industry migration statement have distinct meanings. None establishes a practical RSA-2048 break.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#0B2045"/></marker></defs>
+<rect width="1536" height="1024" fill="#FFFFFF"/>
+<g font-family="Times New Roman, Liberation Serif, serif">
+<text x="768" y="75" font-size="48" fill="#0B2045" font-weight="700" text-anchor="middle">Cryptography news: three kinds of evidence</text>
+<text x="768" y="118" font-size="26" fill="#0B2045" font-weight="400" text-anchor="middle">Public record, 30 November–2 December 2026</text>
+<path d="M45,149 L1491,149" fill="none" stroke="#8091AA" stroke-width="1.4"/>
+<path d="M85,220 L85,746" fill="none" stroke="#8091AA" stroke-width="1.4"/>
+<circle cx="85" cy="234" r="24" fill="#0B2045"/>
+<text x="85" y="243" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="133" y="243" font-size="28" fill="#0B2045" font-weight="700" text-anchor="start">30 Nov / 1 Dec</text>
+<rect x="337" y="221" width="54" height="70" rx="8" fill="#EDF4FC" stroke="#1767B4" stroke-width="2.5"/>
+<path d="M347,246 L379,246" fill="none" stroke="#1767B4" stroke-width="1.4"/>
+<path d="M347,258 L374,258" fill="none" stroke="#1767B4" stroke-width="1.4"/>
+<path d="M347,270 L369,270" fill="none" stroke="#1767B4" stroke-width="1.4"/>
+<path d="M410,255 L488,255" fill="none" stroke="#0B2045" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="497" y="195" width="970" height="150" rx="8" fill="#EDF4FC" stroke="#1767B4" stroke-width="2.5"/>
+<text x="532" y="240" font-size="32" fill="#0B2045" font-weight="700" text-anchor="start">Published research and review</text>
+<text x="532" y="285" font-size="24" fill="#0B2045" font-weight="400" text-anchor="start">Anthropic: theoretical results on structured lattices.</text>
+<text x="532" y="318" font-size="23" fill="#0B2045" font-weight="400" text-anchor="start">CIRG and NCSC: no practical break of current standards.</text>
+<circle cx="85" cy="447" r="24" fill="#0B2045"/>
+<text x="85" y="456" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="133" y="456" font-size="28" fill="#0B2045" font-weight="700" text-anchor="start">2 Dec</text>
+<rect x="337" y="434" width="54" height="70" rx="8" fill="#EDF8F7" stroke="#087E83" stroke-width="2.5"/>
+<path d="M347,459 L379,459" fill="none" stroke="#087E83" stroke-width="1.4"/>
+<path d="M347,471 L374,471" fill="none" stroke="#087E83" stroke-width="1.4"/>
+<path d="M347,483 L369,483" fill="none" stroke="#087E83" stroke-width="1.4"/>
+<path d="M410,468 L488,468" fill="none" stroke="#0B2045" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="497" y="408" width="970" height="150" rx="8" fill="#EDF8F7" stroke="#087E83" stroke-width="2.5"/>
+<text x="532" y="453" font-size="32" fill="#0B2045" font-weight="700" text-anchor="start">Government assessment</text>
+<text x="532" y="498" font-size="24" fill="#0B2045" font-weight="400" text-anchor="start">ONCD, NSA and CISA discuss disclosures about some systems.</text>
+<text x="532" y="531" font-size="23" fill="#0B2045" font-weight="400" text-anchor="start">The public statement does not identify those algorithms.</text>
+<circle cx="85" cy="660" r="24" fill="#0B2045"/>
+<text x="85" y="669" font-size="27" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="133" y="669" font-size="28" fill="#0B2045" font-weight="700" text-anchor="start">2 Dec</text>
+<rect x="337" y="647" width="54" height="70" rx="8" fill="#FFF2E8" stroke="#F06A22" stroke-width="2.5"/>
+<path d="M347,672 L379,672" fill="none" stroke="#F06A22" stroke-width="1.4"/>
+<path d="M347,684 L374,684" fill="none" stroke="#F06A22" stroke-width="1.4"/>
+<path d="M347,696 L369,696" fill="none" stroke="#F06A22" stroke-width="1.4"/>
+<path d="M410,681 L488,681" fill="none" stroke="#0B2045" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="497" y="621" width="970" height="150" rx="8" fill="#FFF2E8" stroke="#F06A22" stroke-width="2.5"/>
+<text x="532" y="666" font-size="32" fill="#0B2045" font-weight="700" text-anchor="start">Industry statement</text>
+<text x="532" y="711" font-size="24" fill="#0B2045" font-weight="400" text-anchor="start">Eight companies call for faster adoption of NIST standards.</text>
+<text x="532" y="744" font-size="23" fill="#0B2045" font-weight="400" text-anchor="start">The statement recommends migration.</text>
+<path d="M45,813 L1491,813" fill="none" stroke="#8091AA" stroke-width="1.4"/>
+<text x="60" y="873" font-size="32" fill="#0B2045" font-weight="700" text-anchor="start">RSA-2048:</text>
+<text x="243" y="873" font-size="31" fill="#0B2045" font-weight="400" text-anchor="start">These public sources do not establish a practical break.</text>
+<text x="61" y="958" font-size="23" fill="#0B2045" font-weight="400" text-anchor="start">Source: CIRG, UK NCSC, the U.S. agency statement and the eight-company statement.</text>
+</g></svg>

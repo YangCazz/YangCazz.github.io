@@ -1,0 +1,149 @@
+[
+  {
+    "id": "ds-governance-cover-v1",
+    "path": "/assets/images/covers/deepseek-systemic-risk-20261204.jpg",
+    "kind": "generated-illustration",
+    "title": "原蓝色封面",
+    "alt": "同一模型分流的旧封面",
+    "source_url": "https://yangcazz.github.io/2026/12/04/deepseek-systemic-risk-rsa-pqc/",
+    "verified_at": "2026-12-04",
+    "status": "archived",
+    "rights": "Original illustration for this article. No source paper figure or official artwork reproduced.",
+    "used_by": [],
+    "sha256": "2d1f9498e76602b1a8a8c1a8ff83aff6501c878ced877a7b4cc4a6c48b97fc31",
+    "bytes": 166143,
+    "archive_reason": "Superseded by the SF-01 edition; previous URLs and Git history retained.",
+    "generation": {
+      "tool": "image_gen.imagegen",
+      "date": "2026-12-04",
+      "model": null,
+      "prompt": "Original first edition conceptual render: dark backdrop and two release paths. Full prompt not stored in the public repository."
+    }
+  },
+  {
+    "id": "ds-governance-release-v1",
+    "path": "/assets/images/research/20261204/deepseek-systemic-risk/release-gates.svg",
+    "kind": "original-diagram",
+    "title": "初版发布渠道图",
+    "alt": "两条风险判断渠道",
+    "source_url": "https://www.deepseek.com/transparency/",
+    "verified_at": "2026-12-04",
+    "status": "archived",
+    "rights": "Original illustration for this article. No source paper figure or official artwork reproduced.",
+    "used_by": [],
+    "sha256": "9c49c0a0e943dbd4a094aa4450079007e0a9ae40e772bc5fcc66a6c25059ff01",
+    "bytes": 2871,
+    "archive_reason": "Superseded by the SF-01 edition; previous URLs and Git history retained."
+  },
+  {
+    "id": "ds-governance-rsa-v1",
+    "path": "/assets/images/research/20261204/deepseek-systemic-risk/rsa-evidence.svg",
+    "kind": "original-diagram",
+    "title": "初版 RSA 证据图",
+    "alt": "RSA 与三条消息的证据边界",
+    "source_url": "https://cirg.org/statements/1/",
+    "verified_at": "2026-12-04",
+    "status": "archived",
+    "rights": "Original illustration for this article. No source paper figure or official artwork reproduced.",
+    "used_by": [],
+    "sha256": "3d21e71d2deb17a3dcff5dacfe6d68266bfed83740d84ab81a775df40f895999",
+    "bytes": 3404,
+    "archive_reason": "Superseded by the SF-01 edition; previous URLs and Git history retained."
+  },
+  {
+    "id": "ds-governance-cover-v2",
+    "path": "/assets/images/covers/deepseek-systemic-risk-20261204-v2.jpg",
+    "kind": "generated-illustration",
+    "title": "开放权重与托管服务概念封面",
+    "alt": "青色模型分别连接受控服务与可下载副本；橙色表示行动关口。",
+    "source_url": "https://yangcazz.github.io/2026/12/04/deepseek-systemic-risk-rsa-pqc/",
+    "verified_at": "2026-12-04",
+    "status": "active",
+    "rights": "Original illustration for this article. No source paper figure or official artwork reproduced.",
+    "used_by": [
+      "_posts/2026-12-04-deepseek-systemic-risk-rsa-pqc.md"
+    ],
+    "sha256": "70fc1d21faae0098f01d69355bb2137cd11d748e772b09b576175b98c87765b7",
+    "bytes": 113959,
+    "generation": {
+      "reference_image": "assets/images/research/20261030/icarl-training-classification-v3.png",
+      "reference_sha256": "69b318ffd725e979fef5ff6ce6fc08622d4f2104784f95f547db441a0e70e792",
+      "date": "2026-12-04",
+      "tool": "image_gen.imagegen",
+      "model": null,
+      "prompt": "Create the replacement decorative cover only for a technical engineering blog article on separate safety review for hosted AI vs openly downloadable weights. Reference 1 is the approved SCIENTIFIC FIGURE design language, not content: white paper, navy fine lines, small pale modules, scientific data glyphs, saturated accents used sparingly. Reference 2 is the rejected old cover, use only its one-source/two-path idea, absolutely none of its darkness or ornate style. Landscape 16:9 flat technical illustration, pure white background, NO text, no labels or numerals (website overlays title separately), no gradient, no glow, no shadows, no UI dashboard, no grids across background, no photoreal or cyberpunk. Exact palette: #0B2045 thin strokes, #1767B4 hosted light-blue #EDF4FC, #087E83 current model/data representation light teal #EDF8F7, #F06A22 for decision boundaries with shallow #FFF2E8. Composition: a restrained central icon of four slim flat teal matrix slabs at x 45%, y 48% feeds via precise navy right-angle lines into two lanes on the right. Upper lane: one blue lightly filled contained service module with a thin orange gate line. Lower lane: open weights represented as three separated blue outline data tiles outside a small dashed boundary, preceded by a separate orange gate. Scientific icons with ample breathing room; keep drawing in middle 58% width and middle 50% height so responsive decorative cropping leaves meaning; clean white all edges. No brand marks, no 3D rendered scene; only subtle parallel offsets for matrix slabs. Should look like an unlabelled cover plate from the same family as the approved white-paper figure. Deliver original illustration, no captions.",
+      "secondary_reference": "assets/images/covers/deepseek-systemic-risk-20261204.jpg",
+      "correction_prompts": [],
+      "postprocessing": "Original PNG encoded as web JPEG; no content edit."
+    },
+    "width": 1672,
+    "height": 941,
+    "source_title": "DeepSeek AI 系统性风险管理政策摘要（概念改绘，非官方图）",
+    "source_date": "2026-12",
+    "source_version": "2026 年 12 月公开摘要"
+  },
+  {
+    "id": "ds-governance-release-gates-v2",
+    "path": "/assets/images/research/20261204/deepseek-systemic-risk/release-gates-v2.svg",
+    "kind": "original-diagram",
+    "title": "同一模型的两道发布关",
+    "alt": "同一个候选模型分别接受自营服务和开放权重评估，前者包含服务层护栏，后者不依赖它。",
+    "source_url": "https://www.deepseek.com/transparency/",
+    "verified_at": "2026-12-04",
+    "status": "active",
+    "rights": "Original illustration for this article. No source paper figure or official artwork reproduced.",
+    "used_by": [
+      "_posts/2026-12-04-deepseek-systemic-risk-rsa-pqc.md"
+    ],
+    "sha256": "116bdb15b28c4e5cd2f6aa4be16d350928af7f3a63943bd6ab3adfe1875cee7c",
+    "bytes": 7803,
+    "width": 1536,
+    "height": 1024,
+    "source_title": "DeepSeek AI 系统性风险管理政策摘要",
+    "source_date": "2026-12",
+    "source_version": "As publicly issued",
+    "source_sections": "II.1–4、VII",
+    "generation": {
+      "reference_image": "assets/images/research/20261030/icarl-training-classification-v3.png",
+      "reference_sha256": "69b318ffd725e979fef5ff6ce6fc08622d4f2104784f95f547db441a0e70e792",
+      "date": "2026-12-04",
+      "tool": "Native editable SVG",
+      "model": null,
+      "prompt": "SF-01 white page, navy serif typography and fine links, semantic blue/teal/orange. Two lanes, one candidate, distinct assessments and reviews; hosted controls do not travel with weights. No outcome presumed; L3 margin note.",
+      "generator": "assets/images/research/20261204/deepseek-systemic-risk/build-sf01-v2.py",
+      "correction_prompts": []
+    }
+  },
+  {
+    "id": "ds-governance-rsa-evidence-v2",
+    "path": "/assets/images/research/20261204/deepseek-systemic-risk/rsa-evidence-v2.svg",
+    "kind": "original-diagram",
+    "title": "三类公开密码证据",
+    "alt": "区分公开格密码研究、政府评估和企业迁移倡议，不推断 RSA-2048 已破解。",
+    "source_url": "https://cirg.org/statements/1/",
+    "verified_at": "2026-12-04",
+    "status": "active",
+    "rights": "Original illustration for this article. No source paper figure or official artwork reproduced.",
+    "used_by": [
+      "_posts/2026-12-04-deepseek-systemic-risk-rsa-pqc.md"
+    ],
+    "sha256": "65ba817f95006dc6e55d4aceda428af81680c9cc1c4d4f8a5d481179c86cadfe",
+    "bytes": 5301,
+    "width": 1536,
+    "height": 1024,
+    "source_title": "CIRG、英国 NCSC、美国机构与八家厂商联合声明",
+    "source_date": "2026-11-30 至 2026-12-02",
+    "source_version": "As publicly issued",
+    "source_sections": "公开原文的结论及限定范围",
+    "generation": {
+      "reference_image": "assets/images/research/20261030/icarl-training-classification-v3.png",
+      "reference_sha256": "69b318ffd725e979fef5ff6ce6fc08622d4f2104784f95f547db441a0e70e792",
+      "date": "2026-12-04",
+      "tool": "Native editable SVG",
+      "model": null,
+      "prompt": "SF-01 white page, navy serif typography and fine links, semantic blue/teal/orange. Three evidence rows with independent scope. No causal arrows between the rows and no measured timeline scale.",
+      "generator": "assets/images/research/20261204/deepseek-systemic-risk/build-sf01-v2.py",
+      "correction_prompts": []
+    }
+  }
+]
