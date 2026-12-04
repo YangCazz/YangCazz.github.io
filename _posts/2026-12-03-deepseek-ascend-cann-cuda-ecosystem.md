@@ -108,27 +108,29 @@ CUDA 的对照对象应该是一整条路径：CUDA Runtime、NVCC/PTX、cuBLASL
 
 **预填原图：每卡处理未命中前缀缓存的 token，对应每个 prefill step 的耗时。** 两边都在各自一个 scale-up 域内扫批量，但 NVIDIA 用 4 张设备、昇腾用 8 张。横轴不是首 token 延迟，也没有覆盖整段冷缓存请求的排队、视觉编码和 KV 传输。以图里的吞吐乘卡数，只能换算该离线配置的聚合速率，不能换算服务容量。<cite>[5]</cite><cite>[24]</cite>
 
-<figure class="research-figure" style="width:100%;max-width:540px;margin-inline:auto;">
+<div class="research-figure-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;align-items:start;max-width:880px;margin:1.5rem auto;">
+<figure class="research-figure" style="width:100%;max-width:540px;margin:0 auto;min-width:0;">
   <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto.png' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto.png' | relative_url }}" alt="SM100 每卡非缓存输入吞吐与每步延迟曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>DeepInfer 原图：SM100 预填。EP4/DP4，128K 总上下文，图中标注为每个 DP rank 的 prefill 批量。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/prefill_pareto.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
 </figure>
-
-<figure class="research-figure" style="width:100%;max-width:540px;margin-inline:auto;">
+<figure class="research-figure" style="width:100%;max-width:540px;margin:0 auto;min-width:0;">
   <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto_ascend.png' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/prefill_pareto_ascend.png' | relative_url }}" alt="昇腾 950 每卡非缓存输入吞吐与每步延迟曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>DeepInfer 原图：昇腾 950 预填。EP8/DP8，128K 总上下文；与 SM100 子图轴范围不同。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/prefill_pareto_ascend.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
 </figure>
+</div>
 
 **解码原图：两边都是 64 张设备，仍不是在线对照。** 固定 131,072 上下文、三枚草稿，脚本用实测 steps/s 乘 `1 + nextn × acceptance` 换算单用户速度，再结合并发与 CP 得到每卡吞吐。75% 是传入画图程序的假设，两条轴都受它影响。按同一公式、假设 step 耗时和并发不变，把接受率从 75% 改成 50%，每步折算从 3.25 降到 2.50 token，两个坐标都约低 23%。这是敏感性计算，不是另一次实测。在线端还要按请求类型记录有效输出和实际接受量；如果只截取曲线高点，无法知道慢请求、失败或缓存抖动花了多少资源。<cite>[5]</cite><cite>[24]</cite><cite>[26]</cite>
 
-<figure class="research-figure" style="width:100%;max-width:540px;margin-inline:auto;">
+<div class="research-figure-pair" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;align-items:start;max-width:880px;margin:1.5rem auto;">
+<figure class="research-figure" style="width:100%;max-width:540px;margin:0 auto;min-width:0;">
   <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto.png' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto.png' | relative_url }}" alt="SM100 每卡输出吞吐与单用户生成速度的离线估算曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>DeepInfer 原图：SM100 解码。EP64/DP64，128K 上下文，固定三枚草稿、75% 接受率折算。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/decode_pareto.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
 </figure>
-
-<figure class="research-figure" style="width:100%;max-width:540px;margin-inline:auto;">
+<figure class="research-figure" style="width:100%;max-width:540px;margin:0 auto;min-width:0;">
   <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto_ascend.png' | relative_url }}" title="查看原尺寸图"><img src="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/decode_pareto_ascend.png' | relative_url }}" alt="昇腾 950 每卡输出吞吐与单用户生成速度的离线估算曲线。" width="1350" height="930" style="width:100%;height:auto;" loading="lazy" decoding="async"></a>
   <figcaption>DeepInfer 原图：昇腾 950 解码。EP64/DP64，同为三枚草稿、75% 折算；纵轴比例不同。 <a href="https://github.com/deepseek-ai/DeepInfer/blob/68f0edbe7f273b2465303b014a5b763b0d3643df/doc/images/decode_pareto_ascend.png">原出处</a> · <a href="{{ '/assets/images/research/20261203/deepseek-ascend-ecosystem/LICENSE-deepinfer-Apache-2.0.txt' | relative_url }}">Apache-2.0 许可</a></figcaption>
 </figure>
+</div>
 
 华为 9 月报告另有一组 EP32、128K、假设接受率 0.85 的 TPOT 与吞吐数据。它不含服务调度及框架负载均衡，既不是上述 EP64 曲线的第二次复现，也不能拿来补出某个线上跨平台倍率。<cite>[12]</cite>
 
