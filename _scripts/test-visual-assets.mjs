@@ -95,7 +95,7 @@ test('legacy knitting guide imports the particle background as an ES module', ()
 
 test('all article covers resolve, with decorative covers separate from research figures', () => {
   const posts = readdirSync('_posts').filter(name => name.endsWith('.md'));
-  assert.equal(posts.length, 87);
+  assert.equal(posts.length, 88);
   for (const name of posts) {
     const front = readFileSync(`_posts/${name}`, 'utf8').split(/^---\s*$/m)[1];
     const image = front.match(/^image:\s*"([^"]+)"/m)?.[1];
