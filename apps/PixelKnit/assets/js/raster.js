@@ -1,15 +1,23 @@
 import { checkDimensions } from './pattern.js';
+import { identify, matchColors } from './mard.js';
 
-// Downsample before quantizing. Weight frequent colors, split the broadest
-// channel, then assign each original color to its nearest yarn shade.
-export function fromPixels(rgba, width, height, limit) {
+// Downsample before quantizing. Keep the original RGB frequencies for
+// both the free-color quantizer and the constrained MARD match.
+export function fromPixels(rgba, width, height, limit, card = '', transparent = true) {
     checkDimensions(width, height);
-    if (!Number.isInteger(limit) || limit < 2 || limit > 48 || rgba.length !== width * height * 4) {
+    if (rgba.length !== width * height * 4) throw new Error('图像像素数量与尺寸不符。');
+    if (!card && (!Number.isInteger(limit) || limit < 2 || limit > 48)) {
         throw new Error('请将颜色数设为 2 至 48。');
     }
     const histogram = new Map();
-    const pixels = new Uint32Array(width * height);
+    const pixels = new Int32Array(width * height);
+    let holes = false;
     for (let p = 0, i = 0; p < pixels.length; p++, i += 4) {
+        if (card && transparent && rgba[i + 3] < 128) {
+            pixels[p] = -1;
+            holes = true;
+            continue;
+        }
         const alpha = rgba[i + 3] / 255;
         const blend = channel => Math.round(rgba[i + channel] * alpha + 255 * (1 - alpha));
         const r = blend(0), g = blend(1), b = blend(2);
@@ -20,6 +28,18 @@ export function fromPixels(rgba, width, height, limit) {
         else histogram.set(key, {rgb: [r, g, b], count: 1});
     }
 
+    if (!histogram.size) throw new Error('图中没有可摆放的格子，请取消“透明处留空”或更换图片。');
+    const color_map = card ? matchColors(histogram, card, limit) : freeColors(histogram, limit);
+    if (holes) color_map[0] = [255, 255, 255];
+    const grid_data = Array.from({length: height}, (_, row) =>
+        Array.from({length: width}, (_, col) => {
+            const key = pixels[row * width + col];
+            return key === -1 ? 0 : histogram.get(key).id;
+        }));
+    return card ? identify({grid_data, color_map, bead_palette: card}) : {grid_data, color_map};
+}
+
+function freeColors(histogram, limit) {
     function box(entries) {
         const low = [255, 255, 255], high = [0, 0, 0], sums = [0, 0, 0];
         let weight = 0;
@@ -64,9 +84,7 @@ export function fromPixels(rgba, width, height, limit) {
         }
         item.id = used.get(nearest);
     }
-    const grid_data = Array.from({length: height}, (_, row) =>
-        Array.from({length: width}, (_, col) => histogram.get(pixels[row * width + col]).id));
-    return {grid_data, color_map};
+    return color_map;
 }
 
 // One source pixel per stitch keeps previews and exports independent of screen zoom.
@@ -83,13 +101,13 @@ export function raster(canvas, pattern) {
             image.data[i++] = rgb[0];
             image.data[i++] = rgb[1];
             image.data[i++] = rgb[2];
-            image.data[i++] = 255;
+            image.data[i++] = pattern.bead_palette && id === 0 ? 0 : 255;
         }
     }
     ctx.putImageData(image, 0, 0);
 }
 
-export function photoPattern(photo, width, height, limit) {
+export function samplePhoto(photo, width, height) {
     checkDimensions(width, height);
     const sample = document.createElement('canvas');
     sample.width = width;
@@ -97,5 +115,5 @@ export function photoPattern(photo, width, height, limit) {
     const ctx = sample.getContext('2d', {willReadFrequently: true});
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(photo, 0, 0, width, height);
-    return fromPixels(ctx.getImageData(0, 0, width, height).data, width, height, limit);
+    return ctx.getImageData(0, 0, width, height).data;
 }

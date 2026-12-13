@@ -1,10 +1,12 @@
 import { boardArea, colorCounts, hex, ink, readPattern } from './pattern.js';
-import { raster, photoPattern } from './raster.js';
+import { raster, samplePhoto, fromPixels } from './raster.js';
+import { cards, cardName, codeFor, emptyId } from './mard.js';
+import { materials, materialCsv, renderMaterials } from './materials.js';
 
 const el = id => document.getElementById(id);
 const ratioBound = n => Math.min(500, Math.max(10, Math.round(n)));
 
-export function bindImport(openDraft) {
+export function bindImport(openDraft, defaultCard) {
     const dialog = el('import-dialog');
     const picker = el('image-input');
     const settings = el('import-settings');
@@ -12,36 +14,93 @@ export function bindImport(openDraft) {
     const thumb = el('import-preview');
     const width = el('photo-width'), height = el('photo-height'), colors = el('photo-colors');
     const lock = el('keep-ratio');
-    let source, draft, token = 0, timer;
+    const card = el('photo-card'), transparent = el('skip-transparent');
+    const bill = el('import-materials');
+    let source, draft, list, token = 0, timer, worker;
+    function stopJob() {
+        clearTimeout(timer);
+        worker?.terminate();
+        worker = null;
+        el('import-status').hidden = true;
+    }
+    function syncCard() {
+        colors.max = cards.get(card.value)?.length ?? 48;
+        if (colors.valueAsNumber > Number(colors.max)) colors.value = colors.max;
+        el('transparent-field').hidden = !card.value;
+        el('import-tip').textContent = card.value ?
+            '图片仅在本机处理。选择手头的色卡，可按需减少用色。' : '图片仅在当前浏览器处理，导入后可继续编辑。';
+    }
     const error = message => {
         el('import-error').textContent = message;
         el('import-error').hidden = !message;
     };
     function clear() {
         token++;
-        clearTimeout(timer);
+        stopJob();
         source?.close?.();
-        source = draft = null;
-        confirm.disabled = settings.hidden = thumb.hidden = true;
+        source = draft = list = null;
+        confirm.disabled = settings.hidden = thumb.hidden = bill.hidden = true;
+        el('photo-card-field').hidden = false;
+        dialog.classList.remove('has-image', 'with-bill');
         settings.querySelectorAll('input').forEach(field => field.disabled = true);
         picker.value = '';
         error('');
     }
-    dialog.addEventListener('close', clear);
+    dialog.addEventListener('close', () => { if (!dialog.open) clear(); });
+    function finish(pattern) {
+        draft.pattern = pattern;
+        const key = pattern.bead_palette;
+        bill.hidden = !key;
+        dialog.classList.toggle('with-bill', !!key);
+        if (key) {
+            const blank = draft.progress?.beads?.blank;
+            list = materials(pattern, blank);
+            renderMaterials(bill, list);
+            el('import-csv').disabled = !list.total;
+        }
+        raster(thumb.querySelector('canvas'), pattern);
+        const rows = pattern.grid_data;
+        thumb.querySelector('figcaption').textContent = rows[0].length + ' × ' + rows.length + ' 格 · ' +
+            (key ? cardName(key) : colorCounts(pattern).size + ' 色') + (draft.progress ? ' · 含进度' : '');
+        thumb.hidden = confirm.disabled = false;
+        error('');
+    }
+    function failed(message) {
+        error(message);
+        thumb.hidden = bill.hidden = confirm.disabled = true;
+        dialog.classList.remove('with-bill');
+    }
     function refresh() {
         clearTimeout(timer);
+        if (!source) return finish(draft.pattern);
         try {
-            if (source) draft.pattern = photoPattern(source, width.valueAsNumber, height.valueAsNumber, colors.valueAsNumber);
-            const pattern = draft.pattern;
-            raster(thumb.querySelector('canvas'), pattern);
-            const rows = pattern.grid_data;
-            thumb.querySelector('figcaption').textContent = rows[0].length + ' × ' + rows.length + ' 格 · ' +
-                colorCounts(pattern).size + ' 色' + (draft.progress ? ' · 含进度' : '');
-            thumb.hidden = confirm.disabled = false;
-            error('');
+            const w = width.valueAsNumber, h = height.valueAsNumber;
+            const args = [samplePhoto(source, w, h), w, h, colors.valueAsNumber, card.value, transparent.checked];
+            function local() {
+                try { finish(fromPixels(...args)); }
+                catch (e) { failed(e.message); }
+            }
+            if (w * h < 40000 || !window.Worker) return local();
+            // Copy at most 1 MB of RGBA. Keep the buffer available in case a
+            // browser policy blocks workers or the helper fails to load.
+            const url = new URL('./photo-worker.js' + new URL(import.meta.url).search, import.meta.url);
+            try { worker = new Worker(url); } catch { return local(); }
+            const job = worker;
+            el('import-status').hidden = false;
+            const complete = data => {
+                if (worker !== job) return;
+                stopJob();
+                if (data.fallback) local();
+                else if (data.error) failed(data.error);
+                else finish(data.pattern);
+            };
+            job.onmessage = event => complete(event.data);
+            job.onerror = event => { event.preventDefault(); complete({fallback: true}); };
+            timer = setTimeout(() => complete({fallback: true}), 8000);
+            job.postMessage(args);
         } catch (e) {
-            error(e.message);
-            confirm.disabled = true;
+            stopJob();
+            failed(e.message);
         }
     }
     async function load(file) {
@@ -55,6 +114,8 @@ export function bindImport(openDraft) {
                 const json = JSON.parse(await file.text());
                 if (current !== token) return;
                 draft = {title, pattern: readPattern(json), progress: json.pixelknit?.progress};
+                el('photo-card-field').hidden = true;
+                el('import-tip').textContent = '保留文件中的配色和色号。保存时创建一份新图样。';
             } else {
                 if (!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)) {
                     throw new Error('请使用 PNG、JPG、WebP、GIF 图片或图样 JSON。');
@@ -69,8 +130,10 @@ export function bindImport(openDraft) {
                 settings.hidden = false;
                 settings.querySelectorAll('input').forEach(field => field.disabled = false);
                 lock.checked = true;
-                colors.value = 12;
+                colors.value = card.value ? 24 : 12;
+                syncCard();
             }
+            dialog.classList.add('has-image');
             el('file-name').textContent = file.name;
             refresh();
         } catch (e) {
@@ -82,15 +145,17 @@ export function bindImport(openDraft) {
     }
     function change(sourceField) {
         if (!source) return;
-        if (lock.checked && sourceField !== colors && sourceField.validity.valid) {
+        if (lock.checked && [width, height, lock].includes(sourceField) && sourceField.validity.valid) {
             if (sourceField === height) width.value = ratioBound(height.valueAsNumber * source.width / source.height);
             else height.value = ratioBound(width.valueAsNumber * source.height / source.width);
         }
-        confirm.disabled = true;
-        clearTimeout(timer);
+        confirm.disabled = el('import-csv').disabled = true;
+        stopJob();
         timer = setTimeout(refresh, 120);
     }
-    for (const field of [width, height, colors, lock]) field.oninput = () => change(field);
+    for (const field of [width, height, colors, lock, transparent]) field.oninput = () => change(field);
+    card.onchange = () => { syncCard(); change(card); };
+    el('import-csv').onclick = () => downloadMaterials(list, draft.title);
     picker.onchange = () => load(picker.files[0]);
     const drop = el('drop-zone');
     drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
@@ -109,6 +174,9 @@ export function bindImport(openDraft) {
     };
     return () => {
         clear();
+        card.value = defaultCard();
+        transparent.checked = true;
+        syncCard();
         el('file-name').textContent = '选择文件或拖放到这里';
         dialog.showModal();
     };
@@ -124,18 +192,25 @@ function saveBlob(blob, filename) {
     setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
+export function downloadMaterials(list, title, sort) {
+    const blob = new Blob([materialCsv(list, sort)], {type: 'text/csv;charset=utf-8'});
+    saveBlob(blob, title + '-' + list.name + '-备豆清单.csv');
+}
+
 // Screen, exported chart and per-board printout all use the same 1-based visual
 // coordinates. A mirrored chart never mutates the underlying JSON or progress.
 function sheet(canvas, data, panel = 0, overview = null) {
     const {pattern, title, mirror, bead, board, blank} = data;
     const rows = pattern.grid_data, map = pattern.color_map;
+    const empty = bead ? emptyId(pattern) : null;
+    const label = id => bead ? codeFor(pattern, id) : id;
     const width = rows[0].length, height = rows.length;
     const {x: x0, top: y0, left, width: cols, height: lines} = boardArea(width, height, board, panel, mirror);
     const idAt = (c, r) => rows[y0 + r][left + (mirror ? cols - 1 - c : c)];
     const counts = new Map();
     for (let r = 0; r < lines; r++) for (let c = 0; c < cols; c++) {
         const id = idAt(c, r);
-        if (id !== blank) counts.set(id, (counts.get(id) || 0) + 1);
+        if (id !== blank && id !== empty) counts.set(id, (counts.get(id) || 0) + 1);
     }
     const labels = new Map([...counts.keys()].map(id => [id, ink(map[id])]));
     const scale = Math.min(34, Math.floor(5000 / Math.max(width, height)));
@@ -166,7 +241,8 @@ function sheet(canvas, data, panel = 0, overview = null) {
     const area = panel ? '第 ' + (Math.floor(y0 / board) + 1) + ' 行第 ' +
         (Math.floor(x0 / board) + 1) + ' 列  ·  本板 ' : '';
     ctx.fillText(area + cols + ' × ' + lines + ' 格  ·  ' + counts.size + ' 色  ·  ' +
-        (bead ? '拼豆' : '编织') + (blank != null ? '  ·  ' + blank + ' 号留空' : '') + '  ·  图样色号 / RGB / 用量', 28, 62, w - 60);
+        (bead ? '拼豆 · ' + cardName(pattern.bead_palette) : '编织') +
+        (blank != null ? '  ·  ' + label(blank) + ' 号留空' : '') + '  ·  色号 / HEX / 用量', 28, 62, w - 60);
     ctx.textAlign = 'center';
     ctx.font = Math.min(14, Math.max(9, unit * .52)) + 'px system-ui';
     for (let c = 0; c < cols; c++) {
@@ -179,13 +255,13 @@ function sheet(canvas, data, panel = 0, overview = null) {
     for (let r = 0; r < lines; r++) for (let c = 0; c < cols; c++) {
         const x = dx + unit * c, y = dy + unit * r;
         const id = idAt(c, r), color = map[id];
-        ctx.fillStyle = id === blank ? '#fff' : hex(color);
+        ctx.fillStyle = id === blank || id === empty ? '#fff' : hex(color);
         ctx.fillRect(x, y, unit, unit);
         ctx.strokeStyle = 'rgba(22,48,77,.34)';
         ctx.strokeRect(x, y, unit, unit);
-        if (id === blank) continue;
+        if (id === blank || id === empty) continue;
         ctx.fillStyle = labels.get(id);
-        ctx.fillText(id, x + unit / 2, y + unit / 2, unit - 1);
+        ctx.fillText(label(id), x + unit / 2, y + unit / 2, unit - 2);
     }
     if (bead && board && !panel) {
         ctx.beginPath();
@@ -217,7 +293,7 @@ function sheet(canvas, data, panel = 0, overview = null) {
         ctx.lineWidth = 1;
         ctx.strokeRect(x, y - 10, 20, 20);
         ctx.fillStyle = '#163355';
-        ctx.fillText(id + '  ' + hex(map[id]) + '  ' + counts.get(id) + (bead ? '颗' : '格'), x + 26, y, 156);
+        ctx.fillText(label(id) + '  ' + hex(map[id]) + '  ' + counts.get(id) + (bead ? '颗' : '格'), x + 26, y, 156);
         i++;
     }
     if (!overview) return;
@@ -309,10 +385,17 @@ export function bindExport(getData, notify) {
         if (!data) return;
         el('export-info').textContent = data.title +
             (data.mirror ? ' · 图纸按镜像出图，原图和 JSON 保留原方向。' : '') +
-            (data.blank != null ? ' · 图纸将 ' + data.blank + ' 号留空，像素画保留原色。' : '');
+            (data.bead && data.pattern.bead_palette ? ' · ' + cardName(data.pattern.bead_palette) : '') +
+            (data.blank != null ? ' · 图纸将 ' + codeFor(data.pattern, data.blank) + ' 号留空，像素画保留原色。' : '');
+        el('export-csv').hidden = !data.bead;
         el('include-field').hidden = !data.progress;
         printOptions(data);
         dialog.showModal();
+    };
+    el('export-csv').onclick = () => {
+        const data = getData();
+        downloadMaterials(materials(data.pattern, data.blank, data.area), data.title);
+        dialog.close();
     };
     el('export-json').onclick = () => {
         const data = getData();

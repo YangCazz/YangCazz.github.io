@@ -1,4 +1,5 @@
 import { Algorithms } from './utils/Algorithms.js';
+import { identify, emptyId } from './mard.js';
 
 export const MIN_SIDE = 10;
 export const MAX_SIDE = 500;
@@ -46,7 +47,12 @@ export function readPattern(data) {
             Object.hasOwn(palette, Number(id))))) {
         throw new Error('图样行宽不一致，或部分格子找不到对应的颜色。');
     }
-    return { grid_data: rows.map(row => row.map(Number)), color_map: palette };
+    const pattern = {grid_data: rows.map(row => row.map(Number)), color_map: palette};
+    if (data.bead_palette != null) {
+        pattern.bead_palette = data.bead_palette;
+        return identify(pattern, data.bead_codes);
+    }
+    return pattern;
 }
 
 export function colorCounts(pattern) {
@@ -259,12 +265,20 @@ export class BeadGuide extends Guide {
     constructor(pattern, saved) {
         super(pattern, saved);
         this.pattern = pattern;
+        this.empty = emptyId(pattern);
         this.fullCounts = colorCounts(pattern);
-        this.blank = this.fullCounts.size > 1 && this.fullCounts.has(saved?.blank) ? saved.blank : null;
+        this.blank = this.canOmit(saved?.blank) ? saved.blank : null;
         this.isolate = saved?.isolate === true;
         this.color = saved?.color;
         this.configure(saved?.board, saved?.panel, saved?.mirror);
     }
+
+    canOmit(id) {
+        return this.fullCounts.size - Number(this.fullCounts.has(this.empty)) > 1 &&
+            id !== this.empty && this.fullCounts.has(id);
+    }
+
+    excluded(id) { return id === this.empty || id === this.blank; }
 
     configure(board, panel, mirror) {
         this.board = [0, 29, 32, 50].includes(board) ? board : 29;
@@ -274,21 +288,22 @@ export class BeadGuide extends Guide {
         // Screen coordinates are local to the selected board. Progress is
         // always stored once, in the original unmirrored grid.
         this.face = area.panel ? {
+            ...this.pattern,
             grid_data: this.rows.slice(area.top, area.top + area.height)
-                .map(row => row.slice(area.left, area.left + area.width)),
-            color_map: this.pattern.color_map
+                .map(row => row.slice(area.left, area.left + area.width))
         } : this.pattern;
         this.counts = area.panel ? colorCounts(this.face) : new Map(this.fullCounts);
         this.counts.delete(this.blank);
+        this.counts.delete(this.empty);
         this.blankDone = 0;
-        if (this.blank !== null) {
-            for (const key of this.done) if (this.idAt(key) === this.blank) this.blankDone++;
+        if (this.blank !== null || this.empty !== null) {
+            for (const key of this.done) if (this.excluded(this.idAt(key))) this.blankDone++;
         }
         this.order = [...this.counts.keys()].sort((a, b) => a - b);
         this.pending = new Map(this.counts);
         for (const key of this.visibleDone()) {
             const id = this.face.grid_data[Math.floor(key / area.width)][key % area.width];
-            if (id !== this.blank) this.pending.set(id, this.pending.get(id) - 1);
+            if (!this.excluded(id)) this.pending.set(id, this.pending.get(id) - 1);
         }
         if (!this.counts.has(this.color)) this.color = this.order.find(id => this.pending.get(id)) ?? this.order[0];
     }
@@ -296,12 +311,13 @@ export class BeadGuide extends Guide {
     // Leaving out a background color is reversible, even after progress was
     // recorded. Excluded stitches remain in the underlying grid and JSON.
     omit(id) {
-        this.blank = this.fullCounts.size > 1 && this.fullCounts.has(id) ? id : null;
+        this.blank = this.canOmit(id) ? id : null;
         this.configure(this.board, this.area.panel, this.mirror);
     }
 
     progress() {
-        return {completed: this.done.size - this.blankDone, total: this.size - (this.fullCounts.get(this.blank) || 0)};
+        const omitted = (this.fullCounts.get(this.blank) || 0) + (this.fullCounts.get(this.empty) || 0);
+        return {completed: this.done.size - this.blankDone, total: this.size - omitted};
     }
 
     globalKey({row, col}) {
@@ -330,7 +346,7 @@ export class BeadGuide extends Guide {
         for (const key of action.changed) {
             // Reset may also remove cells outside the active board.
             const id = this.idAt(key);
-            if (id === this.blank) {
+            if (this.excluded(id)) {
                 this.blankDone += complete ? 1 : -1;
                 continue;
             }

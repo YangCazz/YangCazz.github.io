@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#eff6fc">
-    <meta name="description" content="导入图片或手绘像素图样。按排跟织、分板拼豆，记录进度并导出带色号和用量的图纸。">
+    <meta name="description" content="导入图片或手绘像素图样，按排编织、分板拼豆。自动匹配 MARD 221 色或 291 色，导出带色号的图纸和逐色备豆清单。">
     <title>PixelKnit 像素织梦 · YangCazz</title>
     <link rel="icon" type="image/svg+xml" href="../../assets/images/apps/pixelknit/favicon.svg">
     <link rel="apple-touch-icon" href="../../assets/images/apps/pixelknit/pixelknit.png">
     <link rel="stylesheet" href="../../assets/icons/icons.css">
     <!-- Bump v for each CSS or JS release. The bootstrap reuses it for all modules. -->
-    <link id="pixelknit-css" rel="stylesheet" href="assets/css/main.css?v=20261213.3">
+    <link id="pixelknit-css" rel="stylesheet" href="assets/css/main.css?v=20261214.2">
 </head>
 <body>
     <canvas id="particleCanvas" aria-hidden="true"></canvas>
@@ -145,7 +145,10 @@
                             <select id="board-panel" aria-label="查看整图或选取一块拼豆板"></select><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-down"></use></svg>
                         </label>
                     </div>
-                    <div class="bead-heading"><h3>按色摆放</h3><span>剩余 / 总颗数</span></div>
+                    <div class="bead-heading">
+                        <h3><button id="bead-materials" aria-haspopup="dialog"><span>色卡与用量</span><svg class="site-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-right"></use></svg></button></h3>
+                        <span>剩余 / 总颗数</span>
+                    </div>
                     <div id="bead-colors" role="group" aria-label="选择拼豆颜色"></div>
                     <p id="bead-detail" aria-live="polite"></p>
                 </section>
@@ -187,11 +190,13 @@
                     <div id="color-palette" class="swatches" role="group" aria-label="调色板"></div>
                     <div class="custom-color">
                         <input type="color" id="custom-color-input" aria-label="新颜色" value="#2469AE">
+                        <button id="pick-bead" aria-label="选择 MARD 拼豆色号" aria-haspopup="dialog" title="打开 MARD 色卡" hidden><i></i><span></span><svg class="site-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-right"></use></svg></button>
                         <button id="add-color-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#plus"></use></svg>加色</button>
                         <button id="replace-color">替换此色</button>
                     </div>
                     <div class="edit-extra">
                         <button id="resize-map"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#settings"></use></svg>调整尺寸</button>
+                        <button id="edit-materials" aria-haspopup="dialog" hidden>备豆清单</button>
                         <button id="clear-map-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#trash"></use></svg>清空</button>
                     </div>
                     <button class="primary" id="save-map-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#archive"></use></svg><span>保存图样</span></button>
@@ -243,27 +248,78 @@
     <dialog id="import-dialog" aria-labelledby="import-title">
         <form id="import-form">
             <header><h2 id="import-title">导入图样</h2><button type="button" data-close aria-label="取消"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#close"></use></svg></button></header>
-            <label class="drop-zone" id="drop-zone">
-                <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp,image/gif,.json">
-                <svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#upload"></use></svg><strong id="file-name">选择文件或拖放到这里</strong>
-                <span>PNG、JPG、WebP、GIF 或 PixelKnit JSON</span>
-            </label>
-            <div id="import-settings" hidden>
-                <div class="size-fields">
-                    <label>宽度（格）<input id="photo-width" type="number" min="10" max="500" inputmode="numeric" value="72" required></label>
-                    <label>高度（格）<input id="photo-height" type="number" min="10" max="500" inputmode="numeric" value="72" required></label>
-                    <label>最多用色<input id="photo-colors" type="number" min="2" max="48" inputmode="numeric" value="12" required></label>
+            <div class="import-body">
+                <div class="import-setup">
+                    <label class="drop-zone" id="drop-zone">
+                        <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp,image/gif,.json">
+                        <svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#upload"></use></svg><strong id="file-name">选择文件或拖放到这里</strong>
+                        <span>PNG、JPG、WebP、GIF 或 PixelKnit JSON</span>
+                    </label>
+                    <label class="palette-field" id="photo-card-field">图片配色
+                        <select id="photo-card">
+                            <option value="">自由配色 · 编织</option>
+                            <option value="mard-221">MARD · 221 色</option><option value="mard-291">MARD · 291 色</option>
+                        </select>
+                    </label>
+                    <div id="import-settings" hidden>
+                        <div class="size-fields">
+                            <label>宽度（格）<input id="photo-width" type="number" min="10" max="500" inputmode="numeric" value="72" required></label>
+                            <label>高度（格）<input id="photo-height" type="number" min="10" max="500" inputmode="numeric" value="72" required></label>
+                            <label>最多用色<input id="photo-colors" type="number" min="2" max="48" inputmode="numeric" value="12" required></label>
+                        </div>
+                        <div class="image-options">
+                            <label class="tick"><input type="checkbox" id="keep-ratio" checked>锁定比例</label>
+                            <label class="tick" id="transparent-field" hidden><input type="checkbox" id="skip-transparent" checked>透明处留空</label>
+                        </div>
+                    </div>
+                    <figure id="import-preview" hidden>
+                        <canvas aria-label="导入后的图样预览"></canvas>
+                        <figcaption></figcaption>
+                    </figure>
+                    <p id="import-tip">图片仅在当前浏览器处理，导入后可继续编辑。</p>
                 </div>
-                <label class="tick"><input type="checkbox" id="keep-ratio" checked>按原图比例调整</label>
+                <section id="import-materials" class="bill" aria-labelledby="import-bill-title" hidden>
+                    <div class="bill-heading"><h3 id="import-bill-title">备豆清单</h3><button type="button" id="import-csv"><svg class="site-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#download"></use></svg>导出 CSV</button></div>
+                    <output aria-live="polite"></output>
+                    <div class="table-scroll" tabindex="0" aria-label="逐色用量，单位为颗"><table aria-label="色号与用量（颗）"></table></div>
+                    <p class="color-note">屏幕色值仅供参考，请按色号核对实物。</p>
+                </section>
             </div>
-            <figure id="import-preview" hidden>
-                <canvas aria-label="导入后的图样预览"></canvas>
-                <figcaption></figcaption>
-            </figure>
+            <p id="import-status" role="status" hidden>正在计算配色和用量…</p>
             <p id="import-error" role="alert" class="error" hidden></p>
-            <p>图片仅在当前浏览器处理。导入后可继续编辑，保存时生成新图样。</p>
             <footer><button type="button" data-close>取消</button><button type="submit" id="confirm-import" class="primary" disabled>导入并编辑</button></footer>
         </form>
+    </dialog>
+
+    <dialog id="material-dialog" aria-labelledby="material-title">
+        <header><h2 id="material-title">备豆清单</h2><button type="button" data-close aria-label="取消"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#close"></use></svg></button></header>
+        <label class="palette-field" id="material-card-field">匹配色卡
+            <select id="material-card">
+                <option value="">原图编号</option>
+                <option value="mard-221">MARD · 221 色</option><option value="mard-291">MARD · 291 色</option>
+            </select>
+        </label>
+        <div class="bill" id="material-list">
+            <div class="bill-heading">
+                <output aria-live="polite"></output>
+                <select id="material-sort" aria-label="清单排序">
+                    <option value="amount">用量优先</option><option value="code">按色号</option>
+                </select>
+            </div>
+            <div class="table-scroll" tabindex="0" aria-label="逐色用量，单位为颗"><table aria-label="色号与用量（颗）"></table></div>
+        </div>
+        <p id="material-tip"></p>
+        <footer>
+            <button id="materials-csv"><svg class="site-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#download"></use></svg>导出 CSV</button>
+            <button class="primary" id="apply-card">用此配色编辑副本</button>
+        </footer>
+    </dialog>
+
+    <dialog id="swatch-dialog" aria-labelledby="swatch-title">
+        <header><h2 id="swatch-title">选择拼豆色号</h2><button type="button" data-close aria-label="取消"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#close"></use></svg></button></header>
+        <input type="search" id="swatch-search" placeholder="搜索色号或 HEX，如 H7" aria-label="搜索色号或十六进制色值" maxlength="18" autocomplete="off">
+        <div id="swatch-grid" role="group" aria-label="MARD 色卡"></div>
+        <p>点选后可加色或替换当前颜色。屏幕颜色仅供参考。</p>
     </dialog>
 
     <dialog id="export-dialog" aria-labelledby="export-title">
@@ -272,6 +328,7 @@
         <button id="export-json" class="option"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#download"></use></svg><span>图样文件 JSON<small>可在另一台设备重新导入并编辑</small></span></button>
         <button id="export-png" class="option"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#image"></use></svg><span>像素画 PNG<small>原始配色，不含网格和进度标记</small></span></button>
         <button id="export-chart" class="option"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#apps"></use></svg><span>带色号图纸 PNG<small>行列刻度、色号与用量表</small></span></button>
+        <button id="export-csv" class="option" hidden><svg class="site-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#download"></use></svg><span>备豆清单 CSV<small>色号、HEX 和整图用量，选板时附本板用量</small></span></button>
         <label class="text-field" id="print-scope-field" hidden>打印范围<select id="print-scope"></select></label>
         <button id="print-boards" class="option"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#layers"></use></svg><span>按板打印拼豆图纸<small>每板一页，可在打印窗口保存为 PDF</small></span></button>
         <label class="tick" id="include-field"><input type="checkbox" id="include-progress" checked>JSON 中包含编织和拼豆进度</label>
@@ -294,7 +351,10 @@
         <p>按用线顺序从左往右读。点选色段可逐段打卡，完成后会自动选中下一段。再次点击已选色段回到整排。已织过的格子会变浅。自选路径支持点一格或拖出一条线。</p>
         <h3>拼豆与分板</h3>
         <p>按颜色选豆，点按或划过同色格子可记录已摆放的豆子。从“整图”中选一块板，颜色用量和完成按钮只针对当前板。总进度和导出图纸仍覆盖整幅图样。分板从左上角开始，左右镜像只改变查看和出图方向。</p>
-        <p>在“留空色”里选一个背景色，整幅图的该色格子不再计入用量，图纸上也会留空。改回“无”即可恢复。色号是图样内部编号，配豆时请对照色值和实物。</p>
+        <p>在“留空色”里选一个背景色，整幅图的该色格子不再计入用量，图纸上也会留空。改回“无”即可恢复。原图使用数字编号。点“色卡与用量”可匹配 MARD 并编辑副本。</p>
+        <h3>用 MARD 色号备豆</h3>
+        <p>拼豆模式导入图片默认使用 221 色，也可选择 291 色。先选手头的色卡，再设这张图最多用几色。“透明处留空”会跳过缩放后不透明度小于一半的格子，白豆仍单独统计。</p>
+        <p>备豆清单按整图统计，分板时附本板用量。可导出 CSV，或从调色板按色号查找和替换。色值来自 <a href="https://github.com/HansBug/pindou-color-data/tree/178dafbc9e77d3de556550dbd058270200129186" target="_blank" rel="noopener noreferrer">HansBug 整理的社区色卡</a>，仅供屏幕参考，实物请按批次核对。</p>
         <h3>查看细节</h3>
         <p>用加减按钮或双指缩放。点缩放百分比回到全图，切换移动工具可以拖动画布。网格放大后可直接读色号，用放大镜查看相邻格子。也可以将焦点移到画布，用方向键移动，按空格或回车确认。</p>
         <h3>编辑和备份</h3>
@@ -335,6 +395,7 @@
             if (HTMLScriptElement.supports?.('importmap')) {
                 const imports = {};
                 for (const name of ['chart', 'editor', 'files', 'library', 'pattern', 'raster',
+                    'mard-data', 'mard', 'materials', 'bead-tools',
                     'effects/ParticleSystem', 'utils/Algorithms', 'utils/Helpers', 'utils/History', 'utils/Storage']) {
                     const path = './assets/js/' + name + '.js';
                     imports[path] = path + version;

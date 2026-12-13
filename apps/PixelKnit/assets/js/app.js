@@ -4,6 +4,8 @@ import { Editor } from './editor.js';
 import { Library, progressKey, backupKey, readJSON, writeJSON } from './library.js';
 import { bindImport, bindExport } from './files.js';
 import { raster } from './raster.js';
+import { cardName, codeFor, emptyId } from './mard.js';
+import { bindMaterials, bindPicker, renderPicker } from './bead-tools.js';
 import { Algorithms } from './utils/Algorithms.js';
 import { Helpers } from './utils/Helpers.js';
 
@@ -262,7 +264,8 @@ function renderMode() {
     $('browse-controls').hidden = edit || inBeads();
     $('bead-controls').hidden = edit || !inBeads();
     $('threads').hidden = edit;
-    $('blank-field').hidden = edit || !inBeads() || guides.beads.fullCounts.size <= 1;
+    $('blank-field').hidden = edit || !inBeads() ||
+        guides.beads.fullCounts.size - Number(guides.beads.fullCounts.has(guides.beads.empty)) <= 1;
     document.querySelector('.craft-switch').hidden = edit;
     $('exit-edit-mode-btn').hidden = !edit;
     pressed($('knit-mode'), !edit && !inBeads());
@@ -293,6 +296,7 @@ function refreshChart() {
     $('main-grid-canvas').setAttribute('aria-label', desc);
     chart.update({
         done: editor ? null : beads ? beads.visibleDone() : active().done, path, active: selected,
+        useCodes: !!(editor || beads) && !!data.bead_palette,
         draw: Boolean(editor || beads || active().mode === 'manual'),
         filter: editor ? null : beads ? (beads.isolate ? beads.color : null) : yarn,
         mirror: beads?.mirror, board: beads?.area.panel ? 0 : beads?.board, bead: Boolean(beads), area: beads?.area, blank: beads?.blank
@@ -300,8 +304,11 @@ function refreshChart() {
 }
 
 function dimensions(counts) {
-    const rows = viewData().grid_data;
-    text('dimensions', rows[0].length + ' × ' + rows.length + ' 格 · ' + counts.size + ' 色');
+    const data = viewData();
+    const rows = data.grid_data;
+    const empty = editor || inBeads() ? emptyId(data) : null;
+    const n = counts.size - Number(counts.has(empty)) - Number(!editor && inBeads() && counts.has(active().blank));
+    text('dimensions', rows[0].length + ' × ' + rows.length + ' 格 · ' + n + ' 色');
 }
 
 function renderYarns() {
@@ -311,8 +318,9 @@ function renderYarns() {
     $('threads').querySelector('h3').textContent = beads ? (active().area.panel ? '本板配色' : '拼豆配色') : '用线配色';
     const selected = beads ? active().color : yarn;
     const host = $('all-yarns');
+    const code = id => beads ? codeFor(pattern, id) : id;
     const detail = id => id == null ? '点选色号查看用量' :
-        id + ' 号 · ' + hex(pattern.color_map[id]) + ' · ' + count(counts.get(id)) + (beads ? ' 颗' : ' 格');
+        code(id) + ' 号 · ' + hex(pattern.color_map[id]) + ' · ' + count(counts.get(id)) + (beads ? ' 颗' : ' 格');
     text('yarn-detail', detail(selected));
     const scrollLeft = host.scrollLeft;
     const focus = host.contains(document.activeElement) ? document.activeElement.value : null;
@@ -322,7 +330,7 @@ function renderYarns() {
         choice.value = id;
         choice.setAttribute('aria-label', detail(id));
         choice.title = detail(id);
-        choice.append(chip(id, pattern.color_map[id]));
+        choice.append(chip(code(id), pattern.color_map[id]));
         pressed(choice, selected === id);
         choice.onpointerenter = () => text('yarn-detail', detail(id));
         choice.onpointerleave = () => text('yarn-detail', detail(selected));
@@ -346,7 +354,7 @@ function renderProgress() {
     const display = percent(done, total);
     text('stitch-count', count(done) + ' / ' + count(total) + (inBeads() ? ' 颗' : ' 格'));
     text('progress-text', display);
-    $('progress-bar-fill').max = total;
+    $('progress-bar-fill').max = total || 1;
     $('progress-bar-fill').value = done;
     $('progress-bar-fill').setAttribute('aria-label', inBeads() ? '拼豆进度' : '编织进度');
     document.querySelector('.progress-section h3').textContent = inBeads() ? '拼豆进度' : '编织进度';
@@ -447,6 +455,9 @@ function selectBead(id) {
 function renderBeads() {
     const guide = active();
     const colors = $('bead-colors');
+    const code = id => codeFor(pattern, id);
+    const card = pattern.bead_palette;
+    $('bead-materials').querySelector('span').textContent = card ? cardName(card) + ' · 用量' : '色卡与用量';
     const selected = guide.color;
     const board = guide.board;
     $('board').value = board;
@@ -467,7 +478,7 @@ function renderBeads() {
     if (blank.dataset.pattern !== current.name) {
         blank.replaceChildren(new Option('无', ''));
         for (const id of [...guide.fullCounts.keys()].sort((a, b) => a - b)) {
-            blank.append(new Option(id + ' 号 · ' + hex(pattern.color_map[id]), id));
+            if (id !== guide.empty) blank.append(new Option(code(id) + ' 号 · ' + hex(pattern.color_map[id]), id));
         }
         blank.dataset.pattern = current.name;
     }
@@ -479,8 +490,8 @@ function renderBeads() {
         for (const id of guide.order) {
             const rgb = pattern.color_map[id];
             const button = node('button');
-            button.append(chip(id, rgb), node('span', hex(rgb)), node('strong'));
-            button.title = id + ' 号 · RGB(' + rgb.join(', ') + ')';
+            button.append(chip(code(id), rgb), node('span', hex(rgb)), node('strong'));
+            button.title = code(id) + ' 号 · RGB(' + rgb.join(', ') + ')';
             button.onclick = () => selectBead(id);
             colors.append(button);
         }
@@ -488,8 +499,10 @@ function renderBeads() {
     for (const [i, id] of guide.order.entries()) {
         const button = colors.children[i];
         const remaining = guide.pending.get(id);
-        button.lastElementChild.textContent = count(remaining) + ' / ' + count(guide.counts.get(id));
-        button.setAttribute('aria-label', id + ' 号，剩余 ' + remaining + ' 颗，共 ' + guide.counts.get(id) + ' 颗');
+        const amount = count(remaining) + ' / ' + count(guide.counts.get(id));
+        button.lastElementChild.textContent = amount;
+        button.lastElementChild.classList.toggle('long-count', amount.length > 13);
+        button.setAttribute('aria-label', code(id) + ' 号，剩余 ' + remaining + ' 颗，共 ' + guide.counts.get(id) + ' 颗');
         button.classList.toggle('finished', !remaining);
         pressed(button, id === selected);
         if (id === selected) {
@@ -503,18 +516,19 @@ function renderBeads() {
     const pending = guide.pending.get(selected);
     const boardDone = panel && ![...guide.pending.values()].some(n => n > 0);
     const {completed, total} = guide.progress();
-    text('bead-detail', completed === total ? '整幅图样已完成' :
+    text('bead-detail', !total ? '图样全部留空。编辑图样后即可开始拼豆。' : completed === total ? '整幅图样已完成' :
         boardDone ? '本板已完成，可以切换到其他板' :
-        selected + ' 号豆' + (pending ? '还需 ' + count(pending) + ' 颗，点按或划过同色格子' : '已摆完，选择下一个色号'));
+        code(selected) + ' 号豆' + (pending ? '还需 ' + count(pending) + ' 颗，点按或划过同色格子' : '已摆完，选择下一个色号'));
     $('mark-completed-btn').querySelector('span').textContent = pending ?
-        '完成' + (panel ? '本板 ' : ' ') + selected + ' 号豆' : '取消此色完成标记';
+        '完成' + (panel ? '本板 ' : ' ') + code(selected) + ' 号豆' : '取消此色完成标记';
     if (selected == null) {
         $('mark-completed-btn').disabled = true;
         $('mark-completed-btn').querySelector('span').textContent = '无需摆放';
         text('yarn-detail', '本板无需用豆');
     }
     text('canvas-hint', (guide.mirror ? '已左右镜像。' : '') +
-        (guide.blank != null ? guide.blank + ' 号留空，不计入用量。' : '色号为图样内部编号。') +
+        (guide.blank != null ? code(guide.blank) + ' 号留空，不计入用量。' :
+            card ? '按色号备豆，请对照实物。' : '点“色卡与用量”可匹配 MARD。') +
         (panel ? '用量仅含本板。' : board && across * down > 1 ? '可从“整图”逐板查看。' : ''));
 }
 
@@ -684,8 +698,9 @@ function renderEdit() {
     for (const [key, rgb] of Object.entries(draft.color_map)) {
         const id = Number(key);
         const choice = node('button');
-        choice.append(chip(key, rgb));
-        choice.title = id + ' 号 · ' + hex(rgb) + ' · ' + (counts.get(id) || 0) + ' 格';
+        const label = codeFor(draft, id);
+        choice.append(chip(label, rgb));
+        choice.title = (id === emptyId(draft) ? '留空' : label + ' 号 · ' + hex(rgb)) + ' · ' + (counts.get(id) || 0) + ' 格';
         choice.setAttribute('aria-label', choice.title);
         pressed(choice, id === color);
         choice.onclick = () => {
@@ -700,12 +715,15 @@ function renderEdit() {
     palette.scrollTop = y;
     const rgb = draft.color_map[color];
     $('custom-color-input').value = hex(rgb);
-    text('current-color-text', color + ' 号 · ' + hex(rgb) + ' · ' + count(counts.get(color) || 0) + ' 格');
+    renderPicker(draft, color);
+    const shade = color === emptyId(draft) ? '留空' : codeFor(draft, color) + ' 号 · ' + hex(rgb);
+    text('current-color-text', shade + ' · ' + count(counts.get(color) || 0) + ' 格');
     $('current-color-text').title = 'RGB(' + rgb.join(', ') + ')';
     text('canvas-hint', {pen: '按住拖动连续绘制，切换移动工具可拖动画布。',
         pick: '点选图样中的颜色，取色后自动回到画笔。',
         fill: '点击一个格子，填满与它上下左右相连的同色区域。'}[tool]);
-    text('draft-info', original?.type === 'example' ? '编辑的是副本，示例图样保持原样。' :
+    text('draft-info', draft.bead_palette ? cardName(draft.bead_palette) + ' · 点色号查色，保存后按板拼豆。' :
+        original?.type === 'example' ? '编辑的是副本，示例图样保持原样。' :
         editor.progress ? '导入的进度随原尺寸保存。改尺寸后从头开始。' :
         editor.dirty ? '改动尚未保存。' : '可用 Ctrl / ⌘ + Z 撤销。');
     refreshChart();
@@ -775,7 +793,8 @@ function bindEditing() {
         changedDrawing();
     };
     $('clear-map-btn').onclick = async () => {
-        if (!await ask('清空画布？', '所有格子将填为白色，尺寸和调色板保留。保存前可撤销。', '清空', true)) return;
+        const fill = emptyId(editor.pattern) === null ? '填为白色' : '留空';
+        if (!await ask('清空画布？', '所有格子将' + fill + '，尺寸和调色板保留。保存前可撤销。', '清空', true)) return;
         editor.resize(editor.pattern.grid_data[0].length, editor.pattern.grid_data.length, true);
         changedDrawing();
     };
@@ -813,6 +832,7 @@ function bindEditing() {
             $('bead-colors').removeAttribute('data-pattern');
             $('bead-blank').removeAttribute('data-pattern');
             if (progress && ['knit','beads'].includes(incoming.craft)) craft = incoming.craft;
+            else if (data.bead_palette) craft = 'beads';
             refreshLibrary();
             await switchMap(saved);
             notify('已保存「' + name + '」');
@@ -892,7 +912,7 @@ const gestures = {
                 changed();
             } else {
                 if (accepted) notify(guide.color == null ? '这块板全部留空。' :
-                    '当前选中 ' + guide.color + ' 号，请点同色格子。');
+                    '当前选中 ' + codeFor(pattern, guide.color) + ' 号，请点同色格子。');
                 refreshChart();
             }
         } else {
@@ -944,17 +964,22 @@ export async function start() {
     $('help-btn').onclick = () => $('help-dialog').showModal();
     const openImport = bindImport(async data => {
         if (await abandonDraft()) beginEdit({...data, fresh: true});
-    });
+    }, () => inBeads() ? viewData()?.bead_palette || 'mard-221' : '');
     $('import-image-btn').onclick = openImport;
     $('picker-import').onclick = () => { $('library-dialog').close(); openImport(); };
-    bindExport(() => {
+    const output = () => {
         if (!viewData()) return null;
-        const bead = !editor && inBeads();
-        return {title: title(), pattern: viewData(), bead, board: bead ? active().board : 0,
-            mirror: bead && active().mirror, blank: bead ? active().blank : null,
-            panel: bead ? active().area.panel : 0,
-            progress: editor ? editor.progress : {...progressData(), craft}};
+        const guide = !editor && inBeads() ? guides.beads : null;
+        return {title: title(), pattern: viewData(), editing: !!editor, bead: !!guide || !!editor?.pattern.bead_palette,
+            board: guide?.board || 0, area: guide?.area, mirror: !!guide?.mirror,
+            blank: guide?.blank ?? (editor?.progress?.beads?.blank ?? null)};
+    };
+    bindExport(() => {
+        const data = output();
+        return data && {...data, progress: editor ? editor.progress : {...progressData(), craft}};
     }, notify);
+    bindMaterials(output, beginEdit);
+    bindPicker(() => editor.pattern);
     bindProgress();
     bindEditing();
     bindKeys();

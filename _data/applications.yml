@@ -9,8 +9,8 @@
       name: PixelKnit
       subtitle: 像素织梦
       category: Web 开发
-      description: 选一幅图样，按排编织或分板拼豆。也可以导入照片、自己画图，再导出带色号和用量的图纸。
-      tech: [JavaScript, Canvas, localStorage, 网格编辑, 颜色量化, 编织, 拼豆]
+      description: 导入照片或自己画图，按排编织或分板拼豆。匹配 MARD 色号，导出图纸和备豆清单。
+      tech: [JavaScript, Canvas, localStorage, 网格编辑, 颜色量化, 编织, 拼豆, MARD, 拼豆色卡, 备豆清单]
       url: /apps/PixelKnit/index.html
       action: 打开应用
       source: https://github.com/YangCazz/YangCazz.github.io/tree/main/apps/PixelKnit

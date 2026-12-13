@@ -385,8 +385,8 @@ input[type=checkbox] { width: 17px; height: 17px; margin: 0; }
 #board-count svg { right: 4px; }
 #bead-colors {
     position: relative;
-    margin: 9px -4px 0;
-    padding: 2px 4px;
+    margin: 9px 0 0;
+    padding: 2px 0;
     height: clamp(160px, 25vh, 275px);
     overflow: auto;
 }
@@ -683,6 +683,120 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 780px) {
     .focused .viewport { height: 39svh; }
 }
+/* Photo import and per-code shopping list */
+#bead-materials { gap: 3px; color: var(--blue); min-height: 28px; padding: 2px 3px 2px 0; }
+#bead-materials span { color: inherit; font-size: 14px; font-weight: 650; }
+#bead-colors .chip, #all-yarns .chip, #color-palette .chip { flex: none; letter-spacing: -.02em; }
+#color-palette .chip { padding-inline: 1px; font-size: 12px; }
+.beading .chip { font-size: 12px; }
+#bead-colors strong { white-space: nowrap; }
+#bead-colors button { min-width: 0; }
+#pick-bead, .palette-field, .bill-heading, .image-options { display: flex; gap: 10px; align-items: center; }
+#pick-bead { flex: 1; border: 1px solid var(--edge); background: white; padding-inline: 7px; gap: 6px; }
+#pick-bead i, .bill i { display: inline-block; border-radius: 50%; width: 21px; height: 21px; border: 1px solid #18304d30; }
+#pick-bead svg { margin-left: auto; }
+#edit-materials { color: var(--blue); }
+#swatch-dialog { width: 610px; }
+#swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(52px,1fr));
+    gap: 7px;
+    padding: 7px;
+    margin: 12px -7px 0;
+    min-height: 48px;
+    max-height: 50dvh;
+    align-content: start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+#swatch-grid button { min-height: 44px; border: 1px solid #18304d30; font-size: 13px; }
+#swatch-grid button:hover, #swatch-grid button[aria-pressed=true] { outline: 2px solid #155e87; outline-offset: 1px; }
+#swatch-grid:has(button:focus-visible) button[aria-pressed=true]:not(:focus-visible) { outline: 0; }
+#swatch-grid:empty { display: block; color: var(--muted); }
+#swatch-grid:empty::after { content: "没有匹配的色号"; }
+#material-dialog, #import-dialog.with-bill { --blue: #106d6e; --tint: #d9f2ed; accent-color: var(--blue); }
+#import-dialog { overflow: hidden; }
+#import-form { display: flex; flex-direction: column; max-height: min(calc(90dvh - 44px), 876px); }
+.import-body { overflow: auto; margin: -4px; padding: 4px; }
+#import-dialog.with-bill { width: 766px; }
+#import-dialog .import-body > div { min-width: 0; }
+#import-dialog footer, #material-dialog footer { flex-shrink: 0; }
+#import-dialog.with-bill .import-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 26px; }
+.import-setup, .bill { min-width: 0; }
+#import-dialog.has-image .drop-zone { display: flex; justify-content: center; padding: 9px 14px; gap: 8px; background: #f6f9fc; border-color: var(--edge); }
+.has-image .drop-zone span { display: none; }
+.has-image .drop-zone svg { width: 18px; height: 18px; }
+.has-image .drop-zone strong { font-size: 14px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.palette-field { margin-top: 14px; gap: 16px; font-size: 14px; color: var(--muted); }
+.palette-field select { flex: 1; color: var(--ink); font-weight: 550; }
+.image-options { gap: 18px; }
+.image-options .tick { gap: 6px; margin-top: 6px; }
+#import-preview { margin-top: 3px; background: #eff4f8; }
+#import-preview canvas { width: 100%; min-width: 0; height: clamp(140px, 26dvh, 262px); }
+#import-preview figcaption { color: var(--muted); font-weight: 500; }
+#material-dialog { width: 520px; }
+#material-list .bill-heading { gap: 12px; margin: 14px 0; }
+#material-list .table-scroll { max-height: clamp(106px, calc(90dvh - 330px), 450px); }
+.bill-heading { justify-content: space-between; }
+.bill-heading h3 { margin: 0; font-size: 17px; }
+.bill-heading button { color: var(--blue); min-height: 34px; padding: 3px 4px; font-size: 13px; }
+.bill-heading select { height: 35px; width: auto; flex-shrink: 0; font-size: 13px; padding: 0 6px; }
+.bill output { display: block; font-size: 14px; color: var(--blue); font-weight: 600; }
+#import-materials output { margin: 5px 0 12px; }
+.table-scroll { max-height: min(48dvh, 450px); overflow: auto; overscroll-behavior: contain; border-bottom: 1px solid var(--line); }
+.table-scroll:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+#import-materials .table-scroll { max-height: clamp(356px, calc(26dvh + 216px), 478px); }
+.bill table { width: 100%; font-size: 14px; border-spacing: 0; }
+.bill td, .bill th { padding: 8px 9px; text-align: right; line-height: 1.55; white-space: nowrap; }
+.bill tr + tr > * { border-top: 1px solid #e7edf2; }
+.bill thead th { position: sticky; top: 0; font-size: 13px; font-weight: 500; background: #eef5f5; color: #395b63; }
+.bill tr > :first-child, .bill tr > :nth-child(2) { text-align: left; }
+.bill tbody th { font-weight: 600; }
+.bill tbody td:nth-child(2) { font-size: 13px; color: var(--muted); }
+.bill tbody td:last-child { font-weight: 600; }
+.bill tbody tr:hover { background: #f4f9fa; }
+.bill i { vertical-align: middle; margin-right: 10px; }
+.color-note, #material-tip, #import-tip { font-size: 13px; margin-top: 12px; }
+#import-dialog footer, #material-dialog footer { margin-top: 16px; }
+#materials-csv { color: var(--blue); }
+
+@media (max-width: 730px) {
+    #import-dialog.with-bill { width: 470px; }
+    #import-dialog.with-bill .import-body { display: block; }
+    #import-materials { margin-top: 14px; }
+    #import-materials output { margin-block: 1px 8px; }
+    #import-materials .table-scroll { max-height: none; overflow: visible; }
+    #import-dialog.with-bill #import-tip { display: none; }
+    #import-dialog header { margin-bottom: 10px; }
+    .import-body { overscroll-behavior: contain; }
+    #import-preview canvas { height: clamp(114px, 18dvh, 182px); }
+    .palette-field, #import-dialog .size-fields { margin-top: 10px; }
+    #import-dialog footer, #material-dialog footer {
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+    #material-dialog footer { gap: 4px; flex-wrap: wrap; }
+    #material-dialog footer button { padding-inline: 9px; font-size: 14px; }
+    .bill td, .bill th { font-size: 13px; padding: 7px 5px; }
+    .bill i { margin-right: 6px; width: 18px; height: 18px; }
+}
+@media (max-width: 400px) {
+    #bead-colors button { gap: 3px; padding-inline: 4px; }
+    #bead-colors strong { font-size: 12px; }
+    #bead-colors strong.long-count { font-size: 11px; white-space: normal; text-align: right; }
+    #bead-colors .chip { width: 31px; min-width: 31px; height: 31px; }
+    #material-list .bill-heading { align-items: flex-start; }
+    .bill output { font-size: 13px; text-wrap: balance; }
+    .bill td, .bill th, .bill tbody td:nth-child(2) { font-size: 12px; padding-inline: 3px; }
+    .edit-extra button { padding-inline: 5px; }
+    .custom-color button { padding-inline: 7px; }
+    .swatches .chip { min-width: 0; }
+    #pick-bead { gap: 4px; }
+    #swatch-grid { grid-template-columns: repeat(auto-fill,minmax(45px,1fr)); }
+    #swatch-grid button { padding-inline: 3px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *, *::after, *::before { animation: none !important; transition: none !important; }
 }

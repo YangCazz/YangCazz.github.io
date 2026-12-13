@@ -1,5 +1,6 @@
 import { raster } from './raster.js';
 import { hex, ink } from './pattern.js';
+import { codeFor, emptyId } from './mard.js';
 
 const byId = id => document.getElementById(id);
 const clamp = (n, low, high) => Math.max(low, Math.min(high, n));
@@ -29,6 +30,7 @@ export class Chart {
     setPattern(pattern, reset = true) {
         this.pattern = pattern;
         this.rows = pattern.grid_data.length;
+        this.empty = emptyId(pattern);
         this.inks = null;
         this.cols = pattern.grid_data[0].length;
         raster(this.base, pattern);
@@ -162,7 +164,8 @@ export class Chart {
                 ctx.fillStyle = 'rgba(246,250,255,.78)';
                 ctx.beginPath();
                 for (let r = y0; r < y1; r++) for (let c = x0; c < x1; c++) {
-                    if (this.pattern.grid_data[r][this.visualCol(c)] === this.view.blank) continue;
+                    const id = this.pattern.grid_data[r][this.visualCol(c)];
+                    if (id === this.view.blank || id === this.empty) continue;
                     const cx = x + (c + .5) * pitch, cy = y + (r + .5) * pitch;
                     ctx.moveTo(cx + pitch * .17, cy);
                     ctx.arc(cx, cy, pitch * .17, 0, Math.PI * 2);
@@ -181,10 +184,12 @@ export class Chart {
             ctx.font = '600 ' + Math.min(16, pitch * .48) + 'px Inter, system-ui, sans-serif';
             for (let r = y0; r < y1; r++) for (let c = x0; c < x1; c++) {
                 const col = this.visualCol(c), id = this.pattern.grid_data[r][col];
-                if (id === this.view.blank || this.view.done?.has(r * this.cols + col)) continue;
+                if (id === this.view.blank || (this.view.useCodes && id === this.empty) ||
+                    this.view.done?.has(r * this.cols + col)) continue;
                 if (this.view.filter != null && id !== this.view.filter) continue;
                 ctx.fillStyle = this.inks[id];
-                ctx.fillText(id, x + (c + .5) * pitch, y + (r + .5) * pitch, pitch - 4);
+                ctx.fillText(this.view.useCodes ? codeFor(this.pattern, id) : id,
+                    x + (c + .5) * pitch, y + (r + .5) * pitch, pitch - 3);
             }
         }
         if (pitch >= 9 && this.view.done?.size) {
@@ -301,10 +306,12 @@ export class Chart {
         const id = this.pattern.grid_data[row][col];
         const rowNumber = (this.view.area?.top || 0) + row + 1;
         const colNumber = (this.view.area?.x || 0) + this.visualCol(col) + 1;
-        const label = rowNumber + ' 行 ' + colNumber + ' 列 · ' + id + ' 号';
+        const omitted = id === this.view.blank || (this.view.useCodes && id === this.empty);
+        const label = rowNumber + ' 行 ' + colNumber + ' 列' +
+            (omitted ? '' : ' · ' + (this.view.useCodes ? codeFor(this.pattern, id) : id) + ' 号');
         const rgb = this.pattern.color_map[id];
         const done = this.view.done?.has(row * this.cols + col);
-        this.info.textContent = label + (id === this.view.blank ? ' · 留空' : done ? ' · 已完成' : '');
+        this.info.textContent = label + (omitted ? ' · 留空' : done ? ' · 已完成' : '');
         this.info.title = hex(rgb) + ' · RGB(' + rgb.join(', ') + ')';
         if (!this.magnify || !at) return;
         const canvas = this.lens.querySelector('canvas');
@@ -324,7 +331,7 @@ export class Chart {
         ctx.lineWidth = 3;
         ctx.strokeStyle = '#ffcf68';
         ctx.strokeRect(142, 142, 36, 36);
-        this.lens.querySelector('span').textContent = label + ' · ' + (id === this.view.blank ? '留空' : hex(rgb));
+        this.lens.querySelector('span').textContent = label + ' · ' + (omitted ? '留空' : hex(rgb));
         this.lens.hidden = false;
         this.lens.classList.toggle('left', at.x > this.metrics.w / 2);
     }

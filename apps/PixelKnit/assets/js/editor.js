@@ -1,6 +1,7 @@
 import { Algorithms } from './utils/Algorithms.js';
 import { History } from './utils/History.js';
 import { checkDimensions, hex } from './pattern.js';
+import { emptyId, identify, nearestBead } from './mard.js';
 
 export class Editor {
     constructor({pattern, title, original = null, progress = null, fresh = false}) {
@@ -9,7 +10,7 @@ export class Editor {
         this.original = original;
         this.progress = progress;
         this.fresh = fresh;
-        this.color = fresh && pattern.color_map[2] ? 2 : Number(Object.keys(pattern.color_map)[0]);
+        this.color = fresh && pattern.color_map[2] ? 2 : this.firstColor();
         this.tool = 'pen';
         this.history = new History(51);
         this.commit();
@@ -18,14 +19,21 @@ export class Editor {
 
     get dirty() { return this.fresh || this.initial !== this.history.getCurrent(); }
 
+    firstColor() {
+        const ids = Object.keys(this.pattern.color_map).map(Number);
+        return ids.find(id => id !== emptyId(this.pattern)) ?? ids[0];
+    }
+
     commit() {
+        if (this.pattern.bead_palette) identify(this.pattern);
         this.history.add(this.pattern.grid_data, this.pattern.color_map);
     }
 
     restore(record) {
         if (!record) return;
-        this.pattern = {grid_data: structuredClone(record.gridData), color_map: structuredClone(record.colorMap)};
-        if (!this.pattern.color_map[this.color]) this.color = Number(Object.keys(this.pattern.color_map)[0]);
+        this.pattern = {...this.pattern, grid_data: structuredClone(record.gridData), color_map: structuredClone(record.colorMap)};
+        if (this.pattern.bead_palette) identify(this.pattern);
+        if (!this.pattern.color_map[this.color]) this.color = this.firstColor();
     }
 
     undo() { this.restore(this.history.undo()); }
@@ -86,10 +94,21 @@ export class Editor {
         this.changed = true;
     }
 
-    // Empty cells still need a real yarn / bead color in an exported grid.
+    // Transparent holes and H2 share a fallback RGB, but are distinct tools.
+    match(rgb) {
+        const key = this.pattern.bead_palette;
+        return key ? nearestBead(rgb, key).rgb.slice() : rgb;
+    }
+
+    findColor(rgb) {
+        const empty = emptyId(this.pattern);
+        return Object.keys(this.pattern.color_map).find(id =>
+            Number(id) !== empty && hex(this.pattern.color_map[id]) === hex(rgb));
+    }
+
     colorId(rgb) {
         const map = this.pattern.color_map;
-        const match = Object.keys(map).find(id => hex(map[id]) === hex(rgb));
+        const match = this.findColor(rgb);
         if (match !== undefined) return Number(match);
         let id = 1;
         while (map[id]) id++;
@@ -99,15 +118,17 @@ export class Editor {
 
     add(rgb) {
         const before = Object.keys(this.pattern.color_map).length;
-        this.color = this.colorId(rgb);
+        this.color = this.colorId(this.match(rgb));
         if (Object.keys(this.pattern.color_map).length > before) this.commit();
         this.tool = 'pen';
     }
 
     replace(rgb) {
         const {color_map, grid_data} = this.pattern;
+        if (this.color === emptyId(this.pattern)) return;
+        rgb = this.match(rgb);
         if (hex(color_map[this.color]) === hex(rgb)) return;
-        const duplicate = Object.keys(color_map).find(id => hex(color_map[id]) === hex(rgb));
+        const duplicate = this.findColor(rgb);
         if (duplicate !== undefined) {
             for (const row of grid_data) {
                 for (let i = 0; i < row.length; i++) if (row[i] === this.color) row[i] = Number(duplicate);
@@ -123,7 +144,7 @@ export class Editor {
         const rows = this.pattern.grid_data;
         if (!clear && width === rows[0].length && height === rows.length) return;
         const blank = clear || width > rows[0].length || height > rows.length
-            ? this.colorId([255, 255, 255]) : null;
+            ? emptyId(this.pattern) ?? this.colorId([255, 255, 255]) : null;
         this.pattern.grid_data = Array.from({length: height}, (_, r) =>
             Array.from({length: width}, (_, c) => clear ? blank : rows[r]?.[c] ?? blank));
         this.commit();

@@ -194,6 +194,64 @@ async function checkApplicationDirectory(page) {
     assert.equal(new URL(page.url()).search, '', 'passage text must stay out of the server request');
 }
 
+async function checkMard(page) {
+    const byId = id => page.locator('#' + id);
+    const press = id => byId(id).click();
+    const ready = () => page.locator('#confirm-import:enabled').waitFor();
+    const image = await page.request.get(BASE + '/assets/images/apps/pixelknit/pixelknit.png');
+    assert.ok(image.ok());
+    await press('bead-mode');
+    await press('import-image-btn');
+    assert.equal(await byId('photo-card').inputValue(), 'mard-221');
+    await byId('image-input').setInputFiles({name: 'logo.png', mimeType: 'image/png', buffer: await image.body()});
+    await ready();
+    await byId('photo-card').selectOption('mard-291');
+    await byId('photo-colors').fill('6');
+    await byId('photo-width').fill('32');
+    await ready();
+    const readList = () => page.locator('#import-materials tbody tr').evaluateAll(rows =>
+        rows.map(row => [row.cells[0].textContent, Number(row.cells[2].textContent.replaceAll(',', ''))]));
+    const counts = await readList();
+    const sum = rows => rows.reduce((n, [, amount]) => n + amount, 0);
+    assert.ok(counts.length > 0 && counts.length <= 6 && sum(counts) < 32 * 32);
+    assert.ok(counts.every(([code, amount]) => /^[A-Z]{1,2}\d+$/.test(code) && amount > 0));
+    await byId('skip-transparent').uncheck();
+    await ready();
+    assert.equal(sum(await readList()), 32 * 32);
+    await byId('skip-transparent').check();
+    await ready();
+    await press('confirm-import');
+    await press('pick-bead');
+    await byId('swatch-search').fill('a');
+    assert.ok((await page.locator('#swatch-grid button').allTextContents()).every(code => code.startsWith('A')));
+    await byId('swatch-search').fill('zg8');
+    await byId('swatch-search').press('Enter');
+    assert.equal(await byId('swatch-dialog').isVisible(), false);
+    assert.equal(await byId('pick-bead').innerText(), 'ZG8');
+    await press('save-map-btn');
+    await press('confirm-save');
+    await byId('bead-title').waitFor();
+    assert.match(await byId('bead-materials').innerText(), /MARD 291/);
+    await page.reload({waitUntil: 'load'});
+    await byId('bead-title').waitFor();
+    await byId('board-panel').selectOption('2');
+    await press('bead-materials');
+    const downloaded = page.waitForEvent('download');
+    await press('materials-csv');
+    const csv = await readFile(await (await downloaded).path(), 'utf8');
+    assert.match(csv, /第 2 板用量/);
+    const rows = csv.trim().split(/\r?\n/).slice(1).map(row => row.split(','));
+    assert.deepEqual(rows.map(row => [row[1], Number(row[3])]), counts);
+    assert.ok(rows.every(row => row[0] === 'MARD 291 色' && /^#[A-F0-9]{6}$/.test(row[2])));
+    await byId('material-sort').selectOption('code');
+    const labels = await page.locator('#material-list tbody th').allTextContents();
+    const sorted = page.waitForEvent('download');
+    await press('materials-csv');
+    const file = await readFile(await (await sorted).path(), 'utf8');
+    assert.deepEqual(file.trim().split(/\r?\n/).slice(1).map(line => line.split(',')[1]), labels);
+    await page.keyboard.press('Escape');
+}
+
 async function checkPixelKnit(page) {
     const byId = id => page.locator('#' + id);
     const press = id => byId(id).click();
@@ -275,6 +333,7 @@ async function checkPixelKnit(page) {
         await byId('import-preview').waitFor();
         assert.match(await byId('import-preview').innerText(), /2 色 · 含进度/);
         await page.keyboard.press('Escape');
+        await checkMard(page);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     } finally {
         page.off('request', recordAsset);
