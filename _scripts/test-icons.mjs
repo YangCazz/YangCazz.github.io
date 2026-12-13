@@ -57,7 +57,9 @@ test('all literal icon includes, sprite references, dynamic calls and navigation
         const regex = /(?:include icon\.html name="|sprite\.svg#|SiteIcons\.render\(['"])([a-z-]+)/g;
         for (const match of source.matchAll(regex)) assert.ok(icons[match[1]], file + ': ' + match[1]);
     }
-    for (const match of (await read('_data/navigation.yml')).matchAll(/icon: (.+)/g)) assert.ok(icons[match[1]], match[1]);
+    for (const file of ['_data/navigation.yml', '_data/applications.yml']) {
+        for (const match of (await read(file)).matchAll(/icon: (.+)/g)) assert.ok(icons[match[1]], match[1]);
+    }
 });
 
 test('old UI symbol glyphs and non-brand Octicon calls are gone from templates and app controls', async () => {

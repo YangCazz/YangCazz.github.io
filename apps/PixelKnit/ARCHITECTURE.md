@@ -1,248 +1,65 @@
-# PixelKnit 架构设计文档
+# PixelKnit 维护说明
 
-## 📐 架构概述
+应用由静态 HTML、CSS、原生 ES 模块和 JSON 图样组成。博客通过相对路径引用它。图样和进度不需要账号、数据库或单独的后端。
 
-本项目采用模块化架构设计，将原有的单体应用拆分为多个独立的模块，提高代码的可维护性和可扩展性。
+## 模块边界
 
-## 🏗️ 目录结构
+代码位于 `assets/js/`。
 
-```
-apps/PixelKnit/
-├── index.html                  # 主入口 HTML
-├── README.md                   # 项目说明
-├── ARCHITECTURE.md             # 架构设计文档（本文件）
-├── assets/
-│   ├── css/
-│   │   └── main.css           # 主样式文件
-│   └── js/
-│       ├── main.js            # 主入口文件（模块加载器）
-│       ├── app.js             # 应用主逻辑（临时，待迁移）
-│       ├── core/              # 核心业务模块
-│       │   ├── MapManager.js      # 地图管理
-│       │   ├── GridRenderer.js    # 网格渲染
-│       │   ├── Editor.js          # 编辑器
-│       │   ├── PathCalculator.js  # 路径计算
-│       │   └── ProgressTracker.js # 进度跟踪
-│       ├── ui/                # UI 组件
-│       │   ├── Navigation.js      # 导航栏
-│       │   ├── MapList.js         # 地图列表
-│       │   ├── Toolbar.js         # 工具栏
-│       │   ├── ControlPanel.js    # 控制面板
-│       │   ├── Magnifier.js       # 放大镜
-│       │   └── ColorPalette.js    # 调色板
-│       ├── utils/             # 工具类
-│       │   ├── Algorithms.js      # 算法工具
-│       │   ├── Helpers.js         # 辅助函数
-│       │   ├── Storage.js         # 数据持久化
-│       │   └── History.js         # 编辑历史
-│       └── effects/           # 特效模块
-│           └── ParticleSystem.js # 粒子系统
-└── data/
-    └── json/                  # 数据文件
-        ├── maps_list.json
-        └── pixel_map_data.json
-```
+| 文件 | 职责 |
+| --- | --- |
+| `main.js` | 博客导航、动效偏好和应用启动。 |
+| `app.js` | 协调图样库、当前工艺、编辑草稿、手势、界面和保存。异步打开图样时仅允许最新请求更新画布。 |
+| `pattern.js` | 校验图样，按需计算路径、色段、坐标和进度。另含分板与镜像映射。 |
+| `chart.js` | 缓存原图与标记层，按设备像素比绘制可见区域。将鼠标、触屏、键盘动作转换为格子坐标。 |
+| `editor.js` | 从副本编辑。每次落笔、填充、改色或调整尺寸只生成一条编辑历史。 |
+| `library.js` | 加载内置示例与本机作品，维护图样索引、存储键和异常回滚。 |
+| `raster.js` | 图样转像素、图片缩放、按像素频次划分颜色空间并匹配色号。 |
+| `files.js` | 图片与 JSON 预览、文件下载、带色号图纸和按板打印。 |
+| `utils/` | 复用历史版本的直线路径、图样 ID、存储和撤销工具。 |
 
-## 📦 模块说明
+## 图样与坐标
 
-### 工具类模块 (utils/)
+`data/json/maps_list.json` 的 `maps` 数组定义示例。每一项包含稳定的 `name`、文件名 `file` 和展示名 `displayName`。带 `preview: true` 的图样也用于博客「应用」页预览。示例 ID 是旧进度的查找依据，发布后应保持稳定。
 
-#### Algorithms.js
-- **功能**: 路径计算算法
-- **方法**:
-  - `calculatePath(p1, p2)`: Bresenham 直线算法
-  - `calculateAllDiagonalPaths(gridData, colorMap)`: 对角线路径计算
+图样文件的 `grid_data` 是行优先的二维数组，各行等宽，每格引用 `color_map` 中的一个非负整数色号。颜色由三个 0–255 的整数表示。两个方向各 10–500 格。导入时校验矩形、色表和所有引用，保留已有色号。示例和本机图样使用相同的读取逻辑。
 
-#### Helpers.js
-- **功能**: 通用辅助函数
-- **方法**:
-  - `generateMapId(nextId)`: 生成地图ID
-  - `hexToRgb(hex)`: 十六进制转RGB
-  - `rgbToString(rgb)`: RGB数组转字符串
-  - `coordToKey(row, col)`: 坐标转键
-  - `keyToCoord(key)`: 键转坐标
-  - `deepClone(obj)`: 深拷贝
-  - `throttle(func, delay)`: 节流函数
-  - `debounce(func, delay)`: 防抖函数
+- 屏幕与图纸的行列从 1 开始。内存坐标从 0 开始，完成集合中的整数键为 `row * width + col`，按原图方向存储。
+- 对角序号从右下起，横排从下向上往返。移动排数只更新位置。自选直线和连续画笔共用 Bresenham 算法。
+- 拼豆的 `panel = 0` 表示整图，其他编号从 1 开始按行排列。`boardArea` 同时给出可见起点和原图裁切范围，屏幕、打卡和打印统一使用这组坐标。
+- 选择留空色后，原始格子和该色的完成记录不变。用量、完成率、带编号图纸和打印排除留空色。切回“无”恢复计数。
+- 图片导入先缩放至目标尺寸，再按白底合成透明像素，计算颜色直方图并量化。图样色号仅在图样内有效。
 
-#### Storage.js
-- **功能**: 数据持久化（localStorage 封装）
-- **方法**:
-  - `saveMapData(mapName, mapData)`: 保存地图数据
-  - `loadMapData(mapName)`: 加载地图数据
-  - `deleteMapData(mapName)`: 删除地图数据
-  - `saveUserMapsList(mapsList)`: 保存用户地图列表
-  - `loadUserMapsList()`: 加载用户地图列表
-  - `saveProgress(mapName, progressState)`: 保存进度
-  - `loadProgress(mapName)`: 加载进度
-  - `deleteProgress(mapName)`: 删除进度
-  - `saveNextMapId(nextId)`: 保存下一个地图ID
-  - `loadNextMapId()`: 加载下一个地图ID
+## 存储和迁移
 
-#### History.js
-- **功能**: 编辑历史管理（撤销/重做）
-- **方法**:
-  - `add(gridData, colorMap)`: 添加历史记录
-  - `undo()`: 撤销
-  - `redo()`: 重做
-  - `canUndo()`: 是否可以撤销
-  - `canRedo()`: 是否可以重做
-  - `clear()`: 清空历史记录
-  - `getCurrent()`: 获取当前历史记录
+| localStorage 键 | 内容 |
+| --- | --- |
+| `userMapsList`、`pixelMap_<id>` | 原有本机作品索引、图样及颜色表。 |
+| `weavingProgressState_<id>` | 编织方式、当前位置、选区和已完成格子，兼容旧版编织记录。 |
+| `pixelknit_beads_<id>` | 独立的拼豆完成记录，以及镜像、板尺寸、板号、留空色和当前颜色。 |
+| `pixelknit_backup_<craft>_<id>` | 每个图样、每种工艺最近一次手动备份与时间。 |
+| `pixelknit_recent`、`pixelknit_craft` | 上次打开的作品和工艺。 |
 
-### 特效模块 (effects/)
+完成格子数不超过 25,000 时，用旧式 `completedSquares` 坐标数组。超过后改为按原图线性顺序排列的 `completedRanges` 闭区间，读取时核对尺寸。撤销栈只在内存中存在。切换图样、切换工艺、页面隐藏前会提交尚未写入的位置。
 
-#### ParticleSystem.js
-- **功能**: 粒子背景系统
-- **方法**:
-  - `init()`: 初始化粒子系统
-  - `resizeCanvas()`: 调整画布大小
-  - `createParticles()`: 创建粒子
-  - `animate()`: 动画循环
+保存作品时先写图样和可选进度，最后更新索引。若写入中途失败，会恢复这次写入前的值。存储被禁用或空间耗尽时，可通过导出 JSON 保留图样。
 
-### 核心模块 (core/) - 待实现
+勾选进度的 JSON 包含 `pixelknit.version = 1` 和 `pixelknit.progress`，后者包含 `knit`、`beads`、`craft`。原来的 `grid_data`、`color_map` 仍在顶层。导入先进入草稿，保存后创建独立本机作品。只在图样尺寸匹配时接续进度。
 
-#### MapManager.js
-- **功能**: 地图管理
-- **职责**:
-  - 地图加载和保存
-  - 地图列表管理
-  - 地图切换
-  - 地图复制和删除
+## 深链接
 
-#### GridRenderer.js
-- **功能**: 网格渲染
-- **职责**:
-  - 主网格渲染
-  - 小地图渲染
-  - 放大镜渲染
-  - 状态覆盖层渲染
+- `?pattern=alpine&mode=knit` 打开雪山落日的编织指引。
+- `?pattern=lighthouse&mode=beads` 打开海边灯塔的拼豆指引。
+- 查询参数只接受已收录的示例 ID。本机作品的名称和内容不会写入分享链接。
 
-#### Editor.js
-- **功能**: 像素地图编辑器
-- **职责**:
-  - 编辑模式管理
-  - 像素绘制
-  - 调色板管理
-  - 撤销/重做
+## 启动和浏览器缓存
 
-#### PathCalculator.js
-- **功能**: 路径计算
-- **职责**:
-  - 手动路径选择
-  - 对角线路径计算
-  - 路径高亮
+每次发布 CSS 或 JavaScript 改动时，更新 `index.html` 内 `#pixelknit-css` 的 `v` 参数。页面会将同一版本号传给入口、应用和依赖模块。添加模块时同步更新启动代码中的导入映射。图样目录和网格使用 HTTP 条件请求重新验证，浏览器内的作品和进度不受版本更新影响。
 
-#### ProgressTracker.js
-- **功能**: 进度跟踪
-- **职责**:
-  - 完成状态管理
-  - 进度计算
-  - 进度保存和加载
+遇到启动失败时，可以用页面的「重新加载」按钮重试。若地址以 `file://` 开头，请改用 HTTP 预览。切换主机名或端口会切换浏览器存储空间，排查时应使用保存作品时的原地址。
 
-### UI组件 (ui/) - 待实现
+## 验证
 
-#### Navigation.js
-- **功能**: 顶部导航栏
-- **职责**: 导航菜单和响应式处理
+在博客仓库根目录运行 `node --test _scripts/test-pixelknit.mjs`，覆盖路径顺序、编辑历史、颜色量化、旧进度、跨板计数、镜像和留空。
 
-#### MapList.js
-- **功能**: 左侧地图列表
-- **职责**: 地图列表显示和交互
-
-#### Toolbar.js
-- **功能**: 编辑工具栏
-- **职责**: 编辑工具按钮和操作
-
-#### ControlPanel.js
-- **功能**: 右侧控制面板
-- **职责**: 编织模式控制和进度显示
-
-#### Magnifier.js
-- **功能**: 放大镜
-- **职责**: 鼠标悬停放大显示
-
-#### ColorPalette.js
-- **功能**: 调色板
-- **职责**: 颜色选择和显示
-
-## 🔄 模块间通信
-
-### 当前架构
-- 工具类通过 `window.PixelKnit` 全局对象暴露
-- 各模块通过 ES6 import/export 进行依赖注入
-- 事件驱动：通过 DOM 事件进行模块间通信
-
-### 未来优化方向
-- 考虑引入事件总线（EventBus）进行模块间通信
-- 使用状态管理（State Management）统一管理应用状态
-- 考虑使用依赖注入容器（DI Container）
-
-## 📊 重构进度
-
-### ✅ 已完成
-- [x] 项目结构设计
-- [x] 工具类模块实现
-- [x] 粒子系统模块实现
-- [x] 基础 HTML 结构
-- [x] 样式文件迁移
-- [x] 数据文件迁移
-
-### 🚧 进行中
-- [ ] 核心模块拆分和实现
-- [ ] UI组件拆分和实现
-- [ ] 主入口文件完善
-
-### 📋 待完成
-- [ ] 完整功能迁移
-- [ ] 模块间通信优化
-- [ ] 性能优化
-- [ ] 单元测试
-- [ ] 文档完善
-
-## 🎯 设计原则
-
-1. **单一职责原则**: 每个模块只负责一个明确的功能
-2. **依赖注入**: 通过参数传递依赖，避免全局变量
-3. **接口隔离**: 模块间通过明确的接口进行通信
-4. **开闭原则**: 对扩展开放，对修改关闭
-5. **可测试性**: 模块设计便于单元测试
-
-## 🔧 技术选型
-
-- **模块化**: ES6 Modules
-- **构建工具**: 暂无（未来可考虑 Webpack/Vite）
-- **测试框架**: 待定（未来可考虑 Jest）
-- **代码规范**: ESLint（待配置）
-
-## 📝 使用说明
-
-### 开发环境
-1. 使用支持 ES6 Modules 的现代浏览器
-2. 推荐使用本地服务器（避免 CORS 问题）
-3. 使用支持 ES6 的代码编辑器
-
-### 添加新模块
-1. 在对应的目录下创建新文件
-2. 使用 ES6 export 导出功能
-3. 在 main.js 中导入并注册
-4. 更新本文档
-
-### 修改现有模块
-1. 保持模块接口稳定
-2. 更新相关文档
-3. 确保向后兼容
-
-## 🚀 未来规划
-
-1. **完整模块化**: 将所有功能迁移到模块化结构
-2. **构建系统**: 引入 Webpack 或 Vite 进行构建
-3. **类型系统**: 考虑引入 TypeScript
-4. **测试覆盖**: 添加单元测试和集成测试
-5. **性能优化**: 代码分割、懒加载等
-6. **文档完善**: API 文档、使用指南等
-
----
-
-**最后更新**: 2025-11-30
-
+启动 `bundle exec jekyll serve` 后运行 `npm run test:browser`。其中 `checkPixelKnit` 使用临时浏览器上下文检查编织与拼豆进度隔离、刷新恢复、手机宽度、编辑保存和 JSON 往返。其他端口通过 `BASE_URL` 指定。

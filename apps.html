@@ -1,144 +1,68 @@
 ---
 layout: default
-title: YangCazz - 应用与项目
-description: 展示我开发的应用程序、项目和工具
-navigation: apps_navigation
+title: "应用目录 · YangCazz"
+description: "用 PixelKnit 设计像素图样、跟织和拼豆，体验语音问答、医学影像分割和知识库检索，查找开源代码及研究笔记。"
+body_class: apps-directory
 ---
+{% assign entries = '' | split: ',' %}
+{% for group in site.data.applications %}
+  {% assign entries = entries | concat: group.entries %}
+{% endfor %}
+{% assign categories = entries | map: 'category' | uniq %}
+<div class="directory" data-directory data-media="{{ '/assets/images/showcase/' | relative_url }}">
+  <header class="directory-header" id="apps-header">
+    <h1>{% include icon.html name="apps" size=28 %} 应用目录</h1>
+    <div role="search" aria-label="筛选应用目录" class="directory-controls" hidden>
+      <label class="catalog-query">
+        {% include icon.html name="search" size=18 %}
+        <input type="search" placeholder="名称或关键词" aria-label="搜索名称、技术或课题" autocomplete="off" maxlength="80">
+      </label>
+      <label class="catalog-domain">
+        <select aria-label="按领域筛选">
+          <option value="">全部领域</option>
+          {% for category in categories %}<option value="{{ category | escape }}">{{ category }}</option>{% endfor %}
+        </select>
+        {% include icon.html name="chevron-down" size=16 %}
+      </label>
+    </div>
+    <nav class="directory-scopes" aria-label="应用分类">
+      {% include apps-navigation.html %}
+    </nav>
+    <div class="catalog-result">
+      <span role="status" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-reset hidden>{% include icon.html name="close" size=15 %}清除筛选</button>
+    </div>
+  </header>
 
-<!-- 页面头部 -->
-<section id="apps-header" class="apps-header-section">
-    <div class="apps-header-content">
-        <h1 class="apps-main-title">{% include icon.html name="showcase" size=28 %} 应用与项目</h1>
-        <p class="apps-subtitle">展示我在医疗机器人、医学图像处理、深度学习等领域开发的应用程序和项目</p>
-        
-        <!-- 统计信息 -->
-        <div class="apps-stats">
-            <div class="stat-item">
-                <span class="stat-number">{{ site.data.applications.professional.size }}</span>
-                <span class="stat-label">专业项目</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">{{ site.data.applications.opensource.size }}</span>
-                <span class="stat-label">开源项目</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">{{ site.data.applications.tools.size }}</span>
-                <span class="stat-label">实用工具</span>
-            </div>
-            <div class="stat-item">
-                <span class="stat-number">{{ site.data.applications.research.size }}</span>
-                <span class="stat-label">研究项目</span>
-            </div>
-        </div>
-        
-        <!-- 筛选器 -->
-        <div class="apps-filter">
-            <button class="filter-btn active" data-filter="all">全部</button>
-            <button class="filter-btn" data-filter="医疗机器人">医疗机器人</button>
-            <button class="filter-btn" data-filter="医学图像处理">医学图像处理</button>
-            <button class="filter-btn" data-filter="3D视觉">3D视觉</button>
-            <button class="filter-btn" data-filter="Web开发">Web开发</button>
-            <button class="filter-btn" data-filter="工具库">工具库</button>
-            <button class="filter-btn" data-filter="学术研究">学术研究</button>
-        </div>
+  {% for group in site.data.applications %}
+  <section class="directory-group group-{{ group.id }}" id="{{ group.id }}" aria-labelledby="title-{{ group.id }}" data-group>
+    <h2 id="title-{{ group.id }}">{% include icon.html name=group.icon size=21 %}{{ group.name }}</h2>
+    <div class="directory-items">
+    {% if group.topics %}
+      {% for topic in group.topics %}
+        {% assign selections = group.entries | where: 'topic', topic.id %}
+        <section class="research-topic" data-topic="{{ topic.name | escape }}" aria-labelledby="topic-{{ topic.id }}">
+          <h3 id="topic-{{ topic.id }}">{% include icon.html name=topic.icon size=25 %}{{ topic.name }}</h3>
+          <div>
+            {% for app in selections %}
+              {% include app-card.html app=app %}
+            {% endfor %}
+          </div>
+        </section>
+      {% endfor %}
+    {% else %}
+      {% for app in group.entries %}
+        {% include app-card.html app=app %}
+      {% endfor %}
+    {% endif %}
     </div>
-</section>
+  </section>
+  {% endfor %}
 
-<!-- 专业项目 -->
-<section id="professional" class="apps-section">
-    <div class="section-header">
-        <h2 class="section-title">
-            {% include icon.html name="briefcase" size=20 %}
-            专业项目
-        </h2>
-        <p class="section-description">在医疗机器人和医学图像处理领域的专业级项目</p>
-    </div>
-    
-    <div class="apps-grid">
-        {% for app in site.data.applications.professional %}
-            {% include app-card.html app=app %}
-        {% endfor %}
-    </div>
-</section>
-
-<!-- 开源项目 -->
-<section id="opensource" class="apps-section">
-    <div class="section-header">
-        <h2 class="section-title">
-            {% include icon.html name="branch" size=20 %}
-            开源项目
-        </h2>
-        <p class="section-description">开源贡献和个人项目</p>
-    </div>
-    
-    <div class="apps-grid">
-        {% for app in site.data.applications.opensource %}
-            {% include app-card.html app=app %}
-        {% endfor %}
-    </div>
-</section>
-
-<!-- 实用工具 -->
-<section id="tools" class="apps-section">
-    <div class="section-header">
-        <h2 class="section-title">
-            {% include icon.html name="tools" size=20 %}
-            实用工具
-        </h2>
-        <p class="section-description">提升开发效率的实用工具和脚本</p>
-    </div>
-    
-    <div class="apps-grid">
-        {% for app in site.data.applications.tools %}
-            {% include app-card.html app=app %}
-        {% endfor %}
-    </div>
-</section>
-
-<!-- 研究项目 -->
-<section id="research" class="apps-section">
-    <div class="section-header">
-        <h2 class="section-title">
-            {% include icon.html name="research" size=20 %}
-            研究项目
-        </h2>
-        <p class="section-description">正在进行的学术研究和探索性项目</p>
-    </div>
-    
-    <div class="apps-grid">
-        {% for app in site.data.applications.research %}
-            {% include app-card.html app=app %}
-        {% endfor %}
-    </div>
-</section>
-
-<!-- 筛选脚本 -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const appCards = document.querySelectorAll('.app-card');
-    
-    filterBtns.forEach(btn => {
-        btn.addEventListener('click', function() {
-            // 更新按钮状态
-            filterBtns.forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            
-            const filter = this.dataset.filter;
-            
-            // 筛选卡片
-            appCards.forEach(card => {
-                if (filter === 'all' || card.dataset.category === filter) {
-                    card.style.display = 'block';
-                    // 添加动画
-                    card.style.animation = 'fadeIn 0.5s ease-out';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        });
-    });
-});
-</script>
-
-
+  <div class="directory-empty" hidden>
+    {% include icon.html name="search" size=30 %}
+    <h2>没有匹配的条目</h2>
+    <p>试试更短的关键词，或清除筛选条件。</p>
+    <button type="button" data-reset>查看全部条目</button>
+  </div>
+</div>

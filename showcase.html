@@ -79,6 +79,7 @@ image: /assets/images/showcase/sim/room-small.webp
           <h4>图 1　分割目标与模型依赖</h4>
           <div class="switches" aria-label="选择分割目标" role="group" hidden>
             <button type="button" data-plan="lung:lung_nodules">仅肺结节</button>
+            <button type="button" data-plan="lung:pulmonary_artery">仅肺动脉</button>
             <button type="button" data-plan="lung:all">完整肺</button>
             <button type="button" data-plan="all_organs">肺、肾、肝与胆囊</button>
           </div>
@@ -402,12 +403,12 @@ image: /assets/images/showcase/sim/room-small.webp
   <section class="chapter archive" id="working-notes" aria-labelledby="notes-title">
     <h2 class="section-title" id="notes-title">{% include icon.html name="layers" size=24 %} 更多项目</h2>
     <article id="showcase-pixelknit">
-      <img src="{{ '/assets/images/posts/pixelknit/visual-20261030/editor.jpg' | relative_url }}" alt="PixelKnit 编辑器的像素画布与调色板" width="1165" height="747" loading="lazy">
+      <img src="{{ '/assets/images/apps/pixelknit/workspace.png' | relative_url }}" alt="PixelKnit 在雪山落日图样上标出第 38 排的换线顺序" width="1200" height="716" loading="lazy">
       <div>
         <h3>PixelKnit <span>像素织梦</span></h3>
-        <p>PixelKnit 将像素图案映射到编织网格，支持逐格核对进度和手动导出备份。图片导入仍待实现。</p>
+        <p>照片经缩放和颜色量化生成像素图样。编织时按排拆解换线顺序，拼豆时按板统计各色用量。两种做法各自保存进度。</p>
         <a class="read" href="{{ '/apps/PixelKnit/index.html' | relative_url }}">打开应用 {% include icon.html name="arrow-right" size=16 %}</a>
-        <a class="read" href="{{ '/assets/images/posts/pixelknit/visual-20261030/browse.jpg' | relative_url }}">地图截图</a>
+        <a class="read" href="{{ '/apps/PixelKnit/index.html' | relative_url }}?pattern=lighthouse&amp;mode=beads">试试分板拼豆</a>
       </div>
     </article>
     <div class="shortcuts">

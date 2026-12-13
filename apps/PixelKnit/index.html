@@ -1,264 +1,357 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PixelKnit - 像素织梦 - YangCazz</title>
-    <link rel="stylesheet" href="assets/css/main.css">
-    
-    <!-- 粒子背景画布 -->
-    <canvas id="particleCanvas"></canvas>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#eff6fc">
+    <meta name="description" content="导入图片或手绘像素图样。按排跟织、分板拼豆，记录进度并导出带色号和用量的图纸。">
+    <title>PixelKnit 像素织梦 · YangCazz</title>
+    <link rel="icon" type="image/svg+xml" href="../../assets/images/apps/pixelknit/favicon.svg">
+    <link rel="apple-touch-icon" href="../../assets/images/apps/pixelknit/pixelknit.png">
     <link rel="stylesheet" href="../../assets/icons/icons.css">
-    <script src="../../assets/js/icons.js"></script>
+    <!-- Bump v for each CSS or JS release. The bootstrap reuses it for all modules. -->
+    <link id="pixelknit-css" rel="stylesheet" href="assets/css/main.css?v=20261213.3">
 </head>
 <body>
-    <!-- 顶部导航栏 -->
-    <nav class="top-nav">
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <nav class="top-nav" aria-label="网站导航">
         <div class="nav-container">
             <div class="nav-brand">
-                <a href="../../" id="nav-home-link">
-                    <span class="brand-text">YangCazz</span>
-                    <span class="brand-dot">.</span>
-                </a>
+                <a href="../../" id="nav-home-link"><span class="brand-text">YangCazz</span><span class="brand-dot">.</span></a>
             </div>
-            <div class="nav-menu">
-                <a href="../../" class="nav-link" id="nav-link-home">
-                    <span class="nav-icon"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#home"></use></svg></span>
-                    <span class="nav-text">首页</span>
-                </a>
-                <a href="../../blog" class="nav-link" id="nav-link-blog">
-                    <span class="nav-icon"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#article"></use></svg></span>
-                    <span class="nav-text">博客</span>
-                </a>
-                <a href="../../showcase" class="nav-link" id="nav-link-showcase">
-                    <span class="nav-icon"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#showcase"></use></svg></span>
-                    <span class="nav-text">项目</span>
-                </a>
-                <a href="../../apps" class="nav-link" id="nav-link-apps">
-                    <span class="nav-icon"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#apps"></use></svg></span>
-                    <span class="nav-text">应用</span>
-                </a>
+            <div class="nav-menu" id="site-menu">
+                <a href="../../" class="nav-link" id="nav-link-home"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#home"></use></svg>首页</a>
+                <a href="../../blog" class="nav-link" id="nav-link-blog"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#article"></use></svg>博客</a>
+                <a href="../../showcase" class="nav-link" id="nav-link-showcase"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#showcase"></use></svg>项目</a>
+                <a href="../../apps" class="nav-link" id="nav-link-apps" aria-current="location"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#apps"></use></svg>应用</a>
             </div>
-            <div class="nav-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button class="nav-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="网站导航"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#menu"></use></svg></button>
         </div>
     </nav>
 
-    <!-- 主内容区域 -->
-    <main class="main-content">
-        <div class="content-wrapper">
-            <div class="app-container">
-                <!-- 页面头部 -->
-                <header class="app-header">
-                    <div class="app-header-content">
-                        <img src="/assets/images/posts/pixelknit/logo.png" alt="PixelKnit Logo" class="app-logo">
-                        <div class="app-header-text">
-                            <h1 class="app-title">PixelKnit 像素织梦</h1>
-                            <p class="app-subtitle">网格编织的自定义和可视化工具</p>
+    <main class="workspace" id="workspace" aria-busy="true">
+        <header class="app-header">
+            <h1><img id="brand-mark" src="../../assets/images/apps/pixelknit/logo.svg" width="40" height="40" alt="">PixelKnit <span>像素织梦</span></h1>
+            <div class="file-actions">
+                <button id="choose-map" aria-haspopup="dialog" aria-label="图样库" title="图样库"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#layers"></use></svg><span>图样库</span></button>
+                <button id="new-map-btn" aria-label="新建图样" title="新建图样"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#plus"></use></svg><span>新建</span></button>
+                <button id="import-image-btn" aria-label="导入图片或图样" title="导入图片或图样"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#upload"></use></svg><span>导入</span></button>
+                <button id="export-btn" aria-label="导出图样" title="导出图样"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#download"></use></svg><span>导出</span></button>
+                <button id="help-btn" title="使用说明" aria-label="使用说明"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#info"></use></svg></button>
+            </div>
+        </header>
+        <div id="notice" role="status" hidden></div>
+        <noscript>PixelKnit 需要 JavaScript 才能绘制图样和记录进度。请在浏览器中启用后刷新。</noscript>
+        <div id="load-state" role="status" hidden>正在准备图样…</div>
+        <div class="work-area" id="work-area" hidden>
+            <section class="chart" aria-labelledby="section-title-text">
+                <div class="chart-header">
+                    <div class="title-area">
+                        <h2 id="section-title-text"></h2>
+                        <span class="dimensions" id="dimensions"></span>
+                    </div>
+                    <div class="craft-switch" role="group" aria-label="使用方式">
+                        <button id="knit-mode" aria-pressed="true"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#knit"></use></svg>编织</button>
+                        <button id="bead-mode" aria-pressed="false"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#apps"></use></svg>拼豆</button>
+                        <button id="edit-map-btn" aria-pressed="false"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#edit"></use></svg>编辑</button>
+                    </div>
+                    <button id="exit-edit-mode-btn" hidden><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#arrow-left"></use></svg>退出编辑</button>
+                </div>
+                <div id="viewport" class="viewport">
+                    <canvas id="main-grid-canvas" tabindex="0" role="img" aria-label="编织图样" aria-describedby="canvas-hint"></canvas>
+                    <div id="magnifier" hidden><canvas width="320" height="320" aria-hidden="true"></canvas><span></span></div>
+                </div>
+                <div class="view-tools">
+                    <button id="zoom-out" title="缩小" aria-label="缩小"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#minus"></use></svg></button>
+                    <button id="fit-chart" title="适应画布" aria-label="适应画布">100%</button>
+                    <button id="zoom-in" title="放大" aria-label="放大"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#plus"></use></svg></button>
+                    <button id="pan-chart" title="移动图样" aria-label="移动图样" aria-pressed="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>
+                    </button>
+                    <span id="cell-info" aria-live="off"></span>
+                    <button id="toggle-grid" title="网格线" aria-label="网格线" aria-pressed="true"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#apps"></use></svg><span>网格</span></button>
+                    <button id="toggle-lens" title="放大镜" aria-label="放大镜" aria-pressed="false"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#search"></use></svg><span>放大镜</span></button>
+                    <button id="focus-mode" title="专注模式" aria-label="专注模式" aria-pressed="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+                    </button>
+                </div>
+            </section>
+            <div class="chart-notes">
+                <div class="threads" id="threads">
+                    <div class="summary-line">
+                        <h3>用线配色</h3>
+                        <span id="yarn-detail"></span>
+                    </div>
+                    <div id="all-yarns" class="swatches" role="group" aria-label="选择色号，查看格数和位置"></div>
+                </div>
+                <div class="chart-caption">
+                    <p id="canvas-hint"></p>
+                    <label class="mode-picker" id="blank-field" hidden>留空色
+                        <select id="bead-blank" aria-label="拼豆留空色，应用于整幅图样"></select><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-down"></use></svg>
+                    </label>
+                </div>
+            </div>
+
+            <aside id="right-sidebar">
+                <section id="browse-controls" aria-labelledby="guide-title">
+                    <header class="panel-heading">
+                        <h2 id="guide-title">编织指引</h2>
+                        <label class="mode-picker">
+                            <select id="mode" aria-label="编织方向">
+                                <option value="diagonal">对角编织</option>
+                                <option value="rows">横向编织</option>
+                                <option value="manual">自选路径</option>
+                            </select><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-down"></use></svg>
+                        </label>
+                    </header>
+                    <div id="row-controls">
+                        <div class="step-line">
+                            <button id="prev-diagonal-btn" aria-label="上一排" title="查看上一排"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-left"></use></svg></button>
+                            <label>第 <input id="row-number" type="number" inputmode="numeric" min="1" aria-label="跳到第几排"> 排<span id="row-total"></span></label>
+                            <button id="next-diagonal-btn" aria-label="下一排" title="查看下一排"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-right"></use></svg></button>
+                        </div>
+                        <input id="row-progress" type="range" min="1" value="1" aria-label="浏览排数">
+                    </div>
+                    <p id="manual-help" hidden>点格子或拖出一条线，再确认完成。放大后可切换到移动工具。</p>
+                    <div class="sequence">
+                        <div class="summary-line">
+                            <h3 id="sequence-label">本排顺序</h3>
+                            <span id="path-total-squares"></span>
+                        </div>
+                        <div id="path-color-sequence" role="group" aria-labelledby="sequence-label"></div>
+                        <p id="stitch-detail" aria-live="polite" aria-atomic="true"></p>
+                    </div>
+                    <button id="next-preview" hidden>
+                        <span class="summary-line"><strong>下一排</strong><span id="next-count"></span></span>
+                        <span id="next-strip" aria-hidden="true"></span>
+                    </button>
+                </section>
+                <section id="bead-controls" aria-labelledby="bead-title" hidden>
+                    <header class="panel-heading">
+                        <h2 id="bead-title">拼豆指引</h2>
+                        <label class="mode-picker">
+                            <select id="board" aria-label="分板尺寸">
+                                <option value="0">不分板</option>
+                                <option value="29">29 &times; 29 格</option>
+                                <option value="32">32 &times; 32 格</option>
+                                <option value="50">50 &times; 50 格</option>
+                            </select><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-down"></use></svg>
+                        </label>
+                    </header>
+                    <div class="bead-options">
+                        <label class="tick"><input type="checkbox" id="isolate">突出选色</label>
+                        <label class="tick"><input type="checkbox" id="mirror">左右镜像</label>
+                        <label class="mode-picker" id="board-count">
+                            <select id="board-panel" aria-label="查看整图或选取一块拼豆板"></select><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-down"></use></svg>
+                        </label>
+                    </div>
+                    <div class="bead-heading"><h3>按色摆放</h3><span>剩余 / 总颗数</span></div>
+                    <div id="bead-colors" role="group" aria-label="选择拼豆颜色"></div>
+                    <p id="bead-detail" aria-live="polite"></p>
+                </section>
+                <div id="tracking">
+                    <div class="primary-actions">
+                        <button class="primary" id="mark-completed-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#check"></use></svg><span>完成本排</span></button>
+                        <button id="undo-progress" aria-label="撤销上次标记" title="撤销上次标记" disabled><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#undo"></use></svg><span>撤销</span></button>
+                    </div>
+                    <div class="progress-section">
+                        <div class="summary-line">
+                            <h3>编织进度</h3>
+                            <span><span id="stitch-count"></span> <strong id="progress-text"></strong></span>
+                        </div>
+                        <progress id="progress-bar-fill" aria-label="编织进度" value="0" max="100"></progress>
+                        <div class="save-state">
+                            <span id="saved-status" role="status"></span>
+                            <button id="manage-progress" aria-haspopup="dialog">管理进度</button>
                         </div>
                     </div>
-                </header>
+                </div>
 
-        <!-- 主内容区域 -->
-        <div class="main-container">
-            <!-- 左侧：地图列表 -->
-            <aside class="maps-sidebar" id="left-sidebar">
-                <div class="sidebar-header">
-                    <h2 class="sidebar-title">地图列表</h2>
-                </div>
-                <div id="maps-list-container" class="maps-list-container">
-                    <!-- 地图列表将动态生成 -->
-                </div>
+                <section id="edit-controls" aria-labelledby="edit-title" hidden>
+                    <header class="panel-heading">
+                        <h2 id="edit-title">图样编辑</h2>
+                        <div class="edit-history">
+                            <button id="undo-btn" aria-label="撤销" title="撤销 (Ctrl+Z)" disabled><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#undo"></use></svg></button>
+                            <button id="redo-btn" aria-label="重做" title="重做 (Ctrl+Y)" disabled><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#redo"></use></svg></button>
+                        </div>
+                    </header>
+                    <div id="edit-toolbar" role="group" aria-label="编辑工具">
+                        <button data-tool="pen" aria-pressed="true"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#edit"></use></svg>画笔</button>
+                        <button data-tool="fill" aria-pressed="false">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="m3 12 8-8 8 8-8 8a2 2 0 0 1-3 0l-5-5a2 2 0 0 1 0-3Zm2-10 7 7M4 13h14"/><path d="M21 19a2 2 0 0 1-4 0c0-1 2-4 2-4s2 3 2 4Z"/></svg>
+                            填充
+                        </button>
+                        <button data-tool="pick" aria-pressed="false"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#eye"></use></svg>取色</button>
+                    </div>
+                    <div class="summary-line"><h3>调色板</h3><span id="current-color-text"></span></div>
+                    <div id="color-palette" class="swatches" role="group" aria-label="调色板"></div>
+                    <div class="custom-color">
+                        <input type="color" id="custom-color-input" aria-label="新颜色" value="#2469AE">
+                        <button id="add-color-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#plus"></use></svg>加色</button>
+                        <button id="replace-color">替换此色</button>
+                    </div>
+                    <div class="edit-extra">
+                        <button id="resize-map"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#settings"></use></svg>调整尺寸</button>
+                        <button id="clear-map-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#trash"></use></svg>清空</button>
+                    </div>
+                    <button class="primary" id="save-map-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#archive"></use></svg><span>保存图样</span></button>
+                    <p id="draft-info"></p>
+                </section>
             </aside>
-
-            <!-- 中间：主网格编织图 / 编辑界面 -->
-            <main class="main-grid-section">
-                <!-- 主网格区域（浏览和编辑共用） -->
-                <div id="browse-mode-container" class="mode-container">
-                    <div class="section-header">
-                        <div class="section-header-left">
-                            <button id="toggle-left-sidebar-btn" class="btn-toggle-sidebar" title="显示/隐藏地图列表" aria-label="显示/隐藏地图列表">
-                                <span class="toggle-icon"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-left"></use></svg></span>
-                            </button>
-                            <h2 class="section-title" id="section-title-text">网格编织图</h2>
-                        </div>
-                        <div class="section-header-right">
-                            <div class="section-actions" id="section-actions" style="display: none;">
-                                <button id="exit-edit-mode-btn" class="btn btn-exit-edit">退出编辑</button>
-                            </div>
-                            <button id="toggle-right-sidebar-btn" class="btn-toggle-sidebar" title="显示/隐藏控制面板" aria-label="显示/隐藏控制面板">
-                                <span class="toggle-icon"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-right"></use></svg></span>
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- 编辑工具栏（仅在编辑模式显示） -->
-                    <div class="edit-toolbar" id="edit-toolbar" style="display: none;">
-                        <div class="toolbar-group">
-                            <div class="toolbar-field"><label class="toolbar-label" for="edit-width-input">宽度:</label><input type="number" id="edit-width-input" class="toolbar-input" value="100" min="10" max="500"></div>
-                            <div class="toolbar-field"><label class="toolbar-label" for="edit-height-input">高度:</label><input type="number" id="edit-height-input" class="toolbar-input" value="100" min="10" max="500"></div>
-                            <button id="apply-size-btn" class="btn btn-toolbar"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#settings"></use></svg><span>应用尺寸</span></button>
-                        </div>
-                        <div class="toolbar-group">
-                            <button id="save-map-btn" class="btn btn-toolbar btn-primary" title="保存地图" aria-label="保存地图"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#archive"></use></svg><span>保存地图</span></button>
-                            <button id="clear-map-btn" class="btn btn-toolbar" title="清空地图" aria-label="清空地图"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#trash"></use></svg><span>清空</span></button>
-                            <button id="undo-btn" class="btn btn-toolbar" title="撤销 (Ctrl+Z)" disabled aria-label="撤销 (Ctrl+Z)"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#undo"></use></svg><span>撤销</span></button>
-                            <button id="redo-btn" class="btn btn-toolbar" title="重做 (Ctrl+Y)" disabled aria-label="重做 (Ctrl+Y)"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#redo"></use></svg><span>重做</span></button>
-                        </div>
-                        <div class="toolbar-group">
-                            <button id="import-image-btn" class="btn btn-toolbar" title="导入图片" aria-label="导入图片"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#image"></use></svg><span>导入图片</span></button>
-                            <input type="file" id="image-input" accept="image/*" style="display: none;">
-                        </div>
-                    </div>
-                    
-                    <!-- 主画布（浏览和编辑共用） -->
-                    <div class="canvas-wrapper">
-                        <canvas id="main-grid-canvas"></canvas>
-                    </div>
-                    
-                    <!-- 浏览模式按钮（仅在浏览模式显示） -->
-                    <div id="browse-mode-actions" style="display: flex; justify-content: center; margin-top: 1.5rem;">
-                        <button id="mark-completed-btn" class="btn btn-primary">标记为已完成</button>
-                    </div>
-                </div>
-            </main>
-
-            <!-- 右侧：控制面板 -->
-            <aside class="floating-controls" id="right-sidebar">
-            <!-- 浏览模式：对角编织模式 -->
-            <div id="browse-controls" class="mode-controls">
-                <h3 class="controls-title">对角编织模式</h3>
-            <div id="current-path-status" class="path-status" style="display: none;">
-                <p class="path-info">总方块数: <span id="path-total-squares">0</span></p>
-                <div id="path-color-breakdown" class="color-breakdown-container"></div>
-            </div>
-            <button id="enter-diagonal-mode-btn" class="btn btn-mode">进入对角预设模式</button>
-            <button id="prev-diagonal-btn" class="btn btn-nav" disabled>上一条</button>
-            <button id="next-diagonal-btn" class="btn btn-nav" disabled>下一条</button>
-            <div class="divider"></div>
-            <button id="save-progress-btn" class="btn btn-save">保存当前进度</button>
-            <button id="load-progress-btn" class="btn btn-load" disabled>加载上次进度</button>
-            <button id="reset-progress-btn" class="btn btn-reset">重置当前进度</button>
-            <div class="progress-section">
-                <div class="progress-bar-container">
-                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
-                    <span class="progress-text" id="progress-text">0%</span>
-                </div>
-            </div>
-            </div>
-            
-            <!-- 编辑模式：调色板 -->
-            <div id="edit-controls" class="mode-controls hidden">
-                <h3 class="controls-title">调色板</h3>
-                <div class="current-color-display">
-                    <div id="current-color-preview" class="color-preview-large"></div>
-                    <div class="color-info">
-                        <span id="current-color-text" class="color-text">当前颜色</span>
-                        <span id="current-color-rgb" class="color-rgb">RGB(255, 255, 255)</span>
-                    </div>
-                </div>
-                <div id="color-palette" class="color-palette-grid">
-                    <!-- 颜色将通过 JavaScript 动态生成 -->
-                </div>
-                <div class="color-picker-actions">
-                    <input type="color" id="custom-color-input" class="custom-color-input" value="#ffffff">
-                    <button id="add-color-btn" class="btn btn-small">添加到调色板</button>
-                </div>
-            </div>
-        </aside>
         </div>
 
-        <!-- 底部：编织顺序横条 -->
-        <div id="path-color-sequence-container" class="color-sequence-container hidden">
-            <p class="sequence-label">当前编织顺序:</p>
-            <div id="path-color-sequence" class="color-sequence"></div>
-        </div>
+        <section id="library" aria-labelledby="library-title">
+            <div class="library-head">
+                <h2 id="library-title">图样库</h2>
+                <span id="library-count"></span>
+                <button id="manage-library" aria-haspopup="dialog">管理图样 <svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-right"></use></svg></button>
             </div>
-        </div>
+            <div class="maps-list-container" id="maps-list-container"></div>
+        </section>
     </main>
 
-    <!-- Mini悬浮菜单栏（当右侧栏隐藏时显示） -->
-    <div id="mini-controls-menu" class="mini-controls-menu hidden">
-        <div class="mini-menu-header">
-            <span class="mini-menu-title">快捷操作</span>
-            <button id="mini-menu-toggle-btn" class="mini-menu-toggle" title="展开/收起" aria-label="展开/收起">
-                <span class="toggle-icon"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-down"></use></svg></span>
-            </button>
-        </div>
-        <div class="mini-menu-content">
-            <!-- 浏览模式按钮 -->
-            <div id="mini-browse-controls" class="mini-controls-group">
-                <button id="mini-enter-diagonal-btn" class="mini-btn mini-btn-mode" title="进入对角预设模式" aria-label="进入对角预设模式">对角</button>
-                <button id="mini-prev-diagonal-btn" class="mini-btn mini-btn-nav" disabled title="上一条" aria-label="上一条"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-left"></use></svg></button>
-                <button id="mini-next-diagonal-btn" class="mini-btn mini-btn-nav" disabled title="下一条" aria-label="下一条"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#chevron-right"></use></svg></button>
-                <button id="mini-save-progress-btn" class="mini-btn mini-btn-save" title="保存当前进度" aria-label="保存当前进度">保存</button>
-                <button id="mini-load-progress-btn" class="mini-btn mini-btn-load" disabled title="加载上次进度" aria-label="加载上次进度">加载</button>
-                <button id="mini-reset-progress-btn" class="mini-btn mini-btn-reset" title="重置当前进度" aria-label="重置当前进度">重置</button>
-                <div class="mini-progress-bar">
-                    <div class="mini-progress-fill" id="mini-progress-fill"></div>
-                    <span class="mini-progress-text" id="mini-progress-text">0%</span>
-                </div>
-            </div>
-            <!-- 编辑模式按钮 -->
-            <div id="mini-edit-controls" class="mini-controls-group hidden">
-                <div class="mini-color-preview" id="mini-color-preview"></div>
-                <button id="mini-undo-btn" class="mini-btn" disabled title="撤销" aria-label="撤销"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#undo"></use></svg></button>
-                <button id="mini-redo-btn" class="mini-btn" disabled title="重做" aria-label="重做"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#redo"></use></svg></button>
-                <button id="mini-save-map-btn" class="mini-btn mini-btn-primary" title="保存地图" aria-label="保存地图">保存</button>
-            </div>
-        </div>
-    </div>
+    <dialog id="library-dialog" aria-labelledby="picker-title">
+        <header><h2 id="picker-title">图样库</h2><button data-close aria-label="关闭图样库"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#close"></use></svg></button></header>
+        <div id="library-content"></div>
+        <footer><button id="picker-new"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#plus"></use></svg>新建图样</button><button id="picker-import"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#upload"></use></svg>导入</button></footer>
+    </dialog>
 
-    <!-- 导航链接修复脚本 -->
+    <dialog id="size-dialog" aria-labelledby="size-title">
+        <form id="size-form">
+            <header><h2 id="size-title">新建图样</h2><button data-close type="button" aria-label="取消"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#close"></use></svg></button></header>
+            <label id="new-name-field" class="text-field">图样名称<input id="new-name" type="text" maxlength="64" required></label>
+            <div class="size-fields">
+                <label>宽度（格）<input type="number" id="edit-width-input" min="10" max="500" required inputmode="numeric"></label>
+                <label>高度（格）<input type="number" id="edit-height-input" min="10" max="500" required inputmode="numeric"></label>
+            </div>
+            <p id="size-help"></p>
+            <footer><button type="button" data-close>取消</button><button class="primary" id="apply-size-btn">开始绘制</button></footer>
+        </form>
+    </dialog>
+
+    <dialog id="save-dialog" aria-labelledby="save-title">
+        <form id="save-form">
+            <header><h2 id="save-title">保存图样</h2><button type="button" data-close aria-label="取消"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#close"></use></svg></button></header>
+            <label class="text-field">图样名称<input type="text" id="save-name" required maxlength="64" autocomplete="off"></label>
+            <label id="as-copy-field" class="tick"><input id="as-copy" type="checkbox">另存为新图样</label>
+            <p id="save-help"></p>
+            <p id="save-error" class="error" role="alert" hidden></p>
+            <footer><button type="button" data-close>取消</button><button class="primary" id="confirm-save">保存到图样库</button></footer>
+        </form>
+    </dialog>
+
+    <dialog id="import-dialog" aria-labelledby="import-title">
+        <form id="import-form">
+            <header><h2 id="import-title">导入图样</h2><button type="button" data-close aria-label="取消"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#close"></use></svg></button></header>
+            <label class="drop-zone" id="drop-zone">
+                <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp,image/gif,.json">
+                <svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#upload"></use></svg><strong id="file-name">选择文件或拖放到这里</strong>
+                <span>PNG、JPG、WebP、GIF 或 PixelKnit JSON</span>
+            </label>
+            <div id="import-settings" hidden>
+                <div class="size-fields">
+                    <label>宽度（格）<input id="photo-width" type="number" min="10" max="500" inputmode="numeric" value="72" required></label>
+                    <label>高度（格）<input id="photo-height" type="number" min="10" max="500" inputmode="numeric" value="72" required></label>
+                    <label>最多用色<input id="photo-colors" type="number" min="2" max="48" inputmode="numeric" value="12" required></label>
+                </div>
+                <label class="tick"><input type="checkbox" id="keep-ratio" checked>按原图比例调整</label>
+            </div>
+            <figure id="import-preview" hidden>
+                <canvas aria-label="导入后的图样预览"></canvas>
+                <figcaption></figcaption>
+            </figure>
+            <p id="import-error" role="alert" class="error" hidden></p>
+            <p>图片仅在当前浏览器处理。导入后可继续编辑，保存时生成新图样。</p>
+            <footer><button type="button" data-close>取消</button><button type="submit" id="confirm-import" class="primary" disabled>导入并编辑</button></footer>
+        </form>
+    </dialog>
+
+    <dialog id="export-dialog" aria-labelledby="export-title">
+        <header><h2 id="export-title">导出图样</h2><button data-close aria-label="关闭"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#close"></use></svg></button></header>
+        <p id="export-info"></p>
+        <button id="export-json" class="option"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#download"></use></svg><span>图样文件 JSON<small>可在另一台设备重新导入并编辑</small></span></button>
+        <button id="export-png" class="option"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#image"></use></svg><span>像素画 PNG<small>原始配色，不含网格和进度标记</small></span></button>
+        <button id="export-chart" class="option"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#apps"></use></svg><span>带色号图纸 PNG<small>行列刻度、色号与用量表</small></span></button>
+        <label class="text-field" id="print-scope-field" hidden>打印范围<select id="print-scope"></select></label>
+        <button id="print-boards" class="option"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#layers"></use></svg><span>按板打印拼豆图纸<small>每板一页，可在打印窗口保存为 PDF</small></span></button>
+        <label class="tick" id="include-field"><input type="checkbox" id="include-progress" checked>JSON 中包含编织和拼豆进度</label>
+    </dialog>
+
+    <dialog id="progress-dialog" aria-labelledby="progress-title">
+        <header><h2 id="progress-title">管理进度</h2><button data-close aria-label="关闭"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#close"></use></svg></button></header>
+        <p>每次标记都会自动保存在当前浏览器。也可以手动保留一份进度，以便稍后回到这一排。</p>
+        <button class="option" id="save-progress-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#archive"></use></svg><span>备份当前进度<small id="snapshot-note"></small></span></button>
+        <button class="option" id="load-progress-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#undo"></use></svg>恢复备份</button>
+        <button class="option" id="resume-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#arrow-right"></use></svg>定位到第一排未完成的位置</button>
+        <button class="option danger" id="reset-progress-btn"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#trash"></use></svg>重置当前图样进度</button>
+    </dialog>
+
+    <dialog id="help-dialog" aria-labelledby="help-title">
+        <header><h2 id="help-title">如何使用 PixelKnit</h2><button data-close aria-label="关闭"><svg class="site-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="../../assets/icons/sprite.svg#close"></use></svg></button></header>
+        <h3>按排编织</h3>
+        <p>对角编织从右下角开始，每排从左下走向右上。横向编织从下往上，第一排从右往左，相邻两排交替。点击图样可以跳排，浏览不会修改进度。</p>
+        <h3>读色号和格数</h3>
+        <p>按用线顺序从左往右读。点选色段可逐段打卡，完成后会自动选中下一段。再次点击已选色段回到整排。已织过的格子会变浅。自选路径支持点一格或拖出一条线。</p>
+        <h3>拼豆与分板</h3>
+        <p>按颜色选豆，点按或划过同色格子可记录已摆放的豆子。从“整图”中选一块板，颜色用量和完成按钮只针对当前板。总进度和导出图纸仍覆盖整幅图样。分板从左上角开始，左右镜像只改变查看和出图方向。</p>
+        <p>在“留空色”里选一个背景色，整幅图的该色格子不再计入用量，图纸上也会留空。改回“无”即可恢复。色号是图样内部编号，配豆时请对照色值和实物。</p>
+        <h3>查看细节</h3>
+        <p>用加减按钮或双指缩放。点缩放百分比回到全图，切换移动工具可以拖动画布。网格放大后可直接读色号，用放大镜查看相邻格子。也可以将焦点移到画布，用方向键移动，按空格或回车确认。</p>
+        <h3>编辑和备份</h3>
+        <p>示例图样只读，可以编辑副本。编辑时按 Ctrl / ⌘ + Z 撤销，按 Ctrl / ⌘ + S 保存。更换浏览器或清理数据前，请先导出带进度的 JSON。</p>
+        <footer><button class="primary" data-close>知道了</button></footer>
+    </dialog>
+
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+        <h2 id="confirm-title"></h2><p id="confirm-body"></p>
+        <form method="dialog"><footer><button value="cancel" autofocus>取消</button><button value="ok" id="confirm-ok"></button></footer></form>
+    </dialog>
+    <section id="print-pages" aria-hidden="true"></section>
+    <div id="toast" role="status" hidden></div>
     <script>
-    // 修复导航链接，确保在 GitHub Pages 和本地都能正常工作
-    (function() {
-        // 检测当前环境
-        const isGitHubPages = window.location.hostname.includes('github.io') || 
-                             window.location.hostname === 'yangcazz.github.io';
-        const isLocal = window.location.protocol === 'file:';
-        
-        // 获取基础路径
-        let basePath = '';
-        if (isLocal) {
-            // 本地文件：使用相对路径
-            basePath = '../../';
-        } else if (isGitHubPages) {
-            // GitHub Pages：使用绝对路径（相对于站点根目录）
-            basePath = '/';
-        } else {
-            // 其他环境：尝试检测基础路径
-            const pathParts = window.location.pathname.split('/');
-            // 移除 'apps/PixelKnit/index.html' 部分
-            basePath = pathParts.slice(0, -3).join('/') + '/';
-            if (basePath === '/') basePath = '/';
-        }
-        
-        // 更新所有导航链接
-        const navLinks = {
-            'nav-home-link': basePath,
-            'nav-link-home': basePath,
-            'nav-link-blog': basePath + 'blog',
-            'nav-link-about': basePath + 'about',
-            'nav-link-apps': basePath + 'apps'
+    // Keep the entire module graph on the same release as this page. Query
+    // parameters on a parent module are not inherited by relative imports.
+    (() => {
+        const workspace = document.getElementById('workspace');
+        const status = document.getElementById('load-state');
+        status.hidden = false;
+        const version = new URL(document.getElementById('pixelknit-css').href).search;
+        const fail = message => {
+            if (status.hidden) return;
+            workspace.setAttribute('aria-busy', 'false');
+            status.textContent = message;
+            if (location.protocol === 'file:') return;
+            const retry = document.createElement('button');
+            retry.textContent = '重新加载';
+            retry.onclick = () => location.reload();
+            status.append(' ', retry);
         };
-        
-        Object.keys(navLinks).forEach(id => {
-            const link = document.getElementById(id);
-            if (link) {
-                link.href = navLinks[id];
+        if (location.protocol === 'file:') {
+            fail('直接打开 HTML 文件时浏览器会阻止加载图样。请从博客的「应用」页或本地 HTTP 预览打开 PixelKnit。');
+            return;
+        }
+        const timeout = setTimeout(() => fail('加载超时，请检查网络或本地预览服务。'), 15000);
+        async function boot() {
+            if (HTMLScriptElement.supports?.('importmap')) {
+                const imports = {};
+                for (const name of ['chart', 'editor', 'files', 'library', 'pattern', 'raster',
+                    'effects/ParticleSystem', 'utils/Algorithms', 'utils/Helpers', 'utils/History', 'utils/Storage']) {
+                    const path = './assets/js/' + name + '.js';
+                    imports[path] = path + version;
+                }
+                const map = document.createElement('script');
+                map.type = 'importmap';
+                map.textContent = JSON.stringify({imports});
+                document.head.append(map);
             }
-        });
+            const {init} = await import('./assets/js/main.js' + version);
+            await init();
+        }
+        boot().catch(error => {
+            console.error('PixelKnit', error);
+            fail('未能启动 PixelKnit。请重新加载，或按 Ctrl + F5 刷新脚本。');
+        }).finally(() => clearTimeout(timeout));
     })();
     </script>
-    
-    <!-- 模块化 JavaScript -->
-    <script type="module" src="assets/js/main.js"></script>
-    <!-- 应用主逻辑（临时，待模块化迁移完成） -->
-    <script src="assets/js/app.js"></script>
 </body>
 </html>
-

@@ -36,7 +36,7 @@ print(f'Generated {len(icons)} icons, sprite, runtime and catalog.')
 import hashlib
 sources = [*ROOT.glob('*.html'), *ROOT.glob('_includes/*.html'), *ROOT.glob('_layouts/*.html'),
            *ROOT.glob('assets/js/*.js'), *ROOT.glob('apps/**/*.html'), *ROOT.glob('apps/**/*.js'),
-           *ROOT.glob('_sass/*.scss'), ROOT / '_data/navigation.yml']
+           *ROOT.glob('_sass/*.scss'), ROOT / '_data/navigation.yml', ROOT / '_data/applications.yml']
 manifest = []
 for name, icon in icons.items():
     uses = ['assets/icons/catalog.html']
@@ -45,7 +45,7 @@ for name, icon in icons.items():
             continue
         text = source.read_text()
         if any(token in text for token in (f'name="{name}"', f"render('{name}'", f'sprite.svg#{name}"', f'icons/{name}.svg', f'icon: {name}\n')):
-            uses.append(str(source.relative_to(ROOT)))
+            uses.append(source.relative_to(ROOT).as_posix())
     path = f'/assets/icons/{name}.svg'
     manifest.append({
         'id': f'outline24-{name}', 'path': path, 'kind': 'original-icon', 'title': icon['title'],

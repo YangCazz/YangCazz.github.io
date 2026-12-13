@@ -35,13 +35,16 @@
     {% if og_image %}<meta name="twitter:image" content="{{ og_image | absolute_url }}">{% endif %}
 
     <!-- 样式表 -->
-    <link href="{{ '/assets/styles.css' | relative_url }}" rel="stylesheet" type="text/css">
+    {% assign asset_version = site.time | date: '%s' %}
+    <link href="{{ '/assets/styles.css' | relative_url }}?v={{ asset_version }}" rel="stylesheet" type="text/css">
 
     <!-- 外部脚本 -->
     <!-- 模块化脚本(按页动态加载) -->
     <script type="module" src="{{ '/assets/js/main.js' | relative_url }}"></script>
     {% if page.body_class == 'showcase' %}
-    <script type="module" src="{{ '/assets/js/showcase.js' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/showcase.js' | relative_url }}?v={{ asset_version }}"></script>
+    {% elsif page.body_class == 'apps-directory' %}
+    <script type="module" src="{{ '/assets/js/apps.js' | relative_url }}?v={{ asset_version }}"></script>
     {% endif %}
 
     <!-- JSON-LD 结构化数据 -->
@@ -94,7 +97,7 @@
                     <span class="nav-icon">{% include icon.html name="showcase" size=18 %}</span>
                     <span class="nav-text">项目</span>
                 </a>
-                <a href="{{ '/apps' | relative_url }}" class="nav-link">
+                <a href="{{ '/apps/' | relative_url }}" class="nav-link"{% if page.body_class == 'apps-directory' %} aria-current="page"{% endif %}>
                     <span class="nav-icon">{% include icon.html name="apps" size=18 %}</span>
                     <span class="nav-text">应用</span>
                 </a>
@@ -111,6 +114,7 @@
     <main class="main-content">
         <div class="content-wrapper">
             <!-- 侧边导航栏 -->
+            {% unless page.body_class == 'apps-directory' %}
             <nav class="sidebar-nav"{% if page.body_class == 'showcase' %} aria-label="项目目录"{% endif %}>
                 <!-- 个人信息栏 - 仅在简历页面显示 -->
                 {% if page.url == '/resume/' or page.url == '/resume' %}
@@ -241,6 +245,7 @@
                 {% endfor %}
                 {% endif %}
             </nav>
+            {% endunless %}
 
             <!-- 页面内容 -->
             <div class="page-content">
@@ -287,7 +292,7 @@
                         {% include icon.html name="showcase" size=22 %}
                         <span>项目</span>
                     </a>
-                    <a href="{{ '/apps' | relative_url }}" class="footer-nav-card">
+                    <a href="{{ '/apps/' | relative_url }}" class="footer-nav-card">
                         {% include icon.html name="apps" size=22 %}
                         <span>应用</span>
                     </a>

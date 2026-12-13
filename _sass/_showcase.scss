@@ -146,6 +146,7 @@ body.showcase {
   .branch { row-gap: 9px; }
   .branch + .branch { margin-top: 14px; }
   .producer, .consumer {
+    text-wrap: balance;
     display: grid; align-content: center; padding: 10px 5px; gap: 3px;
     background: #fff; border: 1px solid #a1b8c8; border-radius: 5px; font-size: 15px; font-weight: 600;
     small { font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }

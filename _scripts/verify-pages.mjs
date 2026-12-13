@@ -1,7 +1,7 @@
 // npm run test:browser; requires a running Jekyll preview and Playwright Chromium.
 // Every unique article is checked, not just the first three anchor elements.
 import assert from 'node:assert/strict';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { uniquePostPaths, validatePageState } from './browser-checks.mjs';
@@ -106,6 +106,180 @@ async function checkInteractions(page) {
     assert.ok(new URL(page.url()).pathname.startsWith('/blog'), 'Back must return to blog');
     await page.goForward();
     await page.waitForURL(articleUrl);
+}
+
+async function checkPixelKnitLogo(mark) {
+    const { path, width, height } = await mark.evaluate(async image => {
+        await image.decode();
+        return { path: new URL(image.currentSrc).pathname, width: image.width, height: image.height };
+    });
+    assert.equal(path, '/assets/images/apps/pixelknit/logo.svg');
+    assert.ok(width >= 24 && width === height, 'keep the PixelKnit logo square and legible');
+}
+
+async function checkApplicationDirectory(page) {
+    await page.goto(BASE + '/apps/', { waitUntil: 'load' });
+    const visible = page.locator('[data-entry]:visible');
+    const scope = key => page.locator('[data-scope="' + key + '"]');
+    await page.locator('.knit-preview canvas').waitFor();
+    await checkPixelKnitLogo(page.locator('#app-pixelknit h3 img'));
+    const stylesheet = await page.locator('link[href*="/assets/styles.css"]').evaluate(link => link.href);
+    const script = await page.locator('script[src*="/assets/js/apps.js"]').evaluate(el => el.src);
+    const version = new URL(stylesheet).searchParams.get('v');
+    assert.ok(version, 'refresh the directory stylesheet after deployment');
+    assert.equal(new URL(script).searchParams.get('v'), version);
+    const open = page.locator('.open-app');
+    const pattern = async () => new URL(await open.getAttribute('href'), BASE).searchParams.get('pattern');
+    const initial = await pattern();
+    assert.ok(initial);
+    await page.locator('[data-step="1"]').click();
+    assert.notEqual(await pattern(), initial, 'the app must open the selected pattern');
+    await page.locator('[data-step="-1"]').click();
+    assert.equal(await pattern(), initial);
+    const palette = page.locator('.yarn');
+    await palette.locator('button').first().focus();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Enter');
+    assert.equal(await palette.locator('button[aria-pressed=true]').count(), 1);
+    assert.match(await palette.locator('output').innerText(), /#[0-9A-F]{6} · [1-9]\d* 格/);
+    await page.keyboard.press('Escape');
+    assert.equal(await palette.locator('button[aria-pressed=true]').count(), 0);
+
+    await page.locator('[data-sound="hybrid"]').click();
+    assert.match(await page.locator('.sample-voice audio').getAttribute('src'), /ask-hybrid\.wav$/);
+    await page.locator('[data-target="pulmonary_artery"]').click();
+    assert.equal(await page.locator('.routes > div').count(), 1);
+    assert.match(await page.locator('.routes').innerText(), /20 mm/);
+    assert.equal(await page.locator('.sample-plan output').innerText(), '2 个模型，1 项输出');
+    const field = page.locator('.sample-kb input');
+    await field.fill('BM25');
+    assert.match(await page.locator('.passage-hit').innerText(), /BM25/);
+    assert.match(await page.locator('.sample-kb output').innerText(), /命中 [1-9]\d* 段/);
+    const result = await page.locator('.passage-hit').getAttribute('href');
+    await field.fill('unmatched-test-term-132947');
+    assert.ok(await page.locator('.passage-hit').isHidden());
+
+    const total = await visible.count();
+    assert.equal(total, Number(await scope('all').locator('.scope-count').innerText()));
+    await scope('research').click();
+    assert.equal(await visible.count(), await page.locator('#research [data-entry]').count());
+    assert.ok(await visible.count() > 0);
+    const reading = await page.locator('#research a').evaluateAll(links => links.map(link => new URL(link.href).pathname));
+    assert.ok(reading.length && reading.every(url => /\/\d{4}\/\d{2}\/\d{2}\//.test(url)), 'research links should open articles');
+    await scope('all').click();
+    const search = page.locator('.catalog-query input');
+    await search.fill('CazzAi');
+    const example = await page.locator('.sample-voice').boundingBox();
+    const title = await page.locator('#app-cazzai .entry-heading').boundingBox();
+    assert.ok(example.x + example.width <= title.x || example.y + example.height <= title.y,
+        'a single search result must not place its title over the example');
+    await search.fill('RAG');
+    assert.ok(await page.locator('#app-cazzkb').isVisible());
+    assert.ok(await page.locator('#app-pixelknit').isHidden(), 'RAG must not match localStorage');
+    await page.locator('.catalog-domain select').selectOption({label: 'AI 应用'});
+    await scope('professional').click();
+    const filtered = await visible.count();
+    assert.ok(filtered > 0 && filtered < total);
+    await page.reload({waitUntil: 'load'});
+    assert.equal(await visible.count(), filtered, 'preserve filters on refresh');
+    await search.fill('no-such-project-fixture');
+    await page.locator('.directory-empty button').click();
+    assert.equal(await visible.count(), total);
+    assert.ok(await search.evaluate(input => input === document.activeElement));
+    await field.fill('BM25');
+    await page.locator('#app-cazzkb .entry-action').click();
+    await page.locator('.finder input').waitFor();
+    assert.equal(await page.locator('.finder input').inputValue(), 'BM25');
+    assert.equal(await page.locator('.matches a').first().getAttribute('href'), result);
+    assert.equal(new URL(page.url()).search, '', 'passage text must stay out of the server request');
+}
+
+async function checkPixelKnit(page) {
+    const byId = id => page.locator('#' + id);
+    const press = id => byId(id).click();
+    const progress = async () => Number((await byId('stitch-count').innerText()).split(' ')[0].replaceAll(',', ''));
+    const originalSize = page.viewportSize();
+    // Playwright's fixed clock replaces the browser resource timing buffer.
+    const assets = [];
+    const recordAsset = request => {
+        const url = new URL(request.url());
+        if (/\/PixelKnit\/assets\/(js\/.*\.js|css\/main\.css)$/.test(url.pathname)) {
+            assets.push([url.pathname.split('/').pop(), url.searchParams.get('v')]);
+        }
+    };
+    page.on('request', recordAsset);
+    try {
+        await page.goto(BASE + '/apps/PixelKnit/index.html?pattern=alpine&mode=knit', { waitUntil: 'load' });
+        await page.locator('#maps-list-container .map-item.active').waitFor();
+        await checkPixelKnitLogo(byId('brand-mark'));
+        const icon = await page.locator('link[rel="icon"]').evaluate(link => link.href);
+        assert.equal(new URL(icon).pathname, '/assets/images/apps/pixelknit/favicon.svg');
+        assert.ok((await page.request.get(icon)).ok(), 'PixelKnit favicon must be available');
+        // Old releases served main.js and app.js at these paths with incompatible APIs.
+        const version = assets.find(([name]) => name === 'main.css')?.[1];
+        assert.ok(version, 'PixelKnit must use versioned styles');
+        for (const name of ['main.js', 'app.js', 'library.js', 'pattern.js']) {
+            assert.ok(assets.some(([file]) => file === name), 'missing PixelKnit resource ' + name);
+        }
+        for (const [file, query] of assets) assert.equal(query, version, file + ' can fall back to a stale cache entry');
+        assert.equal(await byId('section-title-text').innerText(), '雪山落日');
+        await press('next-diagonal-btn');
+        assert.equal(await progress(), 0, 'browsing a row must not mark it');
+        await press('mark-completed-btn');
+        assert.equal(await progress(), 2);
+        await press('bead-mode');
+        assert.equal(await progress(), 0, 'the two crafts must not share completion data');
+        await byId('board-panel').selectOption('2');
+        const selected = page.locator('#bead-colors [aria-pressed=true] strong');
+        const needed = Number((await selected.innerText()).split(' / ')[0]);
+        assert.ok(needed > 0 && needed <= 29 * 29);
+        await press('mark-completed-btn');
+        assert.equal(await progress(), needed);
+        await press('mirror');
+        await page.reload({waitUntil: 'load'});
+        await byId('bead-title').waitFor();
+        assert.equal(await byId('board-panel').inputValue(), '2');
+        assert.ok(await byId('mirror').isChecked());
+        assert.equal(await progress(), needed);
+        await page.setViewportSize({width: 390, height: 844});
+        await checkPixelKnitLogo(byId('brand-mark'));
+        await press('knit-mode');
+        assert.equal(await progress(), 2);
+        await byId('mode').selectOption('rows');
+        await press('mark-completed-btn');
+        assert.ok(await progress() > 2);
+        await press('undo-progress');
+        assert.equal(await progress(), 2);
+        await press('new-map-btn');
+        await byId('new-name').fill('PixelKnit 测试图样');
+        await press('apply-size-btn');
+        await byId('main-grid-canvas').press('Space');
+        assert.match(await byId('dimensions').innerText(), /2 色$/);
+        await press('undo-btn');
+        assert.match(await byId('dimensions').innerText(), /1 色$/);
+        await press('redo-btn');
+        await press('save-map-btn');
+        await press('confirm-save');
+        await byId('tracking').waitFor();
+        assert.equal(await byId('section-title-text').innerText(), 'PixelKnit 测试图样');
+        assert.ok(!new URL(page.url()).searchParams.has('pattern'), 'local file names must stay private');
+        assert.equal(await progress(), 0);
+        await press('export-btn');
+        const download = page.waitForEvent('download');
+        await press('export-json');
+        const file = await download;
+        assert.equal(await file.failure(), null);
+        await press('import-image-btn');
+        await byId('image-input').setInputFiles({name: 'transfer.json', mimeType: 'application/json',
+            buffer: await readFile(await file.path())});
+        await byId('import-preview').waitFor();
+        assert.match(await byId('import-preview').innerText(), /2 色 · 含进度/);
+        await page.keyboard.press('Escape');
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    } finally {
+        page.off('request', recordAsset);
+        await page.setViewportSize(originalSize);
+    }
 }
 
 async function checkAnalyticsPreferences(browser) {
@@ -216,6 +390,8 @@ export async function runChecks({ diagramsOnly = false } = {}) {
             errors = [];
             try {
                 await checkInteractions(page);
+                await checkApplicationDirectory(page);
+                await checkPixelKnit(page);
                 await checkAnalyticsPreferences(browser);
                 assert.deepEqual(errors, []);
                 results.push({ path: 'interactions', status: 'PASS' });

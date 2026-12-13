@@ -1,0 +1,40 @@
+{% case include.app_id %}
+  {% when 'cazzai' %}
+  <div class="sample-voice sample" data-example="voice" hidden>
+    <p class="utterance"></p>
+    <div class="audio-strip">
+      <button type="button" aria-label="试听提问">
+        {% include icon.html name="play" size=20 %}
+        {% include icon.html name="pause" size=20 %}
+      </button>
+      <canvas width="660" height="150" aria-hidden="true"></canvas>
+      <time></time>
+    </div>
+    <audio preload="none"></audio>
+    <div class="audio-index">
+      <span>合成提问</span>
+      <button type="button" data-sound="hybrid">检索</button>
+      <button type="button" data-sound="lung">肺区</button>
+      <button type="button" data-sound="interrupt">打断</button>
+    </div>
+  </div>
+  {% when 'cazzsegmentator' %}
+  <div class="sample-plan sample" data-example="plan" hidden>
+    <div class="plan-choices" role="group" aria-label="选取分割目标">
+      <button type="button" data-target="lung_nodules">肺结节</button>
+      <button type="button" data-target="pulmonary_artery">肺动脉</button>
+      <button type="button" data-target="all">完整肺</button>
+    </div>
+    <div class="routes"></div>
+    <output aria-live="polite"></output>
+  </div>
+  {% when 'cazzkb' %}
+  <div class="sample-kb sample" data-example="kb" hidden>
+    <label>
+      {% include icon.html name="search" size=17 %}
+      <input type="search" value="向量检索" autocomplete="off" maxlength="64" aria-label="在 CazzKB 文章片段中检索">
+    </label>
+    <a class="passage-hit"></a>
+    <output aria-live="polite"></output>
+  </div>
+{% endcase %}

@@ -1,0 +1,14 @@
+{% assign directory_size = 0 %}
+{% for group in site.data.applications %}
+  {% assign directory_size = directory_size | plus: group.entries.size %}
+{% endfor %}
+<a href="#apps-header" data-scope="all" aria-label="全部条目">
+  <span>全部</span>
+  <span class="scope-count">{{ directory_size }}</span>
+</a>
+{% for group in site.data.applications %}
+<a href="#{{ group.id }}" data-scope="{{ group.id }}" aria-label="{{ group.name }}">
+  <span class="full-label">{{ group.name }}</span><span class="compact-label">{{ group.short }}</span>
+  <span class="scope-count">{{ group.entries.size }}</span>
+</a>
+{% endfor %}

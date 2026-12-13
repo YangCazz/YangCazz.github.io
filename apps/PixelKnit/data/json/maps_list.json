@@ -4,6 +4,24 @@
       "name": "pixel_map_data",
       "file": "pixel_map_data.json",
       "displayName": "像素地图 1"
+    },
+    {
+      "name": "alpine",
+      "file": "alpine.json",
+      "displayName": "雪山落日",
+      "preview": true
+    },
+    {
+      "name": "lighthouse",
+      "file": "lighthouse.json",
+      "displayName": "海边灯塔",
+      "preview": true
+    },
+    {
+      "name": "moonlight",
+      "file": "moonlight.json",
+      "displayName": "月下的猫",
+      "preview": true
     }
   ]
 }

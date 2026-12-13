@@ -33,10 +33,10 @@ test('CazzSegmentator plans link every ROI to a prior model and count distinct o
   const lung = plans['ts_total:lung:all'];
   assert.equal(lung.models.custom_lung_vessels.crop.margin_mm, 20);
   assert.equal(lung.models.ts_lung_nodules.crop.margin_mm, 15);
-  assert.deepEqual(['lung:lung_nodules', 'lung:all', 'all_organs'].map(key => {
+  assert.deepEqual(['lung:lung_nodules', 'lung:pulmonary_artery', 'lung:all', 'all_organs'].map(key => {
     const {modelCount,structureCount} = plans['ts_total:'+key];
     return [modelCount,structureCount];
-  }), [[2,1],[4,10],[9,29]]);
+  }), [[2,1],[2,1],[4,10],[9,29]]);
   const separate = ['lung','kidney','liver','gallbladder'].map(key => plans['ts_total:'+key+':all'].modelCount);
   assert.equal(separate.reduce((a,b) => a+b), 12);
 });

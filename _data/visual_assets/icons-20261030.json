@@ -63,12 +63,12 @@
     "used_by": [
       "_data/navigation.yml",
       "_layouts/default.html",
-      "apps.html",
       "apps/PixelKnit/index.html",
       "apps/knitting-guide/index.html",
       "assets/icons/catalog.html",
       "index.html",
-      "resume.html"
+      "resume.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -87,8 +87,10 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_data/applications.yml",
       "_data/navigation.yml",
       "_layouts/default.html",
+      "apps.html",
       "apps/PixelKnit/index.html",
       "apps/knitting-guide/index.html",
       "assets/icons/catalog.html",
@@ -111,11 +113,9 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "_data/navigation.yml",
-      "apps.html",
+      "_data/applications.yml",
       "assets/icons/catalog.html",
-      "resume.html",
-      "showcase.html"
+      "resume.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -135,6 +135,7 @@
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
       "_data/navigation.yml",
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html",
       "showcase.html"
     ],
@@ -155,10 +156,8 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "_data/navigation.yml",
       "assets/icons/catalog.html",
-      "resume.html",
-      "showcase.html"
+      "resume.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -177,9 +176,11 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_includes/app-card.html",
       "_includes/series-nav.html",
       "_layouts/default.html",
       "_sass/_footer.scss",
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html",
       "assets/js/calendar.js",
       "blog.html",
@@ -207,6 +208,7 @@
       "_layouts/default.html",
       "_layouts/post.html",
       "_sass/_blog-post.scss",
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -246,7 +248,8 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "assets/icons/catalog.html"
+      "assets/icons/catalog.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -265,10 +268,12 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_includes/app-card.html",
       "_layouts/default.html",
       "_sass/_navigation.scss",
       "apps/PixelKnit/index.html",
-      "assets/icons/catalog.html"
+      "assets/icons/catalog.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -287,9 +292,11 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_includes/app-card.html",
       "_layouts/default.html",
       "apps/PixelKnit/index.html",
-      "assets/icons/catalog.html"
+      "assets/icons/catalog.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -308,8 +315,11 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_includes/app-card.html",
+      "apps.html",
       "apps/PixelKnit/index.html",
-      "assets/icons/catalog.html"
+      "assets/icons/catalog.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -369,8 +379,12 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_includes/apps-experiment.html",
+      "apps.html",
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html",
-      "resume.html"
+      "resume.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -409,9 +423,12 @@
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
       "_layouts/default.html",
+      "apps.html",
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html",
       "assets/js/calendar.js",
-      "assets/js/tag-network.js"
+      "assets/js/tag-network.js",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -430,6 +447,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -532,6 +550,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_includes/app-card.html",
       "assets/icons/catalog.html",
       "blog.html",
       "index.html"
@@ -576,7 +595,6 @@
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
       "_data/navigation.yml",
-      "apps.html",
       "assets/icons/catalog.html",
       "resume.html"
     ],
@@ -640,7 +658,6 @@
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
       "_data/navigation.yml",
-      "apps.html",
       "assets/icons/catalog.html",
       "index.html",
       "resume.html"
@@ -662,8 +679,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "_data/navigation.yml",
-      "apps.html",
+      "_data/applications.yml",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -705,6 +721,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_data/applications.yml",
       "assets/icons/catalog.html",
       "resume.html"
     ],
@@ -726,6 +743,7 @@
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
       "_data/navigation.yml",
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -747,6 +765,7 @@
     "used_by": [
       "_layouts/default.html",
       "_layouts/post.html",
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -829,7 +848,6 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "apps/PixelKnit/assets/js/app.js",
       "apps/knitting-guide/script.js",
       "assets/icons/catalog.html",
       "assets/js/code-copy.js"
@@ -851,7 +869,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "_sass/_apps.scss",
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html",
       "assets/js/code-copy.js",
       "resume.html"
@@ -873,7 +891,8 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "apps/PixelKnit/assets/js/app.js",
+      "_data/applications.yml",
+      "apps/PixelKnit/index.html",
       "apps/knitting-guide/script.js",
       "assets/icons/catalog.html"
     ],
@@ -894,7 +913,6 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "apps/PixelKnit/assets/js/app.js",
       "apps/PixelKnit/index.html",
       "apps/knitting-guide/index.html",
       "apps/knitting-guide/script.js",
@@ -959,8 +977,11 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "_includes/app-card.html",
-      "assets/icons/catalog.html"
+      "_data/applications.yml",
+      "_data/navigation.yml",
+      "_includes/apps-experiment.html",
+      "assets/icons/catalog.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -979,7 +1000,9 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "assets/icons/catalog.html"
+      "_includes/apps-experiment.html",
+      "assets/icons/catalog.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -998,6 +1021,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -1017,6 +1041,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -1096,6 +1121,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -1115,6 +1141,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -1153,6 +1180,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_data/applications.yml",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -1172,7 +1200,10 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
-      "assets/icons/catalog.html"
+      "_data/applications.yml",
+      "_data/navigation.yml",
+      "assets/icons/catalog.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -1211,6 +1242,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_data/applications.yml",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -1271,6 +1303,7 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "apps/PixelKnit/index.html",
       "assets/icons/catalog.html"
     ],
     "grid": "24x24",
@@ -1330,8 +1363,10 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_data/navigation.yml",
       "assets/icons/catalog.html",
-      "resume.html"
+      "resume.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,
@@ -1370,8 +1405,11 @@
     "verified_at": "2026-10-30",
     "rights": "为本站原创绘制；不是第三方商标、Octicons 临摹或产品照片",
     "used_by": [
+      "_data/applications.yml",
+      "_data/navigation.yml",
       "assets/icons/catalog.html",
-      "resume.html"
+      "resume.html",
+      "showcase.html"
     ],
     "grid": "24x24",
     "stroke_width": 1.75,

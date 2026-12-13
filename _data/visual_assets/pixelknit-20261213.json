@@ -1,0 +1,74 @@
+[
+  {
+    "id": "pixelknit-logo-20261213",
+    "path": "/assets/images/apps/pixelknit/logo.svg",
+    "kind": "original-mark",
+    "title": "PixelKnit 主标志",
+    "alt": "青绿色线带交织成深蓝色字母 P，左上角为一颗珊瑚色拼豆",
+    "source_url": "https://yangcazz.github.io/apps/PixelKnit/index.html",
+    "verified_at": "2026-12-13",
+    "rights": "PixelKnit 项目标志，基于本次生成的透明底方案手工绘制 SVG",
+    "modifications": "在 32 单位网格上重绘交织结构、方形内孔与拼豆，供界面和图纸页眉共用。",
+    "used_by": [
+      "apps/PixelKnit/index.html",
+      "apps/knitting-guide/index.html",
+      "_includes/app-card.html",
+      "apps/PixelKnit/README.md"
+    ],
+    "sha256": "56310a3623dff43ef089275e6412e6f41e07dd075349fbab0b6752456c469e59"
+  },
+  {
+    "id": "pixelknit-favicon-20261213",
+    "path": "/assets/images/apps/pixelknit/favicon.svg",
+    "kind": "original-mark",
+    "title": "PixelKnit 标签页图标",
+    "alt": "缩小并简化交织细节的字母 P 和拼豆",
+    "source_url": "https://yangcazz.github.io/apps/PixelKnit/index.html",
+    "verified_at": "2026-12-13",
+    "rights": "PixelKnit 项目自行绘制",
+    "modifications": "按 16 像素重新调整笔画、间距和圆孔，深色模式单独设色。",
+    "used_by": [
+      "apps/PixelKnit/index.html",
+      "apps/knitting-guide/index.html",
+      "apps/PixelKnit/README.md"
+    ],
+    "sha256": "a5c680941bc36c9e17d0e8f666b0a6f9a156f194d8706214c890975995fbfa0d"
+  },
+  {
+    "id": "pixelknit-mark-png-20261213",
+    "path": "/assets/images/apps/pixelknit/pixelknit.png",
+    "kind": "generated-illustration",
+    "title": "PixelKnit 高清透明标志",
+    "alt": "蓝绿色交织的字母 P 与一颗带孔方形拼豆",
+    "source_url": "https://yangcazz.github.io/apps/PixelKnit/index.html",
+    "verified_at": "2026-12-13",
+    "rights": "为 PixelKnit 生成的原创图形，透明背景",
+    "generation": {
+      "tool": "image_gen",
+      "prompt": "为像素编织与拼豆工具 PixelKnit 设计一个独立的 P 字标。深蓝与青绿线带在左下方交织，右上角呈阶梯状，左上角对齐一颗带圆孔的珊瑚色拼豆。正方形透明背景，无文字。",
+      "refinement": "基于第一稿细化线带折面、左边缘对齐和留白。"
+    },
+    "used_by": [
+      "apps/PixelKnit/index.html",
+      "apps/PixelKnit/README.md"
+    ],
+    "sha256": "a781a9fed866947aa748511171449f5003a08f06e699241cb4b8a8ce45a4c46d"
+  },
+  {
+    "id": "pixelknit-workspace-20261213",
+    "path": "/assets/images/apps/pixelknit/workspace.png",
+    "kind": "source-screenshot",
+    "title": "PixelKnit 编织工作区",
+    "alt": "雪山落日图样第 38 排的换线顺序、配色与进度",
+    "source_url": "https://yangcazz.github.io/apps/PixelKnit/index.html?pattern=alpine&mode=knit",
+    "verified_at": "2026-12-13",
+    "rights": "本站应用和随附示例图样的本地界面截图，不含用户存档",
+    "modifications": "用 Chromium 截取工具栏、编织网格和指引区域。无界面合成。",
+    "evidence": "在空白浏览器上下文中打开雪山落日，定位第 38 排，完成第一段后截图。",
+    "used_by": [
+      "_includes/app-card.html",
+      "showcase.html"
+    ],
+    "sha256": "764833cd480bf3a825158af74170ac49f387a512675d31e8eeb5d9380dc0c58c"
+  }
+]

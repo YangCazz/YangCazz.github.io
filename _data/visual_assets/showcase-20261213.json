@@ -808,6 +808,7 @@
     "verified_at": "2026-12-13",
     "rights": "cfbe445 规划器逐项比对测试预期，未加载模型。",
     "used_by": [
+      "assets/js/apps.js",
       "assets/js/showcase.js"
     ],
     "sha256": "cb686d03b9c6fcfc717cb27eeed7b7be5bba7bc34a04990570600902217f4180"
@@ -836,6 +837,7 @@
     "verified_at": "2026-12-13",
     "rights": "e2688ae 本站 7 篇文章，展示版中文双字切分与原项目 BM25 得分，见 _scripts/export-showcase-kb.py。",
     "used_by": [
+      "assets/js/apps.js",
       "assets/js/showcase.js"
     ],
     "sha256": "3ca043c5e786c63215ba742f0fc356baa858ef037636c7b6acacae077f130479"
@@ -850,6 +852,7 @@
     "verified_at": "2026-12-13",
     "rights": "预先采集的演示记录。SenseVoice 识别，CazzKB 混合检索本站博客，Qwen3 8B 生成短答。原始转写对照组单独检索，未重新生成回答。",
     "used_by": [
+      "assets/js/apps.js",
       "assets/js/showcase.js"
     ],
     "sha256": "5eb0a29db9589d6f73ae5ecb1a1d3717072e7bf0861d1bff5c79b200266ea090"
@@ -878,6 +881,7 @@
     "verified_at": "2026-12-13",
     "rights": "本地合成，预置音色。16 kHz 单声道。未使用个人录音。",
     "used_by": [
+      "assets/js/apps.js",
       "assets/js/showcase.js"
     ],
     "sha256": "11a8ee1f6451930b9300c793dcc8a2384e8983962b73c0c0e3c183f1d455d0d0"
@@ -906,6 +910,7 @@
     "verified_at": "2026-12-13",
     "rights": "本地合成，预置音色。16 kHz 单声道。未使用个人录音。",
     "used_by": [
+      "assets/js/apps.js",
       "assets/js/showcase.js"
     ],
     "sha256": "82c07fbe5b52c0773a6947a4bde1084ea566342f03d447592493d1b483063229"
@@ -934,6 +939,7 @@
     "verified_at": "2026-12-13",
     "rights": "本地合成，预置音色。16 kHz 单声道。未使用个人录音。",
     "used_by": [
+      "assets/js/apps.js",
       "assets/js/showcase.js"
     ],
     "sha256": "4fe33ebd6e957b9c50bbdb6280f8fe2f3d276877a3c8e0d788c8de8368e027fb"

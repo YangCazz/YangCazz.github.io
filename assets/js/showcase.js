@@ -1,3 +1,5 @@
+import { rankPassages, readablePassage, highlightPassage } from './knowledge-index.js';
+
 // Each exhibit is independent. Keep the original captions and images if a demo is unavailable.
 const page = document.querySelector('.workbench');
 const viewer = page.querySelector('.viewer');
@@ -189,6 +191,30 @@ study.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeStudy();
 });
 
+// Earlier demos change height as their data arrives. Keep an incoming directory
+// link aligned until the visitor starts navigating on their own.
+const [destination, fragment] = location.hash.split('?');
+const sample = new URLSearchParams(fragment).get('sample');
+let landing = ['#cazzai', '#cazzsegmentator', '#showcase-cazzkb'].includes(destination)
+  ? page.querySelector(destination) : null;
+function initialOption(anchor, buttons, key, fallback) {
+  const selected = destination === anchor ? [...buttons].find(button => button.dataset[key] === sample) : null;
+  const index = [...buttons].findIndex(button => button.dataset[key] === (selected?.dataset[key] || fallback));
+  return Math.max(0, index);
+}
+if (landing) {
+  const disclosure = landing.closest('details');
+  if (disclosure) disclosure.open = true;
+  if (fragment) {
+    history.replaceState(history.state, '', destination);
+    landing.scrollIntoView({block:'start', behavior:'instant'});
+  }
+  const cancel = () => { landing = null; };
+  for (const type of ['pointerdown', 'wheel', 'touchstart', 'keydown', 'hashchange']) {
+    window.addEventListener(type, cancel, {once:true, passive:true});
+  }
+}
+
 // Load each experiment independently as its article approaches the viewport.
 function exhibit(selector, file, render) {
   const node = page.querySelector(selector);
@@ -198,6 +224,9 @@ function exhibit(selector, file, render) {
       const data = Array.isArray(file) ? await Promise.all(file.map(read)) : await read('labs/'+file);
       render(node,data);
       node.hidden = false;
+      if (landing && (landing.contains(node) || (node.compareDocumentPosition(landing) & Node.DOCUMENT_POSITION_FOLLOWING))) {
+        requestAnimationFrame(() => landing?.scrollIntoView({block:'start', behavior:'instant'}));
+      }
     } catch {
       const retry = document.createElement('button');
       retry.type = 'button';
@@ -213,7 +242,6 @@ function exhibit(selector, file, render) {
     mount();
   },{rootMargin:'500px'});
   observer.observe(node.closest('article'));
-  if (selector==='.finder' && location.hash==='#showcase-cazzkb') node.closest('.components').open=true;
 }
 
 function controls(container, update) {
@@ -278,21 +306,20 @@ exhibit('.method-head .switches','plans',(node,plans) => {
     result.querySelector('strong').textContent = plan.modelCount+' 个模型，'+plan.structureCount+' 项输出';
     result.querySelector('p').textContent = [
       '五个肺叶的并集确定裁剪框。只有肺结节需要输出，整肺和血管分支均不执行。',
+      '先定位左右肺，向外扩展 20 mm 后交给肺血管模型。只保留肺动脉标签，不需要运行肺叶和结节分支。',
       '整肺定位结果供血管模型裁剪，五肺叶结果供结节模型裁剪。上游直接输出左右肺和五肺叶，局部模型补充两类血管及结节。',
       '四个器官分别规划需要 12 次模型调用。合并后，Dataset 291 一次完成肺叶、双肾与肝脏的定位，并直接输出胆囊标签，省去 3 次重复调用。'
     ][i];
     result.querySelector('small').textContent = [
       '最终输出　肺结节掩膜',
+      '最终输出　肺动脉掩膜',
       '输出构成　2 个整肺、5 个肺叶、2 类血管、1 类结节',
       '输出构成　肺 10、肾 7、肝 11、胆囊 1'
     ][i];
   }
   buttons.forEach((b,i)=>b.onclick=()=>select(i));
-  select(1);
+  select(initialOption('#cazzsegmentator', buttons, 'plan', 'lung:all'));
 });
-
-// The archived text extractor removed inline multiplication signs with Markdown emphasis.
-const readablePassage = text => text.replace(/top_k  +(?=2|candidate_multiplier)/g,'top_k × ');
 
 // The two lists were exported before deployment. CazzKB assigns a missing
 // passage the rank immediately after the last result in that list.
@@ -669,7 +696,7 @@ exhibit('.voice-demo',['voice/sessions','voice/spectra','labs/passages'],(node,[
     navigate(0);
   }
   choices.forEach((button,i)=>button.onclick=()=>select(i));
-  select(0);
+  select(initialOption('#cazzai', choices, 'case', 'lung'));
 });
 
 // Every column represents 1,024 samples at 16 kHz. Plot measured RMS and the
@@ -736,25 +763,17 @@ exhibit('.trace','controller',(node,data) => {
   select(2);
 });
 
-// Each token's posting list comes directly from CazzKB BM25Index.search().
-// The export script uses the same Latin words and Chinese character pairs.
 exhibit('.finder','passages',(node,{docs,terms}) => {
   const field = node.querySelector('input');
   const buttons = node.querySelectorAll('button');
   const results = node.querySelector('.matches');
+  if (destination === '#showcase-cazzkb' && sample) field.value = sample.slice(0, field.maxLength);
   const count = new Set(docs.map(doc=>doc[0])).size;
   const origin = location.protocol === 'file:' ? 'https://yangcazz.github.io' : '';
   function search() {
     const query = field.value.trim().toLowerCase();
     mark(buttons,[...buttons].findIndex(b=>b.textContent.toLowerCase()===query));
-    const tokens = (query.match(/[a-z0-9_]+|[一-鿿]+/g)||[]).flatMap(word=>
-      /[一-鿿]/.test(word) ? [...word.slice(1)].map((c,i)=>word[i]+c) : [word]);
-    const scores = new Map();
-    for (const token of tokens) {
-      if (!Object.hasOwn(terms,token)) continue;
-      for (const [id,weight] of terms[token]) scores.set(id,(scores.get(id)||0)+weight);
-    }
-    const order = [...scores].sort(([a,x],[b,y])=>y-x||a-b);
+    const {tokens, order} = rankPassages(query, terms);
     const meta = node.querySelector('output');
     meta.textContent = count+' 篇文章 · '+docs.length+' 个段落'+(query?' · 命中 '+order.length+' 段'+(order.length>2?'，显示前 2 段':''):'');
     results.replaceChildren();
@@ -762,8 +781,6 @@ exhibit('.finder','passages',(node,{docs,terms}) => {
       results.textContent = query ? '没有匹配的段落，换一个关键词试试。' : '输入英文术语或至少两个连续的汉字。';
       return;
     }
-    // Tokens contain only letters, digits, CJK ideographs and underscores.
-    const highlight = new RegExp('('+[...new Set(tokens)].join('|')+')','ig');
     order.slice(0,2).forEach(([id,score])=>{
       const [url,title,paragraph,anchor] = docs[id];
       const link = document.createElement('a');
@@ -773,13 +790,7 @@ exhibit('.finder','passages',(node,{docs,terms}) => {
       const weight = document.createElement('small');
       weight.textContent = 'BM25 '+score.toFixed(2);
       const excerpt = document.createElement('span');
-      readablePassage(paragraph).split(highlight).forEach((part,i)=>{
-        if (i%2) {
-          const mark = document.createElement('mark');
-          mark.textContent = part;
-          excerpt.append(mark);
-        } else excerpt.append(part);
-      });
+      highlightPassage(excerpt,paragraph,tokens);
       link.append(heading,weight,excerpt);
       results.append(link);
     });

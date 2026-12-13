@@ -81,7 +81,7 @@ export function initializeNavigation() {
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     // Showcase uses native fragment navigation: preserve history and keyboard focus.
     if (anchor.closest('.workbench')) return;
-    if (anchor.closest('body.showcase .sidebar-nav, .work-index')) return;
+    if (anchor.closest('body.showcase .sidebar-nav, .work-index, .directory-scopes')) return;
     anchor.addEventListener('click', function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));

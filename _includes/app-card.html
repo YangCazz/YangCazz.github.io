@@ -1,68 +1,55 @@
-<!-- 应用卡片组件 -->
-<div class="app-card {% if include.app.highlight %}app-card-highlight{% endif %}" data-category="{{ include.app.category }}">
-    <div class="app-card-header">
-        {% if include.app.name == "PixelKnit 像素织梦" %}
-        <div class="app-card-logo-container">
-            <img src="/assets/images/posts/pixelknit/logo.png" alt="PixelKnit Logo" class="app-card-logo">
-        </div>
-        {% endif %}
-        <div class="app-card-title-row">
-            <h3 class="app-card-title">{{ include.app.name }}</h3>
-            {% if include.app.highlight %}
-            <span class="app-badge app-badge-highlight">精选</span>
-            {% endif %}
-            <span class="app-badge app-badge-{{ include.app.status | slugify }}">{{ include.app.status }}</span>
-        </div>
-        <p class="app-card-category">{{ include.app.category }}</p>
+{% assign item = include.app %}
+{% if item.post %}{% assign post_ref = site.posts | where: 'slug', item.post | first %}{% endif %}
+<article id="app-{{ item.id }}" class="directory-entry" data-entry data-domain="{{ item.category | escape }}" data-keywords="{{ item.tech | join: ' ' | escape }}">
+  {% if item.id == 'pixelknit' %}
+    <div class="knit-about">
+      <h3><img src="{{ '/assets/images/apps/pixelknit/logo.svg' | relative_url }}" width="48" height="48" alt="">{{ item.name }} <span>{{ item.subtitle }}</span></h3>
+      <p>{{ item.description }}</p>
+      <div class="yarn" hidden>
+        <div role="group" aria-label="选择颜色查看对应格数，可用左右方向键切换，按 Esc 还原"></div>
+        <output aria-live="polite"></output>
+      </div>
     </div>
-    
-    <div class="app-card-body">
-        <p class="app-card-description">{{ include.app.description }}</p>
-        
-        {% if include.app.features %}
-        <div class="app-card-features">
-            <h4>主要特性</h4>
-            <ul>
-                {% for feature in include.app.features %}
-                <li>{{ feature }}</li>
-                {% endfor %}
-            </ul>
-        </div>
-        {% endif %}
-        
-        <div class="app-card-tech">
-            <h4>技术栈</h4>
-            <div class="tech-stack-tags">
-                {% for tech in include.app.tech_stack %}
-                <span class="tech-stack-tag">{{ tech }}</span>
-                {% endfor %}
-            </div>
-        </div>
+    <figure class="knit-preview" data-samples="{{ '/apps/PixelKnit/data/json/' | relative_url }}">
+      <img src="{{ '/assets/images/apps/pixelknit/workspace.png' | relative_url }}" width="1200" height="716" alt="PixelKnit 的雪山落日图样和第 38 排编织指引">
+      <canvas hidden role="img" aria-label="编织和拼豆图样"></canvas>
+      <figcaption hidden>
+        <button type="button" data-step="-1" aria-label="上一张图样">{% include icon.html name="chevron-left" size=19 %}</button>
+        <span aria-live="polite" aria-atomic="true"></span>
+        <button type="button" data-step="1" aria-label="下一张图样">{% include icon.html name="chevron-right" size=19 %}</button>
+      </figcaption>
+    </figure>
+    <div class="knit-links">
+      <a class="open-app" href="{{ item.url | relative_url }}">{{ item.action }} {% include icon.html name="arrow-right" size=18 %}</a>
+      <a href="{{ post_ref.url | relative_url }}">{% include icon.html name="book" size=16 %}{{ item.reading }}</a>
+      <a href="{{ item.source }}">{% include icon.html name="repository" size=16 %}源码</a>
     </div>
-    
-    <div class="app-card-footer">
-        <div class="app-card-links">
-            {% if include.app.link and include.app.link != "" %}
-            <a href="{{ include.app.link }}" class="app-link" target="_blank" rel="noopener noreferrer">
-                {% include icon.html name="external-link" size=16 class="link-icon" %}
-                访问项目
-            </a>
-            {% endif %}
-            
-            {% if include.app.github and include.app.github != "" %}
-            <a href="{{ include.app.github }}" class="app-link" target="_blank" rel="noopener noreferrer">
-                {% include icon.html name="repository" size=16 class="link-icon" %}
-                查看源码
-            </a>
-            {% endif %}
-            
-            {% if include.app.demo and include.app.demo != "" %}
-            <a href="{{ include.app.demo }}" class="app-link" target="_blank" rel="noopener noreferrer">
-                {% include icon.html name="play" size=16 class="link-icon" %}
-                在线演示
-            </a>
-            {% endif %}
-        </div>
+  {% elsif item.url %}
+    {% if group.id == 'professional' %}{% include apps-experiment.html app_id=item.id %}{% endif %}
+    <div class="entry-heading">
+      {% if group.id != 'professional' %}{% include icon.html name=item.icon size=22 %}{% endif %}
+      <h3>{{ item.name }} {% if item.subtitle %}<span>{{ item.subtitle }}</span>{% endif %}</h3>
     </div>
-</div>
-
+    <p>{{ item.description }}</p>
+    <a class="entry-action" href="{{ item.url | relative_url }}" aria-label="{{ item.name }} · {{ item.action }}">
+      {{ item.action }}
+      {% if item.url contains 'https://' %}{% include icon.html name="external-link" size=16 %}{% else %}{% include icon.html name="arrow-right" size=16 %}{% endif %}
+    </a>
+    <details class="entry-notes">
+      <summary>{% include icon.html name="chevron-down" size=15 %}{{ item.note_title | default: '技术说明' }}</summary>
+      <div>
+        <p>{{ item.note }}</p>
+        <p class="entry-tech">{{ item.tech | join: ' · ' }}</p>
+        {% if item.post %}<a href="{{ post_ref.url | relative_url }}">{% include icon.html name="book" size=16 %}{{ item.reading }}</a>{% endif %}
+        {% if item.source %}<a href="{{ item.source }}">{% include icon.html name="repository" size=16 %}查看源码</a>{% endif %}
+        {% if item.link %}<a href="{{ item.link | relative_url }}">{{ item.link_text }} {% include icon.html name="arrow-right" size=15 %}</a>{% endif %}
+      </div>
+    </details>
+  {% else %}
+    <h4>{{ item.name }}</h4>
+    <p>{{ item.description }}</p>
+    {% if item.post and post_ref %}
+    <a class="entry-action" href="{{ post_ref.url | relative_url }}{% if item.anchor %}#{{ item.anchor }}{% endif %}">{% include icon.html name="book" size=16 %}{{ item.reading }}</a>
+    {% endif %}
+  {% endif %}
+</article>

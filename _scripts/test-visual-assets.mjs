@@ -19,7 +19,11 @@ test('showcase remains readable without scroll-jacking or fabricated product met
   assert.doesNotMatch(css, /scroll-snap-type:\s*y mandatory|user-select:\s*none/);
   assert.match(html, /实际应用截图/);
   assert.match(html, /原创结构示意/);
-  assert.match(html, /图片导入仍待实现/);
+  const pixelKnit = html.match(/<article id="showcase-pixelknit">([\s\S]*?)<\/article>/)?.[1];
+  assert.doesNotMatch(pixelKnit, /图片导入仍待实现/);
+  assert.match(pixelKnit, /照片.*颜色量化/);
+  assert.match(pixelKnit, /pattern=lighthouse&amp;mode=beads/);
+  assert.match(pixelKnit, /pixelknit\/workspace\.png/);
 });
 
 test('showcase anchor links retain native browser history', () => {
