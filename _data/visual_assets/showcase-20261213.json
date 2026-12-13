@@ -1,0 +1,955 @@
+[
+  {
+    "id": "yc-sim-cazzsim-svg-20261213",
+    "path": "/assets/images/showcase/sim/cazzsim.svg",
+    "kind": "brand-logo",
+    "title": "CazzSim",
+    "alt": "模拟器标志",
+    "source_url": "CazzSurgicalSimulator/public/cazzsim.svg",
+    "verified_at": "2026-12-13",
+    "rights": "项目原始标志，仅作项目标识。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "d1a4db68099eea44926a27219f363d9939d8ca12dfc37bdd2de96b034c203a5e"
+  },
+  {
+    "id": "yc-sim-room-webp-20261213",
+    "path": "/assets/images/showcase/sim/room.webp",
+    "kind": "source-screenshot",
+    "title": "CazzSim · 手术室全景",
+    "alt": "手术台、四臂机器人、医生控制台与影像车",
+    "source_url": "CazzSurgicalSimulator/renders/Room.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "3a73e5f0712c377ca363b5cca8f173975fb3eac8e48629001b3d8e64ea74d7be"
+  },
+  {
+    "id": "yc-sim-room-small-webp-20261213",
+    "path": "/assets/images/showcase/sim/room-small.webp",
+    "kind": "source-screenshot",
+    "title": "CazzSim · 手术室全景（窄屏）",
+    "alt": "手术台、四臂机器人、医生控制台与影像车",
+    "source_url": "CazzSurgicalSimulator/renders/Room.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "b99081c785f21855f2a76917bbe2efd5010eb05629f59335b05db74ee9c0c5b6"
+  },
+  {
+    "id": "yc-sim-training-webp-20261213",
+    "path": "/assets/images/showcase/sim/training.webp",
+    "kind": "source-screenshot",
+    "title": "CazzSim · 镜下移环练习",
+    "alt": "抓钳移环交接的操作界面",
+    "source_url": "CazzSurgicalSimulator/renders/Training.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "a9ae21063023cd9aa37321f019a9af5b528b26efaf0a50ccec1da8611a2c40cf"
+  },
+  {
+    "id": "yc-sim-review-webp-20261213",
+    "path": "/assets/images/showcase/sim/review.webp",
+    "kind": "source-screenshot",
+    "title": "CazzSim · 操作轨迹复盘",
+    "alt": "练习后的器械轨迹和任务时间线",
+    "source_url": "CazzSurgicalSimulator/renders/Review.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "5b71f2864e47d641f95ac3c03d1a0083c0c2d61d75c15cd52d4ed69bb15c7eb9"
+  },
+  {
+    "id": "yc-sim-clear-00-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-00.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 1 帧",
+    "alt": "合成腔镜视野，清晰对照 0 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/00.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "96996693e8160475a17bc0bff7b4f889c697593c4276dab4aba415445e6bd099"
+  },
+  {
+    "id": "yc-sim-clear-01-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-01.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 2 帧",
+    "alt": "合成腔镜视野，清晰对照 125 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/01.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "bf2d7dd7323fe3345b4e790ef9b1d620394b7f61f9403f8951aa7a75cbadb87f"
+  },
+  {
+    "id": "yc-sim-clear-02-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-02.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 3 帧",
+    "alt": "合成腔镜视野，清晰对照 250 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/02.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "5bb707c6a7b0e8f25b9d67f3aa2b71e4bbc65c43ec41c1bf41f9cdf9cab714af"
+  },
+  {
+    "id": "yc-sim-clear-03-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-03.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 4 帧",
+    "alt": "合成腔镜视野，清晰对照 375 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/03.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "62c4c5cb55451b49cebd8b1b512e4b612009cc771efa895fb43b4390aef976ac"
+  },
+  {
+    "id": "yc-sim-clear-04-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-04.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 5 帧",
+    "alt": "合成腔镜视野，清晰对照 500 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/04.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "d6d49040d025179224ec649d2b5a23e73fac647948abec48d71207f6f969331f"
+  },
+  {
+    "id": "yc-sim-clear-05-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-05.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 6 帧",
+    "alt": "合成腔镜视野，清晰对照 625 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/05.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "aecb5e921ef3c40ade5935f5a304a3d307bc679ca55ce5ee0de1060cd79b282b"
+  },
+  {
+    "id": "yc-sim-clear-06-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-06.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 7 帧",
+    "alt": "合成腔镜视野，清晰对照 750 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/06.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "48f1eb0c73720c4d499a609aff4846a868e80d0b074df4a0f93184068a8a8099"
+  },
+  {
+    "id": "yc-sim-clear-07-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-07.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 8 帧",
+    "alt": "合成腔镜视野，清晰对照 875 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/07.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "b9b5d1fe7edfea841228761e7e2316919645bcb9cd0645fb6f893d0525351cb6"
+  },
+  {
+    "id": "yc-sim-clear-08-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-08.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 9 帧",
+    "alt": "合成腔镜视野，清晰对照 1000 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/08.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "a512ae506e560563a0f2bc774e1cdf81eaa55b647eaa2971fdacc7b5bb4bc4f5"
+  },
+  {
+    "id": "yc-sim-clear-09-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-09.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 10 帧",
+    "alt": "合成腔镜视野，清晰对照 1125 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/09.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "2e5ec1a7ef45869ca259202ed7ee8206ba04199c9ee7e6f4125ecc100d972a3d"
+  },
+  {
+    "id": "yc-sim-clear-10-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-10.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 11 帧",
+    "alt": "合成腔镜视野，清晰对照 1250 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/10.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "94fda9e4be896b150bbfd61d1a3cf277983b4d6f81fc544311269e47d96d4e91"
+  },
+  {
+    "id": "yc-sim-clear-11-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-11.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 12 帧",
+    "alt": "合成腔镜视野，清晰对照 1375 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/11.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "9e897dd3b375cfc59a568b89456d36b09fb8313544e4809c24a4459f1f161f30"
+  },
+  {
+    "id": "yc-sim-clear-12-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-12.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 13 帧",
+    "alt": "合成腔镜视野，清晰对照 1500 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/12.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "daba3d375bdc1cdcf52d1e62a516a6795cc5d2cbc11150215c3e65e2cc75b07d"
+  },
+  {
+    "id": "yc-sim-clear-13-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-13.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 14 帧",
+    "alt": "合成腔镜视野，清晰对照 1625 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/13.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "daef67e3f80b5af90591f2f5c273eef15ede0ac64b4aa6a6b18e15821db32852"
+  },
+  {
+    "id": "yc-sim-clear-14-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-14.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 15 帧",
+    "alt": "合成腔镜视野，清晰对照 1750 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/14.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "d60d32a843852051b18e2b273fce80941e6d6a2bb21c282a5bd3dc1eca1f5e92"
+  },
+  {
+    "id": "yc-sim-clear-15-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-15.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 16 帧",
+    "alt": "合成腔镜视野，清晰对照 1875 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/15.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "8e284c209883027096f43c3b82a2a83a0277a0dd21468f67988a7af6dd5a176f"
+  },
+  {
+    "id": "yc-sim-clear-16-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-16.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 17 帧",
+    "alt": "合成腔镜视野，清晰对照 2000 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/16.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "c7574f6e73e247fe72e3d86358f13b54e7a3eb08a7c9edbde1cde070de4b649f"
+  },
+  {
+    "id": "yc-sim-clear-17-webp-20261213",
+    "path": "/assets/images/showcase/sim/clear-17.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 清晰对照第 18 帧",
+    "alt": "合成腔镜视野，清晰对照 2125 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#control/17.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "96996693e8160475a17bc0bff7b4f889c697593c4276dab4aba415445e6bd099"
+  },
+  {
+    "id": "yc-sim-stress-00-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-00.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 1 帧",
+    "alt": "合成腔镜视野，干扰实验 0 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/00.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "96996693e8160475a17bc0bff7b4f889c697593c4276dab4aba415445e6bd099"
+  },
+  {
+    "id": "yc-sim-stress-01-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-01.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 2 帧",
+    "alt": "合成腔镜视野，干扰实验 125 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/01.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "bf2d7dd7323fe3345b4e790ef9b1d620394b7f61f9403f8951aa7a75cbadb87f"
+  },
+  {
+    "id": "yc-sim-stress-02-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-02.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 3 帧",
+    "alt": "合成腔镜视野，干扰实验 250 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/02.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "5bb707c6a7b0e8f25b9d67f3aa2b71e4bbc65c43ec41c1bf41f9cdf9cab714af"
+  },
+  {
+    "id": "yc-sim-stress-03-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-03.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 4 帧",
+    "alt": "合成腔镜视野，干扰实验 375 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/03.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "62c4c5cb55451b49cebd8b1b512e4b612009cc771efa895fb43b4390aef976ac"
+  },
+  {
+    "id": "yc-sim-stress-04-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-04.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 5 帧",
+    "alt": "合成腔镜视野，干扰实验 500 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/04.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "d6d49040d025179224ec649d2b5a23e73fac647948abec48d71207f6f969331f"
+  },
+  {
+    "id": "yc-sim-stress-05-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-05.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 6 帧",
+    "alt": "合成腔镜视野，干扰实验 625 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/05.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "3af86b2659567001e069ca6cdf27b22e9825a4969e7e952df4bda46046f68818"
+  },
+  {
+    "id": "yc-sim-stress-06-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-06.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 7 帧",
+    "alt": "合成腔镜视野，干扰实验 750 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/06.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "6ce9ea9a7f5aa75285741b106d1ddf17598f6e83c532c600476cd9121ebade60"
+  },
+  {
+    "id": "yc-sim-stress-07-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-07.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 8 帧",
+    "alt": "合成腔镜视野，干扰实验 875 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/07.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "937b19f8f1792f542f5b6018bca01611951ac083492076e23d3a28a41f4c3548"
+  },
+  {
+    "id": "yc-sim-stress-08-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-08.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 9 帧",
+    "alt": "合成腔镜视野，干扰实验 1000 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/08.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "273982a333405397096c6f06bd5802b142a2dcc208d38619f46f350df3cd49e0"
+  },
+  {
+    "id": "yc-sim-stress-09-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-09.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 10 帧",
+    "alt": "合成腔镜视野，干扰实验 1125 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/09.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "919720ebeba7f23671ecbbcb4ca8989b7a0c181d99ce4d5a65eb96bfa5020cfa"
+  },
+  {
+    "id": "yc-sim-stress-10-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-10.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 11 帧",
+    "alt": "合成腔镜视野，干扰实验 1250 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/10.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "6606a41361513983a1d828e67873332ba0471ce59be9377f454dc01a3b55999b"
+  },
+  {
+    "id": "yc-sim-stress-11-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-11.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 12 帧",
+    "alt": "合成腔镜视野，干扰实验 1375 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/11.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "387ec0c47f2b16dd7233c58b394949e3c7cfd0932c0bb6c095ed6a0fdebafad8"
+  },
+  {
+    "id": "yc-sim-stress-12-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-12.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 13 帧",
+    "alt": "合成腔镜视野，干扰实验 1500 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/12.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "daba3d375bdc1cdcf52d1e62a516a6795cc5d2cbc11150215c3e65e2cc75b07d"
+  },
+  {
+    "id": "yc-sim-stress-13-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-13.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 14 帧",
+    "alt": "合成腔镜视野，干扰实验 1625 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/13.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "daef67e3f80b5af90591f2f5c273eef15ede0ac64b4aa6a6b18e15821db32852"
+  },
+  {
+    "id": "yc-sim-stress-14-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-14.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 15 帧",
+    "alt": "合成腔镜视野，干扰实验 1750 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/14.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "d60d32a843852051b18e2b273fce80941e6d6a2bb21c282a5bd3dc1eca1f5e92"
+  },
+  {
+    "id": "yc-sim-stress-15-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-15.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 16 帧",
+    "alt": "合成腔镜视野，干扰实验 1875 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/15.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "8e284c209883027096f43c3b82a2a83a0277a0dd21468f67988a7af6dd5a176f"
+  },
+  {
+    "id": "yc-sim-stress-16-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-16.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 17 帧",
+    "alt": "合成腔镜视野，干扰实验 2000 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/16.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "c7574f6e73e247fe72e3d86358f13b54e7a3eb08a7c9edbde1cde070de4b649f"
+  },
+  {
+    "id": "yc-sim-stress-17-webp-20261213",
+    "path": "/assets/images/showcase/sim/stress-17.webp",
+    "kind": "simulation-frame",
+    "title": "CazzSim · 干扰实验第 18 帧",
+    "alt": "合成腔镜视野，干扰实验 2125 ms",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#stress/17.png",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "96996693e8160475a17bc0bff7b4f889c697593c4276dab4aba415445e6bd099"
+  },
+  {
+    "id": "yc-sim-frames-json-20261213",
+    "path": "/assets/images/showcase/sim/frames.json",
+    "kind": "experiment-data",
+    "title": "CazzSim · 跟踪结果",
+    "alt": "清晰组与干扰组各 18 帧的模拟时间和失锁标记",
+    "source_url": "CazzSurgicalSimulator/renders/CazzSim-sequence.zip#{control,stress}/sequence.json",
+    "verified_at": "2026-12-13",
+    "rights": "CazzSurgicalSimulator 项目合成的模拟场景，仅展示软件界面，无患者数据。",
+    "used_by": [
+      "showcase.html",
+      "assets/js/showcase.js"
+    ],
+    "sha256": "4d36ec8ce43e378faf79809ec4b5617e0e228c68c85ee27aaffe5c58bd7b1cad"
+  },
+  {
+    "id": "yc-review-before-webp-20261213",
+    "path": "/assets/images/showcase/review/before.webp",
+    "kind": "source-screenshot",
+    "title": "CazzSurgery · 修改前，时长 63 秒",
+    "alt": "修改前，时长 63 秒",
+    "source_url": "CazzSurgery/design/workbench/index.html",
+    "verified_at": "2026-12-13",
+    "rights": "本地离线复盘原型实截，只使用虚构数据。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "2ce918fe7c28f3cd293c13977c2a8700d43f7c400752d9f8b96730f9699b348e"
+  },
+  {
+    "id": "yc-review-after-webp-20261213",
+    "path": "/assets/images/showcase/review/after.webp",
+    "kind": "source-screenshot",
+    "title": "CazzSurgery · 结束时间延长后，时长 75 秒",
+    "alt": "结束时间延长后，时长 75 秒",
+    "source_url": "CazzSurgery/design/workbench/index.html",
+    "verified_at": "2026-12-13",
+    "rights": "本地离线复盘原型实截，只使用虚构数据。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "174127f907611fcd5ef53e2ebb303618a69668cc3777af8f260e19a70057673d"
+  },
+  {
+    "id": "yc-review-report-webp-20261213",
+    "path": "/assets/images/showcase/review/report.webp",
+    "kind": "source-screenshot",
+    "title": "CazzSurgery · 片段区间同步到待复核报告",
+    "alt": "片段区间同步到待复核报告",
+    "source_url": "CazzSurgery/design/workbench/index.html",
+    "verified_at": "2026-12-13",
+    "rights": "本地离线复盘原型实截，只使用虚构数据。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "811d262181bc23e8cdd54c030e5dc65a2ac30868a481a7f7f57b67a22e8b49cb"
+  },
+  {
+    "id": "yc-studio-pet-webp-20261213",
+    "path": "/assets/images/showcase/studio/pet.webp",
+    "kind": "project-render",
+    "title": "CazzPET · 青柠脉冲项圈整体设计",
+    "alt": "青柠脉冲项圈整体设计",
+    "source_url": "CazzPET/web/assets/a1/ring.webp",
+    "verified_at": "2026-12-13",
+    "rights": "CazzPET 项目原始设计渲染图。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "d638a6266f32ba483a45e1a9e05593deaa59f3be6f0f9175bc5f89eeb0cd7a9b"
+  },
+  {
+    "id": "yc-studio-board-webp-20261213",
+    "path": "/assets/images/showcase/studio/board.webp",
+    "kind": "project-render",
+    "title": "CazzPET · 感知模组和载板装配",
+    "alt": "感知模组和载板装配",
+    "source_url": "CazzPET/web/assets/a1/board.webp",
+    "verified_at": "2026-12-13",
+    "rights": "CazzPET 项目原始设计渲染图。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "285df64d4ca7638eba49c167277c38ecb9ad86c6001259616632dced97c75577"
+  },
+  {
+    "id": "yc-studio-luna-webp-20261213",
+    "path": "/assets/images/showcase/studio/luna.webp",
+    "kind": "project-render",
+    "title": "CazzPET · 月环系列的饰盖和织带",
+    "alt": "月环系列的饰盖和织带",
+    "source_url": "CazzPET/web/assets/luna/collection.webp",
+    "verified_at": "2026-12-13",
+    "rights": "CazzPET 项目原始设计渲染图。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "ee44ffe28ab655b7dc6647fbcaa4780ca3c9bf1db74afa012728b896129f0fb3"
+  },
+  {
+    "id": "yc-studio-walk-json-20261213",
+    "path": "/assets/images/showcase/studio/walk.json",
+    "kind": "experiment-data",
+    "title": "CazzPET · 步行样本",
+    "alt": "一秒三轴加速度和分类结果",
+    "source_url": "CazzPET/model/examples.json#[10,16,11]",
+    "verified_at": "2026-12-13",
+    "rights": "Dunford 等，Domestic cat accelerometer data calibrated with behaviours，CC0 1.0，https://doi.org/10.5281/zenodo.11104728 。页面标注样本来源。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "d669cdd6c0850cb4083b2962f5a0c46520e0c6a3caa65117425ab01725ca9a7b"
+  },
+  {
+    "id": "yc-studio-orange-mp4-20261213",
+    "path": "/assets/images/showcase/studio/orange.mp4",
+    "kind": "film-excerpt",
+    "title": "半个橘子 · 井中听声定位片段",
+    "alt": "井中听声定位片段",
+    "source_url": "CazzMotionComic/production/films/half-orange/media/edits/chapter-6a6c23495542/film.mp4#t=43.500,57.833",
+    "verified_at": "2026-12-13",
+    "rights": "CazzMotionComic 项目成片节选。项目使用 Qwen3-TTS 配音、ACE-Step 配乐和程序拟音，实地录音在项目 sound/field.json 中标注为 CC0 1.0。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "03cab767c0f7a58607dd1dce9c7297740bf22be3af89af8b30838ae654c679c2"
+  },
+  {
+    "id": "yc-studio-orange-webp-20261213",
+    "path": "/assets/images/showcase/studio/orange.webp",
+    "kind": "film-still",
+    "title": "半个橘子 · 第 32 镜 · 井口的老人",
+    "alt": "第 32 镜 · 井口的老人",
+    "source_url": "CazzMotionComic/production/films/half-orange/media/edits/chapter-6a6c23495542/film.mp4#t=45.125",
+    "verified_at": "2026-12-13",
+    "rights": "CazzMotionComic 项目成片节选。项目使用 Qwen3-TTS 配音、ACE-Step 配乐和程序拟音，实地录音在项目 sound/field.json 中标注为 CC0 1.0。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "86541231ed9f8a6d5d46751eb568f65e62e9130789ebcd3ff36a1dbf93700d36"
+  },
+  {
+    "id": "yc-studio-orange-vtt-20261213",
+    "path": "/assets/images/showcase/studio/orange.vtt",
+    "kind": "captions",
+    "title": "半个橘子 · 选段对白与敲击提示",
+    "alt": "选段对白与敲击提示",
+    "source_url": "CazzMotionComic/production/films/half-orange/media/edits/chapter-6a6c23495542/film.mp4#t=43.500,57.833",
+    "verified_at": "2026-12-13",
+    "rights": "CazzMotionComic 项目成片节选。项目使用 Qwen3-TTS 配音、ACE-Step 配乐和程序拟音，实地录音在项目 sound/field.json 中标注为 CC0 1.0。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "c0014558cbfedb32259073f6c8811ea00b2a90ac1454eb8c27f5441d546c5e16"
+  },
+  {
+    "id": "yc-studio-frame-1125-webp-20261213",
+    "path": "/assets/images/showcase/studio/frame-1125.webp",
+    "kind": "film-still",
+    "title": "第 34 镜 · 敲击井壁",
+    "alt": "敲击井壁",
+    "source_url": "CazzMotionComic/production/films/half-orange/media/edits/chapter-6a6c23495542/film.mp4#frame=1125",
+    "verified_at": "2026-12-13",
+    "rights": "本地影片导出帧，24 fps，帧号从零开始。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "05498eb088b67ba21f02933669bea3487930f3a9dfd9bc1632f2a102d7a0b5f4"
+  },
+  {
+    "id": "yc-studio-frame-1188-webp-20261213",
+    "path": "/assets/images/showcase/studio/frame-1188.webp",
+    "kind": "film-still",
+    "title": "第 35 镜 · 循声低头",
+    "alt": "循声低头",
+    "source_url": "CazzMotionComic/production/films/half-orange/media/edits/chapter-6a6c23495542/film.mp4#frame=1188",
+    "verified_at": "2026-12-13",
+    "rights": "本地影片导出帧，24 fps，帧号从零开始。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "df538900a22e09b68c76f2b78ca8926659a59f878d54364ad9cefee475d529d7"
+  },
+  {
+    "id": "yc-studio-frame-1238-webp-20261213",
+    "path": "/assets/images/showcase/studio/frame-1238.webp",
+    "kind": "film-still",
+    "title": "第 36 镜 · 手摸石窝",
+    "alt": "手摸石窝",
+    "source_url": "CazzMotionComic/production/films/half-orange/media/edits/chapter-6a6c23495542/film.mp4#frame=1238",
+    "verified_at": "2026-12-13",
+    "rights": "本地影片导出帧，24 fps，帧号从零开始。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "917321332282038b871c5b1ac76cda3d6f273eed4591740489091e5055e49bae"
+  },
+  {
+    "id": "yc-studio-frame-1267-webp-20261213",
+    "path": "/assets/images/showcase/studio/frame-1267.webp",
+    "kind": "film-still",
+    "title": "第 37 镜 · 脚尖试探",
+    "alt": "脚尖试探",
+    "source_url": "CazzMotionComic/production/films/half-orange/media/edits/chapter-6a6c23495542/film.mp4#frame=1267",
+    "verified_at": "2026-12-13",
+    "rights": "本地影片导出帧，24 fps，帧号从零开始。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "7e6588fc36be2ba803bc7dda39b7e7b94e1a7d57283ec0a0fde13027396a8380"
+  },
+  {
+    "id": "yc-studio-board-signal-webp-20261213",
+    "path": "/assets/images/showcase/studio/board-signal.webp",
+    "kind": "storyboard",
+    "title": "第 32 与 35 镜的首尾画格",
+    "alt": "老人俯视与沈知行低头",
+    "source_url": "CazzMotionComic/production/films/half-orange/boards/signal.json",
+    "verified_at": "2026-12-13",
+    "rights": "项目已有生成式分镜设计稿，原图 SHA-256 1a0f6fa53d4dee5d8422406d6848a42ca0c89f6cb36319e321c9b8dc932e88f1。",
+    "used_by": [
+      "showcase.html"
+    ],
+    "sha256": "d3243e1bf9e675e990a6a8f68991e47b9908843766f36629787ebd4ec4a9a776"
+  },
+  {
+    "id": "yc-labs-plans-json-20261213",
+    "path": "/assets/images/showcase/labs/plans.json",
+    "kind": "experiment-data",
+    "title": "CazzSegmentator · 执行计划",
+    "alt": "46 份合成资产规划用例",
+    "source_url": "CazzSegmentator/tests/fixtures/public_plan_expectations.json",
+    "verified_at": "2026-12-13",
+    "rights": "cfbe445 规划器逐项比对测试预期，未加载模型。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "cb686d03b9c6fcfc717cb27eeed7b7be5bba7bc34a04990570600902217f4180"
+  },
+  {
+    "id": "yc-labs-controller-json-20261213",
+    "path": "/assets/images/showcase/labs/controller.json",
+    "kind": "experiment-data",
+    "title": "CazzAi · 打断判定",
+    "alt": "四种输入条件的原始控制器输出",
+    "source_url": "CazzAi/cazz/pipeline/barge_in.py#BargeInController",
+    "verified_at": "2026-12-13",
+    "rights": "1357967 能量检测后备路径，固定种子噪声与静音。未使用任何人声。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "ca55ffc9f54e54f2a833817bce91b0a932be3c5ad3c03b7ce2b4b41329a8da9d"
+  },
+  {
+    "id": "yc-labs-passages-json-20261213",
+    "path": "/assets/images/showcase/labs/passages.json",
+    "kind": "experiment-data",
+    "title": "CazzKB · 本地索引",
+    "alt": "博客技术正文和检索词项分数",
+    "source_url": "CazzKB/backend/app/retrieval/bm25_index.py#BM25Index",
+    "verified_at": "2026-12-13",
+    "rights": "e2688ae 本站 7 篇文章，展示版中文双字切分与原项目 BM25 得分，见 _scripts/export-showcase-kb.py。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "3ca043c5e786c63215ba742f0fc356baa858ef037636c7b6acacae077f130479"
+  },
+  {
+    "id": "yc-voice-sessions-json-20261213",
+    "path": "/assets/images/showcase/voice/sessions.json",
+    "kind": "experiment-data",
+    "title": "CazzAi × CazzKB · 三轮问答",
+    "alt": "原始转写与校正、双路候选及对照检索、前三段、模型回复、时长及音频波形",
+    "source_url": "CazzAi/cazz/pipeline/streaming.py#StreamingChain",
+    "verified_at": "2026-12-13",
+    "rights": "预先采集的演示记录。SenseVoice 识别，CazzKB 混合检索本站博客，Qwen3 8B 生成短答。原始转写对照组单独检索，未重新生成回答。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "5eb0a29db9589d6f73ae5ecb1a1d3717072e7bf0861d1bff5c79b200266ea090"
+  },
+  {
+    "id": "yc-voice-spectra-json-20261213",
+    "path": "/assets/images/showcase/voice/spectra.json",
+    "kind": "experiment-data",
+    "title": "问答录音的时频谱",
+    "alt": "六条问答音轨的分频带相对能量",
+    "source_url": "_scripts/export-showcase-spectra.py",
+    "verified_at": "2026-12-13",
+    "rights": "由对应静态 WAV 计算。32 ms Hann 窗、0 至 8 kHz，逐条归一化为 −70 至 0 dB。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "a453f6c40a932ecc3e1b4ee31a07e1a9c6a687173f02f869e84687edbf5a3d57"
+  },
+  {
+    "id": "yc-voice-ask-hybrid-wav-20261213",
+    "path": "/assets/images/showcase/voice/ask-hybrid.wav",
+    "kind": "audio",
+    "title": "混合检索 · 提问",
+    "alt": "混合检索问答的提问音轨",
+    "source_url": "Qwen3-TTS-12Hz-1.7B-CustomVoice#Vivian",
+    "verified_at": "2026-12-13",
+    "rights": "本地合成，预置音色。16 kHz 单声道。未使用个人录音。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "11a8ee1f6451930b9300c793dcc8a2384e8983962b73c0c0e3c183f1d455d0d0"
+  },
+  {
+    "id": "yc-voice-reply-hybrid-wav-20261213",
+    "path": "/assets/images/showcase/voice/reply-hybrid.wav",
+    "kind": "audio",
+    "title": "混合检索 · 回答",
+    "alt": "混合检索问答的回答音轨",
+    "source_url": "Qwen3-TTS-12Hz-1.7B-CustomVoice#Uncle_Fu",
+    "verified_at": "2026-12-13",
+    "rights": "本地合成，预置音色。24 kHz 单声道。未使用个人录音。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "9726fabb5c0b10541660df6a08304ed8bcc53da217668ad0eae88136b3c06433"
+  },
+  {
+    "id": "yc-voice-ask-lung-wav-20261213",
+    "path": "/assets/images/showcase/voice/ask-lung.wav",
+    "kind": "audio",
+    "title": "肺区裁剪 · 提问",
+    "alt": "肺区裁剪问答的提问音轨",
+    "source_url": "Qwen3-TTS-12Hz-1.7B-CustomVoice#Vivian",
+    "verified_at": "2026-12-13",
+    "rights": "本地合成，预置音色。16 kHz 单声道。未使用个人录音。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "82c07fbe5b52c0773a6947a4bde1084ea566342f03d447592493d1b483063229"
+  },
+  {
+    "id": "yc-voice-reply-lung-wav-20261213",
+    "path": "/assets/images/showcase/voice/reply-lung.wav",
+    "kind": "audio",
+    "title": "肺区裁剪 · 回答",
+    "alt": "肺区裁剪问答的回答音轨",
+    "source_url": "Qwen3-TTS-12Hz-1.7B-CustomVoice#Uncle_Fu",
+    "verified_at": "2026-12-13",
+    "rights": "本地合成，预置音色。24 kHz 单声道。未使用个人录音。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "712407f2c40519baf33d444be9fa298c8c89ca41205a433e3c7f230ff5044d75"
+  },
+  {
+    "id": "yc-voice-ask-interrupt-wav-20261213",
+    "path": "/assets/images/showcase/voice/ask-interrupt.wav",
+    "kind": "audio",
+    "title": "语音打断 · 提问",
+    "alt": "语音打断问答的提问音轨",
+    "source_url": "Qwen3-TTS-12Hz-1.7B-CustomVoice#Vivian",
+    "verified_at": "2026-12-13",
+    "rights": "本地合成，预置音色。16 kHz 单声道。未使用个人录音。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "4fe33ebd6e957b9c50bbdb6280f8fe2f3d276877a3c8e0d788c8de8368e027fb"
+  },
+  {
+    "id": "yc-voice-reply-interrupt-wav-20261213",
+    "path": "/assets/images/showcase/voice/reply-interrupt.wav",
+    "kind": "audio",
+    "title": "语音打断 · 回答",
+    "alt": "语音打断问答的回答音轨",
+    "source_url": "Qwen3-TTS-12Hz-1.7B-CustomVoice#Uncle_Fu",
+    "verified_at": "2026-12-13",
+    "rights": "本地合成，预置音色。24 kHz 单声道。未使用个人录音。",
+    "used_by": [
+      "assets/js/showcase.js"
+    ],
+    "sha256": "286fad51e52569895bd0b2328fbf9303ce544a2c82aaf64d35797267c642fd0f"
+  }
+]

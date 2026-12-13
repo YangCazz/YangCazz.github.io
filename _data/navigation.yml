@@ -9,13 +9,8 @@ default:
   icon: article
   url: /blog
 
-- id: resume
-  name: 简历
-  icon: person
-  url: /resume
-
 - id: showcase
-  name: 展示
+  name: 项目
   icon: showcase
   url: /showcase
 
@@ -84,13 +79,19 @@ showcase_navigation:
   name: 项目总览
   icon: showcase
 - id: selected-work
-  name: 精选作品
-  icon: code
+  name: 医学影像
+  icon: medical-image
+- id: ai-projects
+  name: AI 应用
+  icon: cpu
 - id: research-notes
-  name: 研究笔记
-  icon: research
+  name: 智能硬件
+  icon: broadcast
+- id: film
+  name: 动画制作
+  icon: play
 - id: working-notes
-  name: 工作方法
+  name: 更多项目
   icon: layers
 
 apps_navigation:

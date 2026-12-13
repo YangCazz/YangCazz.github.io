@@ -28,7 +28,7 @@
 - Mamba 状态空间模型深度解析
 - DICOM/PACS 医疗信息化全面指南
 - 拓扑结构学习与血管分割
-- WiseSurgery 手术智能识别系统
+- CazzSurgery 手术智能识别系统
 - CazzSegmentator 医学图像分割框架
 - CazzAI 流式语音助手架构
 

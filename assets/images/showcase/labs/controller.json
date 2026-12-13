@@ -1,0 +1,400 @@
+{
+  "repository": "CazzAi",
+  "commit": "1357967",
+  "sha256": {
+    "cazz/audio/vad.py": "d7edd63b14d4c7150e27cf9c0ab1363ce7197d8f13d9dc0dc054bc0e560de01a",
+    "cazz/pipeline/barge_in.py": "1d921d529ddf80a1905607307d51ddf2c046f96fd1be69a75c9a1844a81577fc",
+    "cazz/pipeline/turn_manager.py": "f0198798e9e90015b265dabbcb2cfa31dc72364fb216c5e7177fac2f0bc97ace",
+    "cazz/tts/sentence_splitter.py": "7f13ae49a353357311dd0fe938ffd6f9dfdc21e7f8cc3a8b6941470a8aa53d22"
+  },
+  "kind": "Offline component regression only; generated Gaussian noise/silence per tests/test_vad.py, no voice, ASR, TTS, LLM or hardware.",
+  "inputLegend": {
+    "H": "seeded Gaussian noise (std 0.5)",
+    "_": "digital silence"
+  },
+  "sampleRate": 16000,
+  "samplesPerBlock": 1024,
+  "thresholdMs": 300,
+  "resetAfterMs": 500,
+  "traces": {
+    "short": {
+      "input": "HHHH________",
+      "events": [
+        {
+          "endMs": 64,
+          "rms": 0.48926,
+          "score": 1.0,
+          "activeSamples": 1024,
+          "cumulativeMs": 64,
+          "cancel": false
+        },
+        {
+          "endMs": 128,
+          "rms": 0.50147,
+          "score": 1.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 192,
+          "rms": 0.49153,
+          "score": 1.0,
+          "activeSamples": 3072,
+          "cumulativeMs": 192,
+          "cancel": false
+        },
+        {
+          "endMs": 256,
+          "rms": 0.51161,
+          "score": 1.0,
+          "activeSamples": 4096,
+          "cumulativeMs": 256,
+          "cancel": false
+        },
+        {
+          "endMs": 320,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 4096,
+          "cumulativeMs": 256,
+          "cancel": false
+        },
+        {
+          "endMs": 384,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 4096,
+          "cumulativeMs": 256,
+          "cancel": false
+        },
+        {
+          "endMs": 448,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 4096,
+          "cumulativeMs": 256,
+          "cancel": false
+        },
+        {
+          "endMs": 512,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 4096,
+          "cumulativeMs": 256,
+          "cancel": false
+        },
+        {
+          "endMs": 576,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 4096,
+          "cumulativeMs": 256,
+          "cancel": false
+        },
+        {
+          "endMs": 640,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 4096,
+          "cumulativeMs": 256,
+          "cancel": false
+        },
+        {
+          "endMs": 704,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 4096,
+          "cumulativeMs": 256,
+          "cancel": false
+        },
+        {
+          "endMs": 768,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 0,
+          "cumulativeMs": 0,
+          "cancel": false
+        }
+      ],
+      "requestMs": null
+    },
+    "sustained": {
+      "input": "HHHHH",
+      "events": [
+        {
+          "endMs": 64,
+          "rms": 0.48926,
+          "score": 1.0,
+          "activeSamples": 1024,
+          "cumulativeMs": 64,
+          "cancel": false
+        },
+        {
+          "endMs": 128,
+          "rms": 0.50147,
+          "score": 1.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 192,
+          "rms": 0.49153,
+          "score": 1.0,
+          "activeSamples": 3072,
+          "cumulativeMs": 192,
+          "cancel": false
+        },
+        {
+          "endMs": 256,
+          "rms": 0.51161,
+          "score": 1.0,
+          "activeSamples": 4096,
+          "cumulativeMs": 256,
+          "cancel": false
+        },
+        {
+          "endMs": 320,
+          "rms": 0.49707,
+          "score": 1.0,
+          "activeSamples": 5120,
+          "cumulativeMs": 320,
+          "cancel": true
+        }
+      ],
+      "requestMs": 320
+    },
+    "pause448": {
+      "input": "HH_______HHH",
+      "events": [
+        {
+          "endMs": 64,
+          "rms": 0.48926,
+          "score": 1.0,
+          "activeSamples": 1024,
+          "cumulativeMs": 64,
+          "cancel": false
+        },
+        {
+          "endMs": 128,
+          "rms": 0.50147,
+          "score": 1.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 192,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 256,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 320,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 384,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 448,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 512,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 576,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 640,
+          "rms": 0.49153,
+          "score": 1.0,
+          "activeSamples": 3072,
+          "cumulativeMs": 192,
+          "cancel": false
+        },
+        {
+          "endMs": 704,
+          "rms": 0.51161,
+          "score": 1.0,
+          "activeSamples": 4096,
+          "cumulativeMs": 256,
+          "cancel": false
+        },
+        {
+          "endMs": 768,
+          "rms": 0.49707,
+          "score": 1.0,
+          "activeSamples": 5120,
+          "cumulativeMs": 320,
+          "cancel": true
+        }
+      ],
+      "requestMs": 768
+    },
+    "pause512": {
+      "input": "HH________HHH",
+      "events": [
+        {
+          "endMs": 64,
+          "rms": 0.48926,
+          "score": 1.0,
+          "activeSamples": 1024,
+          "cumulativeMs": 64,
+          "cancel": false
+        },
+        {
+          "endMs": 128,
+          "rms": 0.50147,
+          "score": 1.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 192,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 256,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 320,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 384,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 448,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 512,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 576,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 640,
+          "rms": 0.0,
+          "score": 0.0,
+          "activeSamples": 0,
+          "cumulativeMs": 0,
+          "cancel": false
+        },
+        {
+          "endMs": 704,
+          "rms": 0.49153,
+          "score": 1.0,
+          "activeSamples": 1024,
+          "cumulativeMs": 64,
+          "cancel": false
+        },
+        {
+          "endMs": 768,
+          "rms": 0.51161,
+          "score": 1.0,
+          "activeSamples": 2048,
+          "cumulativeMs": 128,
+          "cancel": false
+        },
+        {
+          "endMs": 832,
+          "rms": 0.49707,
+          "score": 1.0,
+          "activeSamples": 3072,
+          "cumulativeMs": 192,
+          "cancel": false
+        }
+      ],
+      "requestMs": null
+    }
+  },
+  "turnTransitions": [
+    "IDLE",
+    "WAKING",
+    "LISTENING",
+    "UNDERSTANDING",
+    "THINKING",
+    "SPEAKING",
+    "INTERRUPTED",
+    "LISTENING"
+  ],
+  "sentenceFromBlog": {
+    "input": "好的，我来帮你查询今天的天气。",
+    "emit": [
+      {
+        "character": 15,
+        "text": "好的，我来帮你查询今天的天气。"
+      }
+    ]
+  }
+}

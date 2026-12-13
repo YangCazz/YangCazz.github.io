@@ -40,7 +40,7 @@
     {% endif %}
 
     <div class="gh-card-link">
-        <span class="gh-link-text">查看仓库</span>
+        <span class="gh-link-text">{{ include.repo.link_text | default: "查看仓库" }}</span>
         {% include icon.html name="external-link" size=14 %}
     </div>
 </a>

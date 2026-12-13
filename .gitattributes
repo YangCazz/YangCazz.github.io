@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep checksummed visual assets byte-identical across operating systems.
+assets/**/*.svg text eol=lf
+assets/images/showcase/**/*.json text eol=lf
+assets/images/showcase/**/*.vtt text eol=lf

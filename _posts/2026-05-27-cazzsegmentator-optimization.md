@@ -1,6 +1,6 @@
 ---
 layout: post
-title: WiseSegmentator 工程优化：消除僵尸代码、静默错误与副作用
+title: CazzSegmentator 工程优化：消除僵尸代码、静默错误与副作用
 date: 2026-05-27 23:00:00.000000000 +08:00
 categories:
 - AI
@@ -12,18 +12,20 @@ tags:
 - Python
 - 代码重构
 - CI
-excerpt: 从 P0 僵尸抽象和静默吞错，到 P3 CI 烟雾测试——记录 WiseSegmentator 四轮工程优化中踩过的坑、做出的取舍，以及研究代码走向生产级必须解决的六类问题。
+excerpt: 从 P0 僵尸抽象和静默吞错，到 P3 CI 烟雾测试——记录 CazzSegmentator 四轮工程优化中踩过的坑、做出的取舍，以及研究代码走向生产级必须解决的六类问题。
 image: "/assets/images/covers/ai-dev-tools.jpg"
 ---
 
 
 ## 引言
 
-[上一篇]({% post_url 2026-05-26-cazzsegmentator-design %})我写了 WiseSegmentator 的架构设计——两级目标体系、ROI 裁剪推理、Predictor 生命周期管理。那些是"看得见"的设计。
+[上一篇]({% post_url 2026-05-26-cazzsegmentator-design %})我写了 CazzSegmentator 的架构设计——两级目标体系、ROI 裁剪推理、Predictor 生命周期管理。那些是"看得见"的设计。
 
 这篇文章写的是"看不见"的东西：**一个研究项目型的代码仓库，在架构定型之后、真正达到可维护状态之前，还需要经过哪些打磨。**
 
 我把问题按严重程度分为 P0→P3 四个等级，逐轮修复。回头看，每轮修的都是不同层级的问题——从"代码能不能跑对"到"别人能不能参与贡献"。
+
+> 文中的包名、类名和命令统一使用 CazzSegmentator 的示例命名，实际调用以对应版本的入口配置为准。
 
 ---
 
@@ -44,7 +46,7 @@ image: "/assets/images/covers/ai-dev-tools.jpg"
 
 ### ModelManager：一个从未被实现的抽象
 
-打开 `wisesegmentator/models/manager.py`，你能看到一个叫 `ModelManager` 的类，提供了 `load_model()`、`download_model()`、`clear_cache()` 等看起来"很正式"的接口：
+打开 `cazzsegmentator/models/manager.py`，你能看到一个叫 `ModelManager` 的类，提供了 `load_model()`、`download_model()`、`clear_cache()` 等看起来"很正式"的接口：
 
 ```python
 class ModelManager:
@@ -56,7 +58,7 @@ class ModelManager:
         raise NotImplementedError  # 从第一天就不存在
 ```
 
-它承诺了模型加载、下载、缓存管理——但实际上 `_load_model_impl()` 永远抛出 `NotImplementedError`。真正的模型加载在 `executor/model_executor.py` 里通过 `WiseNNUNetPredictor` 完成，走的完全是另一条路。
+它承诺了模型加载、下载、缓存管理——但实际上 `_load_model_impl()` 永远抛出 `NotImplementedError`。真正的模型加载在 `executor/model_executor.py` 里通过 `CazzNNUNetPredictor` 完成，走的完全是另一条路。
 
 **这是一种典型的"研究代码遗留"**：项目初期按想象中的架构搭建骨架，但实际执行路径绕过了它。类留在那里，给后来的维护者一个假象——"这里有一个模型管理器，你可以通过它扩展"。
 
@@ -64,7 +66,7 @@ class ModelManager:
 
 在清理研究代码时有一条铁律：**僵尸代码不是技术债务——它是谎言。** 技术债务是有价值但需要改进的代码；谎言是从未履行过承诺的代码。对前者要重构，对后者要删除。
 
-连带被清理的还有 `predict_from_nifti()` 和 `predict_from_array()`——这两个方法在 `WiseNNUNetPredictor` 中被定义但从未被调用，唯一被使用的是 `predict_from_file()`。以及 `spatial_restore.py` 中 ~265 行的废弃函数 `restore_to_original_space` 和相关辅助函数，在重构后只保留了 `get_image_metadata`。
+连带被清理的还有 `predict_from_nifti()` 和 `predict_from_array()`——这两个方法在 `CazzNNUNetPredictor` 中被定义但从未被调用，唯一被使用的是 `predict_from_file()`。以及 `spatial_restore.py` 中 ~265 行的废弃函数 `restore_to_original_space` 和相关辅助函数，在重构后只保留了 `get_image_metadata`。
 
 ### Monkey-patch 失败静默吞掉
 
@@ -117,8 +119,8 @@ _setup_nnunet_env()  # 模块导入即执行
 
 这段代码的动机是好的——抑制 nnunetv2 启动时检查环境变量的警告。但它有两个问题：
 
-1. **覆盖用户配置**：如果用户已经设置了 `nnUNet_results` 指向自己的模型目录，导入 WiseSegmentator 后会悄无声息地被覆盖。
-2. **时机错误**：调用发生在 `WiseNNUNetPredictor.__init__` 里，但 nnunetv2 在导入时就检查环境变量——太晚了，警告已经打出来了。
+1. **覆盖用户配置**：如果用户已经设置了 `nnUNet_results` 指向自己的模型目录，导入 CazzSegmentator 后会悄无声息地被覆盖。
+2. **时机错误**：调用发生在 `CazzNNUNetPredictor.__init__` 里，但 nnunetv2 在导入时就检查环境变量——太晚了，警告已经打出来了。
 
 **修复**：
 
@@ -163,7 +165,7 @@ tqdm 兼容使用标准的 `tqdm.write()` 模式：自定义 handler 在写消�
 
 ### 指纹缓存：为什么重复运行要重新推理？
 
-这是实际使用中暴露的痛点。一个场景：用户跑了 `wiseseg -p all`，发现肝脏分段不太对，想调一下后处理参数。但重新运行时，所有 9 个模型又要全部推理一遍——4 分多钟的等待，只为了改一个后处理阈值。
+这是实际使用中暴露的痛点。一个场景：用户跑了 `cazzseg -p all`，发现肝脏分段不太对，想调一下后处理参数。但重新运行时，所有 9 个模型又要全部推理一遍——4 分多钟的等待，只为了改一个后处理阈值。
 
 指纹缓存的思路很简单：
 
@@ -214,7 +216,7 @@ tqdm 兼容使用标准的 `tqdm.write()` 模式：自定义 handler 在写消�
 @pytest.fixture
 def mock_predictor():
     """mock nnUNetPredictor，返回合成数据而非真实推理"""
-    with patch("wisesegmentator.models.nnunet_predictor.nnUNetPredictor") as mock:
+    with patch("cazzsegmentator.models.nnunet_predictor.nnUNetPredictor") as mock:
         mock.return_value.predict_from_files.return_value = [
             create_dummy_nifti((2, 2, 2))  # 合成 3D 分割结果
         ]
@@ -265,16 +267,16 @@ P0（正确性）→ P1（可观测性）→ P2（功能）→ P3（自动化）
 
 研究和工程之间的鸿沟，不在于代码多不多、架构好不好，而在于——**当一段代码在你不看着它的时候，它能不能不出错地跑完。**
 
-WiseSegmentator 还有大量值得做的事：ONNX 转换提速、Group 2 按 ROI 体积动态并行、自动模型权重下载。但经过这四轮清理后，它从一个"作者的机器上能跑"的项目变成了一个"可以交给别人用"的工具。
+CazzSegmentator 还有大量值得做的事：ONNX 转换提速、Group 2 按 ROI 体积动态并行、自动模型权重下载。但经过这四轮清理后，它从一个"作者的机器上能跑"的项目变成了一个"可以交给别人用"的工具。
 
-代码仓库：<https://github.com/YangCazz/CazzSegmentator>
+[查看 CazzSegmentator 的多模型执行计划]({{ '/showcase/' | relative_url }}#cazzsegmentator)
 
 ---
 
 ## 参考文献
 
 <ol class="references">
-<li><em>WiseSegmentator 设计文档.</em> 统一多模型调度的 CT 多器官分割框架架构设计.<br><a href="https://github.com/YangCazz/CazzSegmentator/blob/main/docs/架构设计.md">https://github.com/YangCazz/CazzSegmentator</a></li>
+<li><a href="{% post_url 2026-05-26-cazzsegmentator-design %}">CazzSegmentator 设计：统一多模型调度的 CT 多器官分割框架</a></li>
 <li><em>nnUNetv2.</em> Isensee F, et al. Self-configuring Method for Semantic Segmentation.<br><a href="https://github.com/MIC-DKFZ/nnUNet">https://github.com/MIC-DKFZ/nnUNet</a></li>
 <li><em>TotalSegmentator.</em> Wasserthal J, et al. Robust Semantic Segmentation of 104 Anatomical Structures in CT Images.<br><a href="https://github.com/wasserth/TotalSegmentator">https://github.com/wasserth/TotalSegmentator</a></li>
 </ol>

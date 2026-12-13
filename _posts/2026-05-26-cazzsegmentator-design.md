@@ -1,6 +1,6 @@
 ---
 layout: post
-title: WiseSegmentator 设计：统一多模型调度的 CT 多器官分割框架
+title: CazzSegmentator 设计：统一多模型调度的 CT 多器官分割框架
 date: 2026-05-26 23:30:00.000000000 +08:00
 categories:
 - AI
@@ -24,7 +24,7 @@ image: "/assets/images/covers/ai-dev-tools.jpg"
 
 开源的 TotalSegmentator <cite>[1]</cite> 能分割 104 类结构，CADS <cite>[2]</cite> 覆盖 18 个腹部器官，加上针对特定结构的自训练 nnUNet <cite>[3]</cite> 模型——每个模型各有所长，但它们是独立训练的，输出格式、标签体系、空间分辨率各不相同。如何将它们整合为一次调用、一套输出的统一工具？
 
-WiseSegmentator 是我的答案。它不训练新模型，而是在已有模型之上构建一套调度、裁剪、后处理与分发管线。
+CazzSegmentator 是我的答案。它不训练新模型，而是在已有模型之上构建一套调度、裁剪、后处理与分发管线。
 
 ---
 
@@ -309,7 +309,7 @@ Group 2 推理: [custom_lung ][custom_kidney][...]
 
 医学图像分割的工程化不是在模型精度上"卷 SOTA"，而是解决多模型协同中的调度、显存和规范化输出问题。两级目标体系提供了精确到单个结构的控制粒度，ROI 裁剪让 12GB 显卡也能跑完 9 个模型的联合推理，结构特定后处理保证了解剖学合理性。
 
-WiseSegmentator 代码仓库已开源：<https://github.com/YangCazz/CazzSegmentator>。
+[查看 CazzSegmentator 的多模型执行计划]({{ '/showcase/' | relative_url }}#cazzsegmentator)
 
 ---
 

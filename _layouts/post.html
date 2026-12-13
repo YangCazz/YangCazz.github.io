@@ -62,10 +62,10 @@ layout: default
             <a href="{{ '/blog' | relative_url }}" class="btn btn-outline">{% include icon.html name="arrow-left" size=16 %} 返回博客列表</a>
         </div>
 
-        <!-- GitHub 开源项目 -->
+        <!-- 相关项目 -->
         {% if site.data.github_projects.repos %}
         <section class="post-github-projects">
-            <h3 class="post-section-title">{% include brand-icon.html name="github" size=20 %} 相关开源项目</h3>
+            <h3 class="post-section-title">{% include brand-icon.html name="github" size=20 %} 相关项目</h3>
             <div class="github-projects-grid">
                 {% for repo in site.data.github_projects.repos %}
                     {% include github-project-card.html repo=repo %}

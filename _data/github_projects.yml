@@ -17,9 +17,9 @@ repos:
     description: "本地优先的 AI 语音助手 — 流式管道、打断检测、三层记忆、混合 RAG 检索"
     language: "Python"
     language_color: "#3572A5"
-    stars: 0
     topics: ["Voice Assistant", "ASR", "TTS", "RAG", "Streaming", "asyncio", "FastAPI"]
-    url: "https://github.com/YangCazz/CazzAi"
+    url: "/showcase/#cazzai"
+    link_text: "查看演示"
     featured: true
 
   - name: "CazzSegmentator"
@@ -27,9 +27,9 @@ repos:
     description: "腹部/胸部 CT 多器官自动分割框架 — 统一调度 CADS/TotalSegmentator/nnUNet，ROI 裁剪推理，两级目标体系"
     language: "Python"
     language_color: "#3572A5"
-    stars: 0
     topics: ["Medical Imaging", "CT", "Segmentation", "nnUNet", "Deep Learning", "Image Processing"]
-    url: "https://github.com/YangCazz/CazzSegmentator"
+    url: "/showcase/#cazzsegmentator"
+    link_text: "查看演示"
     featured: true
 
   - name: "YangCazz.github.io"

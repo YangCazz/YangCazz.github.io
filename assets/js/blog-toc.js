@@ -12,7 +12,6 @@ export function initBlogToc() {
     // ---- 自动编号 ----
     let h2num = 0;
     let h3num = 0;
-    const counters = new Map(); // heading element → "X" or "X.Y"
 
     headings.forEach((heading) => {
         const tag = heading.tagName.toLowerCase();
@@ -27,7 +26,6 @@ export function initBlogToc() {
         }
 
         if (prefix) {
-            counters.set(heading, prefix);
             // 只在还没有添加过编号时插入
             if (!heading.querySelector('.heading-num')) {
                 const span = document.createElement('span');
@@ -39,11 +37,13 @@ export function initBlogToc() {
     });
 
     // ---- 构建目录 ----
+    const headingIndexes = new Map();
     let tocHtml = '';
     headings.forEach((heading, index) => {
         const level = parseInt(heading.tagName.charAt(1));
-        const id = 'heading-' + index;
-        heading.id = id;
+        // Keep the Jekyll anchors used by citations and links from the project page.
+        if (!heading.id) heading.id = 'heading-' + index;
+        headingIndexes.set(heading, index);
 
         // 取得已编号的文本
         const numSpan = heading.querySelector('.heading-num');
@@ -54,10 +54,20 @@ export function initBlogToc() {
             .trim();
         const displayText = numSpan ? numSpan.textContent + bodyText : bodyText;
 
-        tocHtml += '<a href="#' + id + '" class="toc-item ' + tagName(level) + '" data-level="' + level + '">' + escapeHtml(displayText) + '</a>';
+        tocHtml += '<a href="#' + escapeHtml(heading.id) + '" class="toc-item ' + tagName(level) + '" data-level="' + level + '">' + escapeHtml(displayText) + '</a>';
     });
 
     tocContainer.innerHTML = tocHtml;
+
+    // The previous table of contents used positional fragments, e.g. #heading-2.
+    function followNumberedLink() {
+        const match = /^#heading-(\d+)$/.exec(location.hash);
+        if (match && !document.getElementById(match[0].slice(1))) {
+            headings[Number(match[1])]?.scrollIntoView({ block: 'start' });
+        }
+    }
+    followNumberedLink();
+    window.addEventListener('hashchange', followNumberedLink);
 
     // ---- 移动端浮动目录 ----
     const mobileTocContainer = document.getElementById('mobileToc');
@@ -112,7 +122,7 @@ export function initBlogToc() {
             if (entry.isIntersecting) {
                 // 桌面端目录
                 tocItems.forEach(item => item.classList.remove('active'));
-                const desktopItem = tocContainer.querySelector('a[href="#' + entry.target.id + '"]');
+                const desktopItem = tocItems[headingIndexes.get(entry.target)];
                 if (desktopItem) {
                     desktopItem.classList.add('active');
                     scrollToActiveItem(desktopItem, tocContainer);
@@ -120,7 +130,7 @@ export function initBlogToc() {
                 // 移动端目录
                 if (mobileTocContainer) {
                     mobileTocItems.forEach(item => item.classList.remove('active'));
-                    const mobileItem = mobileTocContainer.querySelector('a[href="#' + entry.target.id + '"]');
+                    const mobileItem = mobileTocItems[headingIndexes.get(entry.target)];
                     if (mobileItem) {
                         mobileItem.classList.add('active');
                         scrollToActiveItem(mobileItem, mobileTocContainer);

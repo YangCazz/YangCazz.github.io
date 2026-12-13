@@ -1,6 +1,6 @@
 ---
 layout: post
-title: WiseSurgery v3：从单体应用到 Plugin+Pipeline 架构的全面重构
+title: CazzSurgery v3：从单体应用到 Plugin+Pipeline 架构的全面重构
 date: 2026-05-27 23:30:00.000000000 +08:00
 categories:
 - AI
@@ -13,7 +13,7 @@ tags:
 - 代码重构
 - 架构设计
 - 计算机视觉
-excerpt: 记录 WiseSurgery v3.0.0 的架构重构过程——从 GUI 与业务逻辑混杂的单体应用，到基于 Plugin + Pipeline +
+excerpt: 记录 CazzSurgery v3.0.0 的架构重构过程——从 GUI 与业务逻辑混杂的单体应用，到基于 Plugin + Pipeline +
   Controller 三层解耦的可维护系统。涵盖检测插件抽象、配置驱动注册表、可编排流水线、以及线程安全的视频源设计。
 image: "/assets/images/covers/ai-dev-tools.jpg"
 ---
@@ -21,7 +21,7 @@ image: "/assets/images/covers/ai-dev-tools.jpg"
 
 ## 引言
 
-WiseSurgery 是一个内窥镜手术智能识别系统，支持出血点、手术器械、异物和烟雾四种术中实时检测。它最初作为快速原型开发——PyQt6 界面直接调用 YOLO 模型，几百行代码堆在一个文件里，功能跑通就算完成。
+CazzSurgery 是一个内窥镜手术智能识别系统，支持出血点、手术器械、异物和烟雾四种术中实时检测。它最初作为快速原型开发——PyQt6 界面直接调用 YOLO 模型，几百行代码堆在一个文件里，功能跑通就算完成。
 
 但当需要同时管理四个检测模型、支持运行时动态启停、处理视频文件/摄像头双输入源时，原始架构的裂缝迅速扩大：模型加载代码散落在 UI 回调里，视频读取和推理挤在同一线程，添加新检测类型需要改动七八处代码。
 
@@ -305,7 +305,7 @@ class VideoSource(ABC):
 
 ## 告警系统
 
-手术监控系统的告警延迟直接影响临床价值。WiseSurgery 的告警通过 `AppController._check_alerts()` 在推理循环中判定：
+手术监控系统的告警延迟直接影响临床价值。CazzSurgery 的告警通过 `AppController._check_alerts()` 在推理循环中判定：
 
 ```python
 def _check_alerts(self, results: dict[str, DetectionResult]):
@@ -340,7 +340,7 @@ graph LR
     style E fill:#1a2a1a,stroke:#48bb78,color:#e8edf5
 ```
 
-WiseSurgery 的 `scripts/record_segments.py` 在推理时同时录制两样东西：原始视频帧的时间戳，和每帧的检测结果（序列化为 JSON）。
+CazzSurgery 的 `scripts/record_segments.py` 在推理时同时录制两样东西：原始视频帧的时间戳，和每帧的检测结果（序列化为 JSON）。
 
 `scripts/replay_recorded.py` 和 MainWindow 内置的重播模式加载这份记录，逐帧回放标注好的画面。重播不调用任何模型——它只是把序列化好的 `DetectionResult` 重新渲染到视频帧上。
 
@@ -360,7 +360,7 @@ Plugin 抽象值不值得？如果只有一个检测模型，过度设计。但�
 
 ### Qt Signals 是 GUI 解耦的正确方式
 
-PyQt 项目最常见的反模式是"信号槽连接到一个 lambda，lambda 里做了五件事"。WiseSurgery 坚持一个原则<sup><a href="#参考文献">[2]</a></sup>：**Signal Handler 只做视图更新**——接收数据、刷新 widget、完事。所有业务逻辑都在 Controller 或 Engine 层的线程里完成，结果通过信号单向流向 GUI。GUI 永远不需要等待 Engine。
+PyQt 项目最常见的反模式是"信号槽连接到一个 lambda，lambda 里做了五件事"。CazzSurgery 坚持一个原则<sup><a href="#参考文献">[2]</a></sup>：**Signal Handler 只做视图更新**——接收数据、刷新 widget、完事。所有业务逻辑都在 Controller 或 Engine 层的线程里完成，结果通过信号单向流向 GUI。GUI 永远不需要等待 Engine。
 
 ### 配置驱动 > 代码驱动
 
@@ -374,11 +374,11 @@ PyQt 项目最常见的反模式是"信号槽连接到一个 lambda，lambda 里
 
 ## 结语
 
-WiseSurgery v3.0.0 的代码量实际比 v2 少了约 30%，但功能完整度和可维护性远超旧版本。删除的代码里有很多是旧的耦合逻辑——那些在 GUI 和业务逻辑间勉强调和的胶水代码。
+CazzSurgery v3.0.0 的代码量实际比 v2 少了约 30%，但功能完整度和可维护性远超旧版本。删除的代码里有很多是旧的耦合逻辑——那些在 GUI 和业务逻辑间勉强调和的胶水代码。
 
 重构后的 Engine 层完全独立于 PyQt，这让后续做命令行工具、批量处理、自动化测试都变得简单。Plugin 体系建立后，添加新的检测类型从"改七八处"变成了"写一个类 + 改一行配置"。
 
-代码仓库：<https://github.com/YangCazz/WiseSurgery>
+[查看 CazzSurgery 手术录像复盘演示]({{ '/showcase/' | relative_url }}#surgery)
 
 ---
 

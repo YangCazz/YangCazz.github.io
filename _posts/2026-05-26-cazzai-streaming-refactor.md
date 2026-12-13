@@ -427,7 +427,7 @@ cazz/
 
 TurnManager 定义了"什么时候发生什么"，流式管道定义了"数据怎么流动"，BargeInController 定义了"如何优雅退出当前操作"。三者缺一不可。
 
-重构后的 CazzAi 代码仓库已开源：<https://github.com/YangCazz/CazzAi>。
+[体验 CazzAi 与 CazzKB 的语音问答回放]({{ '/showcase/' | relative_url }}#cazzai)
 
 ---
 
