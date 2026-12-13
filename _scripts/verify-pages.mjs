@@ -43,6 +43,54 @@ async function readState(page) {
     }));
 }
 
+async function checkHome(page, postPaths) {
+    await page.goto(BASE + '/', { waitUntil: 'load' });
+    const posts = await page.locator('.blog-card').evaluateAll(links => links.map(a => a.pathname));
+    assert.equal(new Set(posts).size, 6);
+    assert.ok(posts.every(path => postPaths.includes(path)), 'home must link to published articles');
+    assert.equal(Number(await page.locator('.blog-stats strong').first().innerText()), postPaths.length);
+
+    const slides = page.locator('.gallery-slide');
+    const current = page.locator('.gallery-slide:visible');
+    const targets = await slides.evaluateAll(links => links.map(a => a.hash));
+    assert.ok(targets.length > 1);
+    assert.equal(new Set(targets).size, targets.length);
+    const selected = () => current.evaluate(a => a.hash);
+    assert.equal(await selected(), targets[0]);
+    await page.getByRole('button', { name: '上一个项目' }).click();
+    assert.equal(await selected(), targets.at(-1));
+    await current.focus();
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await selected(), targets[0]);
+    assert.ok(await current.evaluate(a => a === document.activeElement), 'keep focus on the new project');
+    await page.getByRole('button', { name: '下一个项目' }).click();
+    assert.equal(await selected(), targets[1]);
+
+    const size = page.viewportSize();
+    try {
+        await page.setViewportSize({ width: 390, height: 844 });
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        const rows = await page.locator('.blog-stats li').evaluateAll(items => items.map(item => item.offsetTop));
+        assert.equal(new Set(rows).size, 1, 'keep all statistics on one line');
+        assert.ok(await page.locator('.blog-card h3').first().evaluate(h => h.getBoundingClientRect().bottom < innerHeight),
+            'the first article title should fit on the first mobile screen');
+
+        const film = page.locator('.gallery-slide[href$="#cazzmotioncomic"]');
+        for (let i = 0; i < targets.length && !await film.isVisible(); i++) {
+            await page.getByRole('button', { name: '下一个项目' }).click();
+        }
+        await film.click();
+        await page.waitForURL('**/showcase/#cazzmotioncomic');
+        await page.locator('.motion-lab').waitFor();
+        await page.waitForFunction(() => {
+            const top = document.getElementById('cazzmotioncomic').getBoundingClientRect().top;
+            return top >= document.querySelector('.top-nav').getBoundingClientRect().bottom && top < 120;
+        }, null, { timeout: 5000 });
+    } finally {
+        await page.setViewportSize(size);
+    }
+}
+
 async function checkInteractions(page) {
     await page.goto(BASE + '/blog/', { waitUntil: 'load' });
     await page.waitForSelector('#calendarDays .calendar-day');
@@ -448,6 +496,7 @@ export async function runChecks({ diagramsOnly = false } = {}) {
         if (!diagramsOnly) {
             errors = [];
             try {
+                await checkHome(page, paths);
                 await checkInteractions(page);
                 await checkApplicationDirectory(page);
                 await checkPixelKnit(page);

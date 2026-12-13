@@ -191,11 +191,11 @@ study.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeStudy();
 });
 
-// Earlier demos change height as their data arrives. Keep an incoming directory
+// Earlier demos change height as their data arrives. Keep an incoming deep
 // link aligned until the visitor starts navigating on their own.
 const [destination, fragment] = location.hash.split('?');
 const sample = new URLSearchParams(fragment).get('sample');
-let landing = ['#cazzai', '#cazzsegmentator', '#showcase-cazzkb'].includes(destination)
+let landing = ['#cazzai', '#cazzsegmentator', '#showcase-cazzkb', '#cazzpet', '#cazzmotioncomic'].includes(destination)
   ? page.querySelector(destination) : null;
 function initialOption(anchor, buttons, key, fallback) {
   const selected = destination === anchor ? [...buttons].find(button => button.dataset[key] === sample) : null;
@@ -215,6 +215,12 @@ if (landing) {
   }
 }
 
+function alignLandingAfter(node) {
+  if (landing && (landing.contains(node) || (node.compareDocumentPosition(landing) & Node.DOCUMENT_POSITION_FOLLOWING))) {
+    requestAnimationFrame(() => landing?.scrollIntoView({block:'start', behavior:'instant'}));
+  }
+}
+
 // Load each experiment independently as its article approaches the viewport.
 function exhibit(selector, file, render) {
   const node = page.querySelector(selector);
@@ -224,9 +230,7 @@ function exhibit(selector, file, render) {
       const data = Array.isArray(file) ? await Promise.all(file.map(read)) : await read('labs/'+file);
       render(node,data);
       node.hidden = false;
-      if (landing && (landing.contains(node) || (node.compareDocumentPosition(landing) & Node.DOCUMENT_POSITION_FOLLOWING))) {
-        requestAnimationFrame(() => landing?.scrollIntoView({block:'start', behavior:'instant'}));
-      }
+      alignLandingAfter(node);
     } catch {
       const retry = document.createElement('button');
       retry.type = 'button';
@@ -817,6 +821,7 @@ json(new URL('studio/walk.json',media)).then(samples => {
   options.forEach((button,i) => button.onclick = () => draw(i));
   draw(0);
   lab.hidden = false;
+  alignLandingAfter(lab);
 }).catch(() => { lab.hidden = true; });
 
 const video = page.querySelector('video');

@@ -1,197 +1,4 @@
-/* ========================================
-   首页样式
-   ======================================== */
-
-/* ---- 英雄区域 ---- */
-.hero-section {
-    @include glass-card;
-    padding: 3rem 2rem;
-    margin-bottom: 2rem;
-}
-
-.hero-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.hero-left,
-.hero-right {
-    text-align: center;
-}
-
-.hero-title {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    background: linear-gradient(45deg, var(--accent-color), #667eea);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.hero-subtitle {
-    font-size: 1.2rem;
-    color: var(--secondary-color);
-    margin-bottom: 2rem;
-}
-
-.hero-actions {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-}
-
-/* ---- 博客统计 ---- */
-.blog-stats {
-    padding: 0;
-}
-
-.stats-title {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    color: var(--primary-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-
-    .octicon {
-        color: var(--accent-color);
-    }
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
-    margin-bottom: 1.5rem;
-}
-
-.stats-grid .stat-item {
-    text-align: center;
-    padding: 1rem 0.5rem;
-    background: var(--tag-bg);
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-light);
-    transition: var(--transition);
-}
-
-.stats-grid .stat-item:hover {
-    background: rgba(66, 153, 225, 0.18);
-    transform: translateY(-2px);
-}
-
-.stats-grid .stat-number {
-    display: block;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--accent-color);
-    margin-bottom: 0.5rem;
-}
-
-.stats-grid .stat-label {
-    font-size: 0.9rem;
-    color: var(--secondary-color);
-    font-weight: 500;
-}
-
-/* ---- 博客卡片网格 ---- */
-.blog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
-    margin-bottom: 2rem;
-}
-
-.blog-card {
-    @include glass-card;
-    padding: 1.5rem;
-    @include hover-lift;
-}
-
-.blog-card-header h3 {
-    margin: 0 0 0.5rem 0;
-    font-size: 1.2rem;
-}
-
-.blog-card-header h3 a {
-    color: var(--primary-color);
-    text-decoration: none;
-
-    &:hover {
-        color: var(--accent-color);
-    }
-}
-
-.blog-date {
-    color: var(--secondary-color);
-    font-size: 0.9rem;
-}
-
-.blog-card-content {
-    margin: 1rem 0;
-    line-height: 1.6;
-}
-
-.blog-card-footer {
-    margin-top: 0.75rem;
-}
-
-.read-more {
-    color: var(--accent-color);
-    text-decoration: none;
-    font-weight: 500;
-
-    &:hover {
-        text-decoration: underline;
-    }
-}
-
-.blog-actions {
-    text-align: center;
-}
-
-/* ---- 技术/项目网格 ---- */
-.tech-grid,
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-}
-
-.tech-category,
-.project-card {
-    @include glass-card;
-    padding: 1.5rem;
-    @include hover-lift;
-}
-
-.tech-category h3,
-.project-card h3 {
-    margin: 0 0 1rem 0;
-    font-size: 1.1rem;
-    color: var(--primary-color);
-}
-
-.project-card p {
-    color: var(--secondary-color);
-    line-height: 1.7;
-    margin: 0 0 0.75rem 0;
-    font-size: 0.95rem;
-}
-
-.tech-tags,
-.project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
+// These legacy selectors are also used by the résumé and section headings on other pages.
 .tech-tag,
 .project-tag {
     @include tag-pill;
@@ -201,118 +8,407 @@
     }
 }
 
-.section-title {
-    font-size: 2rem;
-    font-weight: 600;
-    margin-bottom: 2rem;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    color: #e2e8f0;
+.section-title { text-align: center; }
 
-    .octicon {
-        color: var(--accent-color);
+.home-page {
+    --home-link: #1c63a5;
+    --home-rule: rgba(40, 90, 140, 0.15);
+
+    .top-nav [aria-current="page"] {
+        background: var(--tag-bg);
+        color: var(--home-link);
     }
-}
 
-.blog-section,
-.tech-section,
-.projects-section {
-    margin-bottom: 3rem;
-}
+    .sidebar-nav { --accent-color: var(--home-link); }
+    .tech-badge, .footer-motto { color: var(--home-link); }
 
-/* ---- 响应式 ---- */
-@media (max-width: 1024px) {
-    .hero-content {
-        gap: 2rem;
+    .page-content {
+        container: home / inline-size;
+        overflow: visible;
+    }
+
+    section {
+        scroll-margin-top: 84px;
+        margin-bottom: clamp(2rem, 4cqi, 3rem);
+    }
+
+    .section-title {
+        margin: 0 0 1.1rem;
+        color: #f5faff;
+        font-size: clamp(1.5rem, 3cqi, 2rem);
+        .octicon { color: #a4d9ff; }
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.55rem;
+        min-height: 46px;
+        padding: 0.6rem clamp(1rem, 2.1cqi, 1.6rem);
+    }
+
+    .page-content :is(a, button):focus-visible {
+        outline: 3px solid var(--home-link);
+        outline-offset: 3px;
+    }
+
+    // 欢迎区
+    .hero-section {
+        @include glass-card;
+        display: grid;
+        grid-template-columns: 48% 1fr;
+        padding: clamp(0.875rem, 1.65cqi, 1.25rem);
+    }
+
+    .hero-copy {
+        align-self: center;
+        padding: clamp(0.75rem, 2.5cqi, 2.25rem) 3.4cqi clamp(0.75rem, 2.5cqi, 2.25rem) 2.2cqi;
+
+        p {
+            margin: 1rem 0 1.5rem;
+            max-width: 25em;
+            color: var(--secondary-color);
+            font-size: clamp(1rem, 1.65cqi, 1.15rem);
+            line-height: 1.8;
+        }
+    }
+
+    .hero-copy p, .blog-card h3, .tech-category p {
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
     }
 
     .hero-title {
-        font-size: 2.4rem;
+        margin: 0;
+        font-size: clamp(1.5rem, 3.65cqi, 2.75rem);
+        line-height: 1.3;
+        text-wrap: balance;
+
+        span {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.1em;
+            color: var(--home-link);
+            background: linear-gradient(115deg, #2478d3, #605ad6);
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
     }
 
-    .blog-grid {
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    .hero-actions {
+        display: flex;
+        gap: clamp(0.65rem, 1.6cqi, 1rem);
+    }
+
+    .btn-primary {
+        background: #2476be;
+        &:hover { background: var(--home-link); }
+    }
+
+    .btn-secondary {
+        color: var(--home-link);
+        border: 1px solid #488bcc;
+        &:hover { background: var(--tag-bg); }
+    }
+
+    .blog-stats {
+        display: flex;
+        align-items: center;
+        list-style: none;
+        margin: clamp(1.25rem, 2.4cqi, 1.75rem) 0 0;
+        padding: 0;
+        font-size: 0.875rem;
+        color: var(--secondary-color);
+        font-variant-numeric: tabular-nums;
+
+        li { display: flex; align-items: baseline; gap: 0.3em; }
+        li + li::before {
+            content: '';
+            margin: 0 clamp(0.65rem, 1.7cqi, 1.4rem);
+            align-self: center;
+            height: 1em;
+            width: 1px;
+            background: var(--home-rule);
+        }
+        strong { font-size: 1.35em; color: var(--home-link); }
+    }
+
+    // 只手动切换项目，图片与说明指向同一处。
+    .home-gallery {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-sm);
+        background: #233e56;
+        min-height: clamp(15rem, 28cqi, 22rem);
+    }
+
+    .gallery-slides, .gallery-slide {
+        position: absolute;
+        inset: 0;
+    }
+
+    .gallery-slides { touch-action: pan-y pinch-zoom; }
+
+    .gallery-slide {
+        color: white;
+        text-decoration: none;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        &::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 0;
+            height: 8.5rem;
+            background: linear-gradient(transparent, rgba(10, 31, 56, 0.68) 54%, rgba(10, 31, 56, 0.91));
+        }
+        &:hover .gallery-caption { text-decoration: underline; text-underline-offset: 4px; }
+    }
+
+    .gallery-caption {
+        position: absolute;
+        left: clamp(1rem, 2.1cqi, 1.5rem);
+        bottom: 1.1rem;
+        z-index: 1;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        strong { display: block; font-size: 1.25rem; }
+        svg { vertical-align: -0.18em; }
+    }
+
+    .gallery-controls:not([hidden]) {
+        display: flex;
+        align-items: center;
+        position: absolute;
+        bottom: 1rem;
+        right: 1rem;
+        color: white;
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+        gap: 0.25rem;
+        button {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            background: transparent;
+            border: 0;
+            border-radius: var(--radius-sm);
+            color: inherit;
+            cursor: pointer;
+            &:hover { background: rgba(255, 255, 255, 0.2); }
+        }
+    }
+
+    .home-gallery :is(a, button):focus-visible {
+        outline-color: white;
+        outline-offset: -4px;
+    }
+
+    // 文章和精选项目
+    .blog-grid, .projects-grid {
+        display: grid;
+        gap: clamp(1rem, 2.2cqi, 1.75rem);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .projects-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .blog-card, .project-card {
+        @include glass-card;
+        @include hover-lift;
+        text-decoration: none;
+        color: var(--primary-color);
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        padding: clamp(1.15rem, 2.35cqi, 1.8rem);
+        overflow-wrap: anywhere;
+
+        h3 {
+            margin: 0;
+            font-size: clamp(1.1rem, 1.9cqi, 1.28rem);
+            line-height: 1.5;
+        }
+        p {
+            flex: 1;
+            margin: 0;
+            color: var(--secondary-color);
+            line-height: 1.75;
+        }
+        &:hover h3, &:focus-visible h3 { color: var(--home-link); }
+    }
+
+    .blog-card-footer, .read-more, time {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .blog-card-footer {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-top: 0.35rem;
+        time { font-size: 0.875rem; color: var(--secondary-color); }
+    }
+
+    .read-more, .tech-category a {
+        font-size: 0.9375rem;
+        color: var(--home-link);
+        font-weight: 500;
+    }
+
+    .home-actions {
+        margin-top: 1.5rem;
+        text-align: center;
+        .btn-outline {
+            border: 1px solid;
+            color: white;
+            &:hover, &:focus-visible { background: white; color: var(--home-link); }
+        }
+    }
+
+    .project-card h3, .tech-category h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        .octicon { color: var(--home-link); flex-shrink: 0; }
+    }
+
+    .project-card small {
+        display: block;
+        color: var(--secondary-color);
+        font-size: 0.875rem;
+        font-weight: 500;
+        margin-top: 0.15rem;
+    }
+
+    // 专长与开发记录
+    .tech-grid {
+        @include glass-card;
+        padding: 0 clamp(1.15rem, 2.5cqi, 2rem);
+    }
+
+    .tech-category {
+        display: grid;
+        grid-template-columns: minmax(10rem, 0.35fr) 1fr auto;
+        gap: 1rem;
+        align-items: center;
+        padding: 1.2rem 0;
+
+        & + .tech-category { border-top: 1px solid var(--home-rule); }
+        h3 { margin: 0; font-size: 1.0625rem; }
+        p { margin: 0; color: var(--secondary-color); font-size: 0.95rem; }
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            text-decoration: none;
+            &:hover { text-decoration: underline; text-underline-offset: 4px; }
+        }
+    }
+}
+
+@container home (max-width: 840px) {
+    .home-page {
+        .projects-grid { grid-template-columns: 1fr; }
+        .project-card { gap: 0.5rem; }
+        .tech-category {
+            grid-template-columns: 1fr auto;
+            gap: 0.5rem;
+            p { grid-area: 2 / 1 / 3 / -1; }
+        }
+        .gallery-caption strong { font-size: 1.05rem; }
+        .gallery-controls:not([hidden]) { right: 0.25rem; gap: 0; }
+    }
+}
+
+@container home (max-width: 675px) {
+    .home-page {
+        .hero-section, .blog-grid { grid-template-columns: 1fr; }
+        .hero-section { padding: 0.75rem; }
+        .hero-copy {
+            text-align: center;
+            padding: 1rem 0.25rem 1.2rem;
+            p {
+                margin: 0.7rem auto 1rem;
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+        }
+        .hero-title { font-size: clamp(1.45rem, 7.5cqi, 2rem); }
+        .hero-actions, .blog-stats { justify-content: center; }
+        .hero-actions .btn { padding: 0.5rem 0.85rem; min-height: 44px; }
+        .blog-stats { font-size: 0.8125rem; margin-top: 1rem; }
+        .home-gallery { min-height: 0; aspect-ratio: 16 / 9; }
+        .gallery-slide::after { height: 6.25rem; }
+        .gallery-caption { left: 0.85rem; bottom: 0.7rem; font-size: 0.8125rem; }
+        .gallery-controls:not([hidden]) { bottom: 0.7rem; }
+        .blog-card { gap: 0.6rem; }
+        .blog-card-footer { margin-top: 0.15rem; }
+    }
+}
+
+@container home (max-width: 435px) {
+    .home-page .tech-category {
+        grid-template-columns: 1fr;
+        a { justify-self: start; }
+    }
+}
+
+@container home (max-width: 325px) {
+    .home-page {
+        .hero-actions .btn { padding-inline: 0.6rem; }
+        .blog-stats li + li::before { margin-inline: 0.45rem; }
+        .gallery-counter { display: none; }
+        .gallery-caption strong { font-size: 0.95rem; }
+        .blog-card-footer time { font-size: 0.8125rem; }
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1180px) {
+    .home-page {
+        .content-wrapper { grid-template-columns: 21vw 1fr; gap: 1.5rem; }
+        .sidebar-nav { width: 100%; }
+    }
+}
+
+@media (max-width: 1024px) {
+    .home-page .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.25rem;
+        padding: 0.5rem;
+        margin-bottom: 0;
+        .nav-link {
+            padding: 0.6rem 0.25rem;
+            justify-content: center;
+            margin: 0;
+            transform: none;
+        }
     }
 }
 
 @media (max-width: 768px) {
-    .hero-section {
-        padding: 2rem 1rem;
-    }
-
-    .hero-content {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-        text-align: center;
-    }
-
-    .hero-actions {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .hero-title {
-        font-size: 2rem;
-    }
-
-    .section-title {
-        font-size: 1.5rem;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.8rem;
-    }
-
-    .stats-grid .stat-item {
-        padding: 0.8rem 0.3rem;
-    }
-
-    .stats-grid .stat-number {
-        font-size: 1.5rem;
-    }
-
-    .stats-grid .stat-label {
-        font-size: 0.8rem;
-    }
-
-    .stats-title {
-        font-size: 1.3rem;
-        margin-bottom: 1rem;
-    }
-
-    .blog-grid,
-    .tech-grid,
-    .projects-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero-subtitle {
-        margin-bottom: 1rem;
-        font-size: 1rem;
-    }
-
-    .blog-section,
-    .tech-section,
-    .projects-section {
-        margin-bottom: 2rem;
+    .home-page {
+        .sidebar-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .section-title, .section-title .octicon, .home-actions .btn-outline { color: #1e3854; }
+        .section-title { margin-bottom: 0.85rem; }
+        .projects-section { margin-bottom: 0; }
     }
 }
 
-@media (max-width: 480px) {
-    .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
+@media (prefers-reduced-motion: reduce) {
+    .home-page {
+        &, .brand-text { animation: none; }
+        .page-content :is(.blog-card, .project-card, .btn) { transition: none; transform: none; }
     }
+}
 
-    .hero-title {
-        font-size: 1.6rem;
-    }
-
-    .blog-grid {
-        gap: 1rem;
-    }
+@media (forced-colors: active) {
+    .home-page .hero-title span { -webkit-text-fill-color: currentColor; }
 }

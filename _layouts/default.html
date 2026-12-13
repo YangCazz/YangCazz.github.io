@@ -41,7 +41,9 @@
     <!-- 外部脚本 -->
     <!-- 模块化脚本(按页动态加载) -->
     <script type="module" src="{{ '/assets/js/main.js' | relative_url }}"></script>
-    {% if page.body_class == 'showcase' %}
+    {% if page.body_class == 'home-page' %}
+    <script type="module" src="{{ '/assets/js/home.js' | relative_url }}?v={{ asset_version }}"></script>
+    {% elsif page.body_class == 'showcase' %}
     <script type="module" src="{{ '/assets/js/showcase.js' | relative_url }}?v={{ asset_version }}"></script>
     {% elsif page.body_class == 'apps-directory' %}
     <script type="module" src="{{ '/assets/js/apps.js' | relative_url }}?v={{ asset_version }}"></script>
@@ -85,7 +87,7 @@
                 </a>
             </div>
             <div class="nav-menu">
-                <a href="{{ '/' | relative_url }}" class="nav-link">
+                <a href="{{ '/' | relative_url }}" class="nav-link"{% if page.body_class == 'home-page' %} aria-current="page"{% endif %}>
                     <span class="nav-icon">{% include icon.html name="home" size=18 %}</span>
                     <span class="nav-text">首页</span>
                 </a>
@@ -115,7 +117,7 @@
         <div class="content-wrapper">
             <!-- 侧边导航栏 -->
             {% unless page.body_class == 'apps-directory' %}
-            <nav class="sidebar-nav"{% if page.body_class == 'showcase' %} aria-label="项目目录"{% endif %}>
+            <nav class="sidebar-nav"{% if page.body_class == 'showcase' %} aria-label="项目目录"{% elsif page.body_class == 'home-page' %} aria-label="首页目录"{% endif %}>
                 <!-- 个人信息栏 - 仅在简历页面显示 -->
                 {% if page.url == '/resume/' or page.url == '/resume' %}
                 <div class="profile-sidebar">

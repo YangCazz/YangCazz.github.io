@@ -1,182 +1,130 @@
 ---
 layout: default
 title: YangCazz - 个人博客
-description: 医疗机器人算法工程师的技术博客，分享医学图像处理、深度学习、机器人控制等技术心得
+description: YangCazz 的技术博客，记录医疗机器人、医学影像和 AI 应用的开发过程，分享手术模拟、语音问答和像素编织等项目。
 navigation: home_navigation
+body_class: home-page
+gallery:
+  - id: cazzsim
+    name: CazzSim
+    title: 腔镜手术模拟器
+    image: sim/room-small.webp
+    alt: 虚拟手术室中的四臂机器人、医生控制台与影像车
+  - id: cazzpet
+    name: CazzPET
+    title: 猫咪运动感知项圈
+    image: studio/pet.webp
+    alt: 青柠色感知主机和黑色织带的项圈设计图
+  - id: cazzmotioncomic
+    name: CazzMotionComic
+    title: 从小说到动画
+    image: studio/orange.webp
+    alt: 动画《半个橘子》中，老人俯身向井里递下竹竿
+featured: [cazzsegmentator, cazzai, pixelknit]
 ---
 
-<!-- 欢迎区域 -->
-<section id="hero" class="hero-section">
-    <div class="hero-content">
-        <div class="hero-left">
-            <h1 class="hero-title">欢迎来到我的技术博客</h1>
-            <p class="hero-subtitle">医疗机器人算法工程师 | 医学图像处理专家 | 深度学习研究者</p>
-            <div class="hero-actions">
-                <a href="/blog" class="btn btn-primary">阅读博客</a>
-                <a href="/showcase/" class="btn btn-secondary">查看项目</a>
-            </div>
-        </div>
-        
-        <div class="hero-right">
-            <div class="blog-stats">
-                <h3 class="stats-title">{% include icon.html name="book" size=20 %} 博客统计</h3>
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <span class="stat-number">{{ site.posts.size }}</span>
-                        <span class="stat-label">技术文章</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">{{ site.tags.size }}</span>
-                        <span class="stat-label">技术标签</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">{{ site.categories.size }}</span>
-                        <span class="stat-label">技术分类</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section id="hero" class="hero-section" aria-labelledby="welcome-title">
+  <div class="hero-copy">
+    <h1 class="hero-title" id="welcome-title">你好，我是 <span>YangCazz</span></h1>
+    <p>我做医疗机器人算法。这里记录医学影像、手术模拟、语音助手和像素编织的开发过程。</p>
+    <div class="hero-actions">
+      <a href="{{ '/blog/' | relative_url }}" class="btn btn-primary">{% include icon.html name="book" size=18 %}阅读博客</a>
+      <a href="{{ '/showcase/' | relative_url }}" class="btn btn-secondary">{% include icon.html name="showcase" size=18 %}查看项目</a>
     </div>
+    <ul class="blog-stats" aria-label="博客统计">
+      <li><strong>{{ site.posts.size }}</strong> 篇文章</li>
+      <li><strong>{{ site.tags.size }}</strong> 个标签</li>
+      <li><strong>{{ site.categories.size }}</strong> 个分类</li>
+    </ul>
+  </div>
+
+  <div class="home-gallery" role="group" aria-label="项目选览" aria-roledescription="轮播图">
+    <div class="gallery-slides" aria-live="polite" aria-atomic="true">
+      {% for item in page.gallery %}
+      <a class="gallery-slide" href="{{ '/showcase/' | relative_url }}#{{ item.id }}"{% unless forloop.first %} hidden{% endunless %}>
+        <img src="{{ '/assets/images/showcase/' | append: item.image | relative_url }}" alt="{{ item.alt | escape }}"
+             {% if forloop.first %}fetchpriority="high"{% else %}fetchpriority="low"{% endif %}>
+        <span class="gallery-caption"><strong>{{ item.name }}</strong>{{ item.title }} {% include icon.html name="arrow-right" size=16 %}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="gallery-controls" hidden>
+      <button type="button" aria-label="上一个项目" data-step="-1">{% include icon.html name="chevron-left" size=20 %}</button>
+      <span class="gallery-counter">1 / {{ page.gallery.size }}</span>
+      <button type="button" aria-label="下一个项目" data-step="1">{% include icon.html name="chevron-right" size=20 %}</button>
+    </div>
+  </div>
 </section>
 
-<!-- 最新博客文章 -->
-<section id="blog" class="blog-section">
-    <h2 class="section-title">{% include icon.html name="article" size=24 %} 最新博客文章</h2>
-    <div class="blog-grid">
-        {% for post in site.posts limit:6 %}
-        <article class="blog-card">
-            <div class="blog-card-header">
-                <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
-                <time class="blog-date">{{ post.date | date: "%Y年%m月%d日" }}</time>
-            </div>
-            <div class="blog-card-content">
-                <p>{{ post.excerpt | default: post.content | strip_html | truncate: 150 }}</p>
-            </div>
-            <div class="blog-card-footer">
-                <a href="{{ post.url }}" class="read-more">阅读更多 {% include icon.html name="arrow-right" size=16 %}</a>
-            </div>
-        </article>
-        {% endfor %}
-    </div>
-    
-    <div class="blog-actions">
-        <a href="/blog" class="btn btn-outline">查看所有文章</a>
-    </div>
+<section id="blog" class="blog-section" aria-labelledby="latest-title">
+  <h2 class="section-title" id="latest-title">{% include icon.html name="article" size=24 %} 最新博客文章</h2>
+  <div class="blog-grid">
+    {% for post in site.posts limit:6 %}
+    <a class="blog-card" href="{{ post.url | relative_url }}" aria-labelledby="latest-{{ forloop.index }}">
+      <h3 id="latest-{{ forloop.index }}">{{ post.title | escape }}</h3>
+      <p>{{ post.excerpt | default: post.content | strip_html | normalize_whitespace | truncate: 100 | escape }}</p>
+      <div class="blog-card-footer">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{% include icon.html name="calendar" size=16 %}{{ post.date | date: "%Y年%m月%d日" }}</time>
+        <span class="read-more" aria-hidden="true">阅读全文 {% include icon.html name="arrow-right" size=16 %}</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="home-actions">
+    <a href="{{ '/blog/' | relative_url }}#blog-list" class="btn btn-outline">查看所有文章 {% include icon.html name="arrow-right" size=17 %}</a>
+  </div>
 </section>
 
-<!-- 技术栈展示 -->
-<section id="tech" class="tech-section">
-    <h2 class="section-title">{% include icon.html name="tools" size=24 %} 技术专长</h2>
-    <div class="tech-grid">
-        <div class="tech-category">
-            <h3>编程语言</h3>
-            <div class="tech-tags">
-                <span class="tech-tag">C++</span>
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">MATLAB</span>
-            </div>
-        </div>
-        
-        <div class="tech-category">
-            <h3>医学图像处理</h3>
-            <div class="tech-tags">
-                <span class="tech-tag">ITK</span>
-                <span class="tech-tag">VTK</span>
-                <span class="tech-tag">OpenCV</span>
-                <span class="tech-tag">DICOM</span>
-            </div>
-        </div>
-        
-        <div class="tech-category">
-            <h3>深度学习</h3>
-            <div class="tech-tags">
-                <span class="tech-tag">PyTorch</span>
-                <span class="tech-tag">TensorFlow</span>
-                <span class="tech-tag">医学图像分割</span>
-                <span class="tech-tag">3D重建</span>
-            </div>
-        </div>
-        
-        <div class="tech-category">
-            <h3>机器人控制</h3>
-            <div class="tech-tags">
-                <span class="tech-tag">ROS</span>
-                <span class="tech-tag">运动控制</span>
-                <span class="tech-tag">路径规划</span>
-                <span class="tech-tag">传感器融合</span>
-            </div>
-        </div>
+<section id="tech" class="tech-section" aria-labelledby="tech-title">
+  <h2 class="section-title" id="tech-title">{% include icon.html name="tools" size=24 %} 技术专长</h2>
+  <div class="tech-grid">
+    <div class="tech-category">
+      <h3>{% include icon.html name="code" size=21 %} 编程语言</h3>
+      <p>C++ · Python · JavaScript · MATLAB</p>
+      <a href="{% post_url 2025-12-03-pixelknit-v2.0-modular-architecture %}">PixelKnit 模块化设计 {% include icon.html name="arrow-right" size=16 %}</a>
     </div>
+    <div class="tech-category">
+      <h3>{% include icon.html name="medical-image" size=21 %} 医学图像处理</h3>
+      <p>ITK · VTK · OpenCV · DICOM</p>
+      <a href="{% post_url 2026-05-26-cazzsegmentator-design %}">CT 多器官分割框架 {% include icon.html name="arrow-right" size=16 %}</a>
+    </div>
+    <div class="tech-category">
+      <h3>{% include icon.html name="cpu" size=21 %} 深度学习</h3>
+      <p>PyTorch · TensorFlow · 医学图像分割 · 3D&nbsp;重建</p>
+      <a href="{% post_url 2022-10-15-nnunet-self-configuring-framework %}">nnU-Net 自配置方法 {% include icon.html name="arrow-right" size=16 %}</a>
+    </div>
+    <div class="tech-category">
+      <h3>{% include icon.html name="robot-arm" size=21 %} 机器人控制</h3>
+      <p>ROS · 运动控制 · 路径规划 · 传感器融合</p>
+      <a href="{{ '/showcase/' | relative_url }}#cazzsim">腔镜手术模拟器 {% include icon.html name="arrow-right" size=16 %}</a>
+    </div>
+  </div>
 </section>
 
-<!-- 项目展示 -->
-<section id="projects" class="projects-section">
-    <h2 class="section-title">{% include icon.html name="showcase" size=24 %} 精选项目</h2>
-    <div class="projects-grid">
-        <div class="project-card">
-            <h3>智能手术导航系统</h3>
-            <p>基于深度学习的医学图像处理与机器人控制集成系统，已申请三类医疗器械注册证。</p>
-            <div class="project-tags">
-                <span class="project-tag">C++</span>
-                <span class="project-tag">深度学习</span>
-                <span class="project-tag">机器人控制</span>
-            </div>
-        </div>
-        
-        <div class="project-card">
-            <h3>医学图像分割算法</h3>
-            <p>基于U-Net架构的3D医学图像分割算法，在多个公开数据集上达到SOTA性能。</p>
-            <div class="project-tags">
-                <span class="project-tag">Python</span>
-                <span class="project-tag">PyTorch</span>
-                <span class="project-tag">医学图像</span>
-            </div>
-        </div>
-        
-        <div class="project-card">
-            <h3>点云配准算法</h3>
-            <p>高精度点云配准算法，用于手术导航中的实时定位与配准。</p>
-            <div class="project-tags">
-                <span class="project-tag">C++</span>
-                <span class="project-tag">PCL</span>
-                <span class="project-tag">点云处理</span>
-            </div>
-        </div>
-    </div>
+<section id="projects" class="projects-section" aria-labelledby="projects-title">
+  <h2 class="section-title" id="projects-title">{% include icon.html name="showcase" size=24 %} 精选项目</h2>
+  {% assign entries = '' | split: ',' %}
+  {% for group in site.data.applications %}
+    {% assign entries = entries | concat: group.entries %}
+  {% endfor %}
+  <div class="projects-grid">
+    {% for id in page.featured %}
+    {% assign project = entries | where: 'id', id | first %}
+    <a class="project-card" href="{{ project.url | relative_url }}" aria-labelledby="featured-{{ project.id }}">
+      <h3 id="featured-{{ project.id }}">
+        {% if project.id == 'pixelknit' %}
+        <img src="{{ '/assets/images/apps/pixelknit/logo.svg' | relative_url }}" alt="" width="32" height="32">
+        {% else %}
+        {% include icon.html name=project.icon size=32 %}
+        {% endif %}
+        <span>{{ project.name }}<small>{{ project.subtitle }}</small></span>
+      </h3>
+      <p>{{ project.description }}</p>
+      <span class="read-more" aria-hidden="true">{{ project.action }} {% include icon.html name="arrow-right" size=16 %}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="home-actions">
+    <a href="{{ '/apps/' | relative_url }}" class="btn btn-outline">浏览应用目录 {% include icon.html name="arrow-right" size=17 %}</a>
+  </div>
 </section>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.fromTo('.hero-title',
-        { opacity: 0, y: 40 },
-        { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }
-    );
-    gsap.fromTo('.hero-subtitle',
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.7, delay: 0.12, ease: 'power2.out' }
-    );
-    gsap.fromTo('.hero-actions .btn',
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.5, stagger: 0.1, delay: 0.25, ease: 'power2.out' }
-    );
-    gsap.fromTo('.stats-grid .stat-item',
-        { opacity: 0, scale: 0.9 },
-        { opacity: 1, scale: 1, duration: 0.5, stagger: 0.08, delay: 0.45, ease: 'back.out(1.3)' }
-    );
-
-    gsap.utils.toArray('.section-title').forEach(function(title) {
-        gsap.fromTo(title,
-            { opacity: 0, x: -20 },
-            {
-                opacity: 1, x: 0, duration: 0.6, ease: 'power2.out',
-                scrollTrigger: { trigger: title, start: 'top 85%', toggleActions: 'play none none none' }
-            }
-        );
-    });
-
-    ScrollTrigger.refresh();
-});
-</script>
